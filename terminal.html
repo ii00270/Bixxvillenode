@@ -4014,6 +4014,23 @@ html:not(.theme-light) .vz{--vz-bg:rgba(255,255,255,.045);--vz-edge:rgba(255,255
 .lb-fact b{display:block;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .lb-fact small{display:block;margin-top:2px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--term-dim)}
 .lb-sub{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--term-dim);margin:12px 0 7px}
+/* Transactions (tx-): the add-only money record. Reuses the tiles (vz-), pills and rows (lb-) of Prospects. */
+.tx-card{border:1px solid var(--term-line);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--g-row,rgba(255,255,255,.045))}
+.tx-card h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--term-dim);margin:0 0 12px;font-weight:600}
+.tx-card p{font-size:13.5px;margin:0 0 8px}
+.tx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tx-grid label > span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--term-dim);margin-bottom:6px}
+.tx-grid input,.tx-grid select{width:100%;box-sizing:border-box;border:1px solid var(--term-line);border-radius:10px;background:transparent;color:var(--term-fg);font-family:var(--mono);font-size:14px;padding:10px 12px;outline:none}
+.tx-grid input:focus,.tx-grid select:focus{border-color:var(--term-fg);box-shadow:0 0 0 4px rgba(255,45,149,.10)}
+.tx-grid select option{color:#111}
+.tx-grid .wide{grid-column:1/-1}
+.tx-msg{color:var(--red,#EF4444);font-size:12.5px;min-height:18px;margin-top:6px}
+.tx-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tx-note{font-size:12px;color:var(--term-dim);margin:8px 0 0}
+.tx-kind{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--term-dim);border:1px solid var(--term-line);border-radius:999px;padding:1px 8px}
+.tx-src{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;font-variant-numeric:tabular-nums}
+.tx-src span{color:var(--term-dim)}
+.tx-seal{font-family:var(--mono);font-size:11.5px;word-break:break-all;color:var(--term-dim)}
 .lb-chips{display:flex;gap:6px;flex-wrap:wrap}
 .lb-chip{font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--g-chip,rgba(255,255,255,.08))}
 .lb-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -5481,6 +5498,12 @@ html.theme-light .bz-leaf.lit b{color:#fff}
       <button class="term-sb-item" data-view="prospects" onclick="setTermView('prospects')">
         <svg class="term-sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l1.500 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/></svg>
         <span>Prospects</span>
+      </button>
+    </div>
+    <div class="term-sb-group" id="sb-money-grp" style="display:none">
+      <button class="term-sb-item" data-view="money" onclick="setTermView('money')">
+        <svg class="term-sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.1M17.5 14.5v.1"/></svg>
+        <span>Transactions</span>
       </button>
     </div>
     <div class="term-sb-group">
@@ -13202,6 +13225,7 @@ function routePrompt(text) {
     [/notif|alert|attention/, () => setTermView('notifications')],
     [/client/, () => setTermView('clients')],
     [/prospect|request|lead/, () => setTermView(isExec() ? 'prospects' : 'members')],
+    [/transactions?|sales|revenue|money in/, () => isExec() ? setTermView('money') : toast('Transactions are for the Executive Operator.')],
     [/member|people|add (a )?(member|client)|network/, () => setTermView('members')],
     [/review|verify|proof/, () => { const a = (window._nextUp || []).find(x => x.kind === 'verify'); a ? a.run() : setTermView('notifications'); }],
     [/escrow|fund|pay|seal|audit/, () => { const a = (window._nextUp || []).find(x => x.kind === 'escrow'); a ? a.run() : toast('No escrow steps are waiting on you.'); }],
@@ -16132,6 +16156,7 @@ function secBar(view) {
 function setTermView(view) {
   const navView = (view === 'decomposed' || view === 'places' || view === 'analog') ? 'tracker' : SEC_DASH.includes(view) ? 'terminal' : view;
   const prg = document.getElementById('sb-pr-grp'); if (prg) prg.style.display = isExec() ? '' : 'none';
+  const mng = document.getElementById('sb-money-grp'); if (mng) mng.style.display = isExec() ? '' : 'none';
   document.querySelectorAll('.term-sb-item').forEach(el => el.classList.toggle('active', el.dataset.view === navView));
   document.querySelectorAll('.term-sb-subitem[data-sub]').forEach(el => el.classList.toggle('on', el.dataset.sub === view));
   if (view !== 'chat') clearInterval(CH.timer);
@@ -16160,6 +16185,7 @@ function setTermView(view) {
     else if (view === 'ledger') renderLedgerPanel();
     else if (view === 'trades') renderTrackerPanel();
     else if (view === 'cycle') renderCyclePanel();
+    else if (view === 'money') { if (isExec()) renderMoneyPanel(); else setTermView('terminal'); }
     else if (view === 'members' || view === 'clients' || view === 'prospects') { CL.tab = view; renderClientsPanel(); }
     else if (view === 'notifications') renderNotificationsPanel();
     else if (view === 'chat') renderChatPanel();
@@ -16168,6 +16194,251 @@ function setTermView(view) {
   toggleTermSidebar(false);
 }
 
+
+// ── Transactions — every payment in and out (migration 0046) ─────────────────────────────────────────────────────────
+// An add-only record kept in the OS, so that no payment rail is ever the only record of what happened. Executive Operator
+// only. Entries are never edited: a mistake is fixed by a new entry that reverses the old one. The record holds amounts and
+// references only: no names, emails or addresses (the database refuses text that looks like an email address).
+// Three ways in: the "Record one" form, a Shopify orders CSV (customer columns are never read), and, later, a live feed.
+const TX = { rows: null, sum: null, ver: null, err: null, src: 'all', q: '', limit: 40, open: null, form: null, imp: null, busy: false, _typing: false };
+const TX_SRC = { shopify: 'Shopify', printful: 'Printful', bank: 'Bank', cash: 'Cash', check: 'Check', usdc: 'USDC', escrow: 'Escrow', manual: 'Manual' };
+const TX_KIND = { sale: 'Sale', refund: 'Refund', fee: 'Fee', cost: 'Cost', shipping: 'Shipping', tax: 'Tax', payout: 'Payout', contract_payment: 'Contract payment', transfer: 'Transfer', adjustment: 'Adjustment' };
+const txMoney = (cents, cur = 'USD') => {
+  const n = (Number(cents) || 0) / 100, sign = n < 0 ? '−' : '', abs = Math.abs(n);
+  return cur === 'USD' ? sign + '$' + abs.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : sign + abs.toFixed(2) + ' ' + cur;
+};
+const txWhen = iso => new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+const txOnPanel = () => document.getElementById('terminal-shell')?.getAttribute('data-view') === 'money';
+
+async function txLoad() {
+  const [l, s, v] = await Promise.all([sb.rpc('ledger_tx_list', { p_limit: 200 }), sb.rpc('ledger_tx_summary'), sb.rpc('ledger_tx_verify')]);
+  for (const r of [l, s, v]) if (r.error) throw r.error;
+  TX.rows = l.data || []; TX.sum = s.data || {}; TX.ver = v.data || {};
+}
+async function renderMoneyPanel() {
+  const panel = document.getElementById('term-panel');
+  if (!panel.querySelector('.tx-wrap')) panel.innerHTML = '<div class="term-panel-empty">Loading…</div>';
+  try { await txLoad(); TX.err = null; } catch (e) { TX.err = e.message || String(e); }
+  if (!txOnPanel()) return;
+  txDraw();
+}
+async function txRefresh() { try { await txLoad(); TX.err = null; } catch (e) { toast('Couldn’t refresh — ' + (e.message || e)); } if (txOnPanel()) txDraw(); }
+function txDraw() {
+  const panel = document.getElementById('term-panel'); if (!panel) return;
+  panel.innerHTML = txHTML();
+  const qi = document.getElementById('tx-q');
+  if (qi && TX._typing) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
+  TX._typing = false;
+}
+
+function txTiles() {
+  const cur = (TX.sum.by_currency || []).find(c => c.currency === 'USD') || { in_cents: 0, out_cents: 0, net_cents: 0 };
+  const others = (TX.sum.by_currency || []).filter(c => c.currency !== 'USD');
+  const more = others.length ? `Other currencies: ${others.map(c => esc(c.currency)).join(', ')} (see the list)` : '';
+  const ok = TX.ver && TX.ver.ok;
+  const src = (TX.sum.by_source || []).filter(s => s.currency === 'USD');
+  return `<div class="vz-box"><div class="vz-grid">
+    ${vzTile('Money in', vzBig(txMoney(cur.in_cents), 'USD'), '', 'Sales and other payments received' + (more ? ' · ' + more : ''))}
+    ${vzTile('Money out', vzBig(txMoney(cur.out_cents), 'USD'), '', 'Costs, refunds, fees and other money spent')}
+    ${vzTile('Net', vzBig(txMoney(cur.net_cents), 'USD') + vzTag('dim', 'in minus out'), '', cur.moved_cents > 0 ? `Payouts and transfers (${esc(txMoney(cur.moved_cents))}) are not counted: they move money, they do not earn or spend it` : 'Not a profit figure: tax collected and unpaid costs are not separated')}
+    ${vzTile('Record check', vzBig(TX.ver ? TX.ver.checked : 0, 'entries') + (ok ? vzTag('good', 'Chain intact') : vzTag('crit', 'Broken at #' + (TX.ver?.first_bad_seq ?? '?'))), '',
+        ok ? 'Each entry is sealed to the one before it, so a quiet change would show here.' : 'An entry no longer matches its seal. Do not rely on the figures until it is looked into.')}
+    ${vzTile('By source', '', src.length ? src.map(s => `<div class="tx-src"><span>${esc(TX_SRC[s.source] || s.source)} · ${s.entries}</span><b>+${txMoney(s.in_cents)} / −${txMoney(s.out_cents)}</b></div>`).join('') : '<div class="vz-note">Nothing recorded yet.</div>', '', 'wide')}
+  </div></div>`;
+}
+
+function txRow(r) {
+  const out = r.direction === 'out', c = out ? '--st-ready' : '--st-done', seal = (r.row_hash || '').slice(0, 16);
+  return `<div class="lb-row${TX.open === r.id ? ' open' : ''}" style="--c:var(${c})">
+    <button class="lb-main" type="button" onclick="txToggle('${r.id}')">
+      <span class="lb-rk">${out ? '↑' : '↓'}</span><span class="lb-av">${esc((TX_KIND[r.kind] || r.kind).slice(0, 2).toUpperCase())}</span>
+      <span class="lb-nm"><b>${esc(r.external_ref)}<span class="tx-kind">${esc(TX_KIND[r.kind] || r.kind)}</span></b><small>${esc(TX_SRC[r.source] || r.source)} · ${esc(txWhen(r.occurred_at))}${r.label ? ' · ' + esc(r.label) : ''}</small></span>
+      <span class="lb-stats">${lbSt((out ? '−' : '+') + txMoney(r.amount_cents, r.currency).replace('−', ''), r.kind === 'payout' || r.kind === 'transfer' ? 'Moved' : out ? 'Out' : 'In')}</span>${LB_CHEV}
+    </button>
+    <div class="lb-more">
+      <div class="lb-facts">
+        <div class="lb-fact"><b>${esc(txWhen(r.occurred_at))}</b><small>Happened</small></div>
+        <div class="lb-fact"><b>${esc(txWhen(r.recorded_at))}</b><small>Recorded${r.recorded_by ? ' by ' + esc(r.recorded_by) : ''}</small></div>
+        <div class="lb-fact"><b>#${r.seq}</b><small>Entry number</small></div>
+        <div class="lb-fact"><b>${esc(r.currency)}</b><small>Currency</small></div>
+      </div>
+      ${r.label ? `<div class="lb-sub">What</div><div>${esc(r.label)}</div>` : ''}
+      ${r.note ? `<div class="lb-sub">Note</div><div>${esc(r.note)}</div>` : ''}
+      ${r.reverses_id ? `<div class="lb-sub">Reverses</div><div>${esc((TX.rows.find(x => x.id === r.reverses_id) || {}).external_ref || 'an earlier entry')}</div>` : ''}
+      <div class="lb-sub">Seal</div><div class="tx-seal">${esc(seal)}…</div>
+      <div class="tx-acts"><button class="pp-btn" onclick="txReverse('${r.id}')">Reverse this entry</button></div>
+    </div></div>`;
+}
+
+function txFormHTML() {
+  const f = TX.form; if (!f) return '';
+  const opt = (obj, sel) => Object.entries(obj).map(([k, n]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  return `<div class="tx-card"><h3>${f.reverses ? 'Reverse an entry' : 'Record a transaction'}</h3>
+    <div class="tx-grid">
+      <label><span>When it happened</span><input id="tx-f-when" type="datetime-local" value="${esc(f.when)}"></label>
+      <label><span>Source</span><select id="tx-f-source">${opt(TX_SRC, f.source)}</select></label>
+      <label><span>Order or reference</span><input id="tx-f-ref" value="${esc(f.ref)}" maxlength="120" placeholder="#1001"></label>
+      <label><span>Kind</span><select id="tx-f-kind">${opt(TX_KIND, f.kind)}</select></label>
+      <label><span>Direction</span><select id="tx-f-dir"><option value="in"${f.dir === 'in' ? ' selected' : ''}>Money in</option><option value="out"${f.dir === 'out' ? ' selected' : ''}>Money out</option></select></label>
+      <label><span>Amount</span><input id="tx-f-amt" inputmode="decimal" value="${esc(f.amount)}" placeholder="65.00"></label>
+      <label><span>Currency</span><input id="tx-f-cur" value="${esc(f.cur)}" maxlength="5"></label>
+      <label class="wide"><span>What it was for (optional)</span><input id="tx-f-label" value="${esc(f.label)}" maxlength="200" placeholder="Benjobixx Hoodie M ×1"></label>
+      <label class="wide"><span>Note (optional)</span><input id="tx-f-note" value="${esc(f.note)}" maxlength="500"></label>
+    </div>
+    <p class="tx-note">Amounts and references only. No names, emails or addresses: the record refuses text that looks like an email address. A correction is a new entry; nothing is ever edited.</p>
+    <div class="tx-msg" id="tx-f-msg"></div>
+    <div class="tx-acts"><button class="pp-btn solid" id="tx-f-save" onclick="txSave()">Add to the ledger</button><button class="pp-btn" onclick="txCloseForm()">Cancel</button></div></div>`;
+}
+function txOpenForm(pre) {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  TX.form = Object.assign({ when: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`,
+    source: 'manual', ref: '', kind: 'sale', dir: 'in', amount: '', cur: 'USD', label: '', note: '', reverses: null }, pre || {});
+  txDraw(); document.getElementById('tx-f-ref')?.focus();
+}
+function txCloseForm() { TX.form = null; txDraw(); }
+function txReverse(id) {
+  const r = (TX.rows || []).find(x => x.id === id); if (!r) return;
+  TX.open = null;
+  txOpenForm({ source: r.source, ref: r.external_ref + '-reversal', kind: 'adjustment', dir: r.direction === 'in' ? 'out' : 'in',
+    amount: (r.amount_cents / 100).toFixed(2), cur: r.currency, label: 'Reverses ' + r.external_ref, note: '', reverses: r.id });
+  window.scrollTo?.(0, 0); document.getElementById('term-panel')?.scrollTo?.(0, 0);
+}
+async function txSave() {
+  const g = id => document.getElementById(id)?.value ?? '', msg = document.getElementById('tx-f-msg'), btn = document.getElementById('tx-f-save');
+  const cents = Math.round(parseFloat(String(g('tx-f-amt')).replace(/[$,\s]/g, '')) * 100);
+  if (!g('tx-f-when')) { msg.textContent = 'Say when it happened.'; return; }
+  if (!g('tx-f-ref').trim()) { msg.textContent = 'Give the order or reference number.'; return; }
+  if (!Number.isFinite(cents) || cents <= 0) { msg.textContent = 'Enter an amount more than zero. Use “Money in” or “Money out” for the direction.'; return; }
+  btn.disabled = true; msg.textContent = '';
+  const { data, error } = await sb.rpc('ledger_tx_add', {
+    p_occurred_at: new Date(g('tx-f-when')).toISOString(), p_source: g('tx-f-source'), p_external_ref: g('tx-f-ref').trim(), p_kind: g('tx-f-kind'),
+    p_direction: g('tx-f-dir'), p_amount_cents: cents, p_currency: g('tx-f-cur').trim().toUpperCase() || 'USD',
+    p_label: g('tx-f-label').trim() || null, p_note: g('tx-f-note').trim() || null, p_reverses: TX.form?.reverses || null });
+  btn.disabled = false;
+  if (error) { msg.textContent = error.message || String(error); return; }
+  TX.form = null;
+  toast(data?.duplicate ? 'That event is already in the ledger. Nothing was added.' : 'Added to the ledger as entry #' + data.seq + '.');
+  await txRefresh();
+}
+
+// ── Shopify orders CSV (Shopify admin: Orders › Export). Only the columns named below are read. Customer names, emails,
+//    phone numbers and addresses in the file are ignored and never leave this device. ──
+function txCsv(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  text = text.replace(/^﻿/, '');
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); cell = ''; rows.push(row); row = []; }
+    else cell += ch;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.length > 1 || (r[0] || '').trim() !== '');
+}
+const txCents = s => { const n = parseFloat(String(s ?? '').replace(/[^0-9.\-]/g, '')); return Number.isFinite(n) ? Math.round(n * 100) : 0; };
+const txShopDate = s => { const d = new Date(String(s || '').trim().replace(' ', 'T').replace(/ ?([+-]\d\d):?(\d\d)$/, '$1:$2')); return isNaN(d) ? null : d.toISOString(); };
+function txParseShopify(text, fname) {
+  const rows = txCsv(text);
+  if (rows.length < 2) throw new Error('That file has no orders in it.');
+  const head = rows[0].map(h => h.trim()), ix = n => head.indexOf(n);
+  const miss = ['Name', 'Financial Status', 'Paid at', 'Total'].filter(n => ix(n) < 0);
+  if (miss.length) throw new Error('This does not look like a Shopify orders export. Missing: ' + miss.join(', '));
+  const C = { name: ix('Name'), fin: ix('Financial Status'), paid: ix('Paid at'), made: ix('Created at'), cur: ix('Currency'), total: ix('Total'), ship: ix('Shipping'), tax: ix('Taxes'), ref: ix('Refunded Amount'), li: ix('Lineitem name'), qty: ix('Lineitem quantity') };
+  const get = (r, i) => i >= 0 ? (r[i] || '').trim() : '';
+  const orders = new Map();
+  for (const r of rows.slice(1)) {
+    const name = get(r, C.name); if (!name) continue;
+    let o = orders.get(name); if (!o) { o = { name, items: [] }; orders.set(name, o); }
+    if (o.fin === undefined && get(r, C.fin) !== '') {            // order-level columns sit on the first row of each order
+      Object.assign(o, { fin: get(r, C.fin).toLowerCase(), paid: get(r, C.paid), made: get(r, C.made), cur: (get(r, C.cur) || 'USD').toUpperCase(),
+        total: txCents(get(r, C.total)), ship: txCents(get(r, C.ship)), tax: txCents(get(r, C.tax)), refunded: txCents(get(r, C.ref)) });
+    }
+    const li = get(r, C.li); if (li) o.items.push(li + ' ×' + (get(r, C.qty) || '1'));
+  }
+  const PAID = ['paid', 'partially_paid', 'partially_refunded', 'refunded'];
+  const entries = [], skipped = []; let sales = 0, refunds = 0, nSales = 0, nRef = 0; const now = new Date().toISOString();
+  for (const o of orders.values()) {
+    if (o.fin === undefined) { skipped.push(o.name + ' (no order details)'); continue; }
+    if (!PAID.includes(o.fin)) { skipped.push(o.name + ' (' + o.fin.replace(/_/g, ' ') + ')'); continue; }
+    const when = txShopDate(o.paid) || txShopDate(o.made);
+    if (!when) { skipped.push(o.name + ' (no date)'); continue; }
+    if (o.total > 0) {
+      const inc = [o.ship > 0 ? 'shipping ' + txMoney(o.ship, o.cur) : '', o.tax > 0 ? 'tax ' + txMoney(o.tax, o.cur) : ''].filter(Boolean);
+      entries.push({ occurred_at: when, source: 'shopify', external_ref: o.name, kind: 'sale', direction: 'in', amount_cents: o.total, currency: o.cur,
+        label: o.items.join(', ').slice(0, 200) || null, note: inc.length ? ('Includes ' + inc.join(', ')).slice(0, 500) : null });
+      sales += o.total; nSales++;
+    }
+    if (o.refunded > 0) {
+      entries.push({ occurred_at: now, source: 'shopify', external_ref: o.name + '-refund', kind: 'refund', direction: 'out', amount_cents: o.refunded, currency: o.cur,
+        label: 'Refund on ' + o.name, note: 'Dated the day of import: the export has no refund date.' });
+      refunds += o.refunded; nRef++;
+    }
+  }
+  return { fname, orders: orders.size, entries, skipped, sales, refunds, nSales, nRef };
+}
+function txPickFile() { document.getElementById('tx-file')?.click(); }
+async function txFile(inp) {
+  const f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
+  if (f.size > 5e6) { toast('That file is too big (over 5 MB).'); return; }
+  try { TX.imp = txParseShopify(await f.text(), f.name); TX.form = null; } catch (e) { toast(e.message || 'Couldn’t read that file.'); return; }
+  txDraw();
+}
+function txImportHTML() {
+  const m = TX.imp; if (!m) return '';
+  return `<div class="tx-card"><h3>Import from ${esc(m.fname)}</h3>
+    <p><b>${m.orders}</b> order${m.orders === 1 ? '' : 's'} in the file. <b>${m.nSales}</b> will be recorded as sales (${esc(txMoney(m.sales))}) and <b>${m.nRef}</b> as refunds (${esc(txMoney(m.refunds))}).
+      ${m.skipped.length ? `<b>${m.skipped.length}</b> skipped because they are not paid yet or have no date: ${esc(m.skipped.slice(0, 6).join(', '))}${m.skipped.length > 6 ? '…' : ''}.` : ''}</p>
+    <p class="tx-note">Customer names, emails, phone numbers and addresses in the file are not read and never leave this device. Orders already in the ledger are skipped, so importing the same file twice is safe.</p>
+    <div class="tx-acts"><button class="pp-btn solid" id="tx-imp-go" onclick="txImportGo()"${m.entries.length ? '' : ' disabled'}>Add ${m.entries.length} entr${m.entries.length === 1 ? 'y' : 'ies'} to the ledger</button><button class="pp-btn" onclick="TX.imp=null;txDraw()">Cancel</button></div></div>`;
+}
+async function txImportGo() {
+  const m = TX.imp; if (!m || TX.busy) return; TX.busy = true;
+  const btn = document.getElementById('tx-imp-go'); if (btn) btn.disabled = true;
+  let added = 0, dupes = 0;
+  try {
+    for (let i = 0; i < m.entries.length; i += 200) {
+      const { data, error } = await sb.rpc('ledger_tx_add_many', { p_rows: m.entries.slice(i, i + 200) });
+      if (error) throw error; added += data.added; dupes += data.duplicates;
+    }
+    toast(`Added ${added} entr${added === 1 ? 'y' : 'ies'}${dupes ? `, ${dupes} already there` : ''}.`);
+    TX.imp = null;
+  } catch (e) { toast('Import stopped — ' + (e.message || e) + (added ? ` (${added} added before it stopped)` : '')); }
+  TX.busy = false; await txRefresh();
+}
+
+function txToggle(id) { TX.open = TX.open === id ? null : id; document.querySelectorAll('.tx-wrap .lb-row').forEach(el => el.classList.remove('open')); txDraw(); }
+function txFilter(k) { TX.src = TX.src === k ? 'all' : k; TX.limit = 40; txDraw(); }
+let txSearchTimer = null;
+function txSearchSoon() { clearTimeout(txSearchTimer); TX._typing = true; txSearchTimer = setTimeout(txDraw, 200); }
+
+function txHTML() {
+  const head = `<div class="pp-head">
+      <div><h2>Transactions</h2><p>Every payment in and out, in one add-only record. Nothing here can be edited: a mistake is fixed by a new entry that reverses the old one. Amounts and references only, never names or emails.</p></div>
+      <div class="pp-head-acts">
+        <button class="pp-btn solid" onclick="txOpenForm()">Record one</button>
+        <button class="pp-btn" onclick="txPickFile()">Import Shopify orders</button>
+        <button class="pp-btn" onclick="txRefresh()">${ico(ICON.search)}Refresh</button>
+        <input type="file" id="tx-file" accept=".csv,text/csv" hidden onchange="txFile(this)">
+      </div></div>`;
+  if (TX.err || !TX.sum) {
+    const unset = /ledger_tx|schema cache|could not find/i.test(TX.err || '');
+    return `<div class="cl-wrap tx-wrap">${head}<div class="pp-card"><div class="rq-empty"><b>${unset ? 'The Transactions record is not switched on yet' : 'Couldn’t load the transactions'}</b>${unset ? 'Its database update (migration 0046) has not been applied to this database.' : esc(TX.err || '')}</div></div></div>`;
+  }
+  const q = TX.q.trim().toLowerCase(), all = TX.rows || [];
+  const cnt = k => k === 'all' ? all.length : all.filter(r => r.source === k).length;
+  const used = Object.keys(TX_SRC).filter(k => cnt(k) > 0);
+  const rows = all.filter(r => (TX.src === 'all' || r.source === TX.src) && (!q || [r.external_ref, r.label, r.note, TX_KIND[r.kind], TX_SRC[r.source]].some(v => (v || '').toLowerCase().includes(q))));
+  const chips = [['all', 'All'], ...used.map(k => [k, TX_SRC[k]])].map(([k, n]) => `<button class="lb-pill ${TX.src === k ? 'on' : ''}" onclick="txFilter('${k}')">${esc(n)} <em>${cnt(k)}</em></button>`).join('');
+  const total = TX.sum.entries || 0;
+  return `<div class="cl-wrap lb tx-wrap">${head}${txImportHTML()}${txFormHTML()}${txTiles()}
+    <div class="lb-tools" style="margin-top:14px"><div class="lb-pills">${chips}</div>${lbSearchBox('tx-q', 'Search the ledger', TX.q, 'TX.q=this.value;txSearchSoon()')}</div>
+    <div class="lb-list">${rows.slice(0, TX.limit).map(txRow).join('') || `<div class="lb-empty">${total ? 'No entries match. Clear the search or pick another source.' : 'No entries yet. Use “Record one”, or import a Shopify orders export.'}</div>`}</div>
+    ${rows.length > TX.limit ? `<button class="pp-btn lb-more-btn" onclick="TX.limit+=40;txDraw()">Show more (${rows.length - TX.limit})</button>` : ''}
+    ${total > all.length ? `<p class="tx-note">Showing the newest ${all.length} of ${total} entries.</p>` : ''}
+  </div>`;
+}
 
 // ── AGENTS — the agent portal (Decomposition › Agents) ───────────────────────────────────────────────────────────────────────
 // Three agents read the Prospects table and propose the next message for each person: a reach-out agent (no reply yet), a

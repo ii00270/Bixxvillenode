@@ -26690,5 +26690,40 @@ async function deliverLeafUI(leafId) {
   h.textContent=''; h.appendChild(s);
 })();
 </script>
+<script>
+/* Phone layout: Back buttons hidden by the floating menu button (3 Dec 2026).
+   On phones a round menu button (#term-fab) floats in the top-left corner of every screen. Screens that have their own
+   Back button in that corner (chat, profile, calendar, messages) were hidden under it, so Back could not be seen or tapped.
+   This fades the menu button out only while a Back button sits under it. Back always wins, and the menu button returns on
+   every screen that has no Back button there. */
+(() => {
+  const BACKS = '[aria-label^="Back"],.ch-back,.dm2-back,.pf2-bar .pf2-ic:first-child';
+  let queued = false;
+  const check = () => {
+    queued = false;
+    const fab = document.getElementById('term-fab');
+    if (!fab) return;
+    fab.classList.remove('fab-under-back');                       // measure it in its normal place
+    if (getComputedStyle(fab).display === 'none') return;
+    const f = fab.getBoundingClientRect();
+    if (!f.width) return;
+    let hit = false;
+    document.querySelectorAll(BACKS).forEach(b => {
+      if (hit || b === fab || fab.contains(b)) return;
+      const q = b.getBoundingClientRect();
+      if (q.width && q.height && q.bottom > 0 && q.top < innerHeight &&
+          !(q.right <= f.left || q.left >= f.right || q.bottom <= f.top || q.top >= f.bottom)) hit = true;
+    });
+    if (hit) fab.classList.add('fab-under-back');
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  const css = document.createElement('style');
+  css.textContent = '#term-fab.fab-under-back{opacity:0 !important;pointer-events:none !important}';
+  document.head.appendChild(css);
+  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  addEventListener('resize', queue); addEventListener('orientationchange', queue);
+  queue();
+})();
+</script>
 </body>
 </html>

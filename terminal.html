@@ -5317,6 +5317,18 @@ html.theme-light .bz-leaf.lit b{color:#fff}
 .pr-row em{font-style:normal;font-weight:600;font-size:12.5px;white-space:nowrap}
 .pr-row:not(.static):hover{background:var(--g-chip-hi)}
 </style>
+<style id="axs-css">
+.axs-card{padding:4px 18px}
+.axs-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--term-line)}
+.axs-row.first{border-top:0}
+.axs-row b{display:block;font-weight:600}
+.axs-row small{display:block;opacity:.65;font-size:12px;margin-top:2px}
+.axs-fixed{font-size:13px;opacity:.8;white-space:nowrap}
+.axs-sel{appearance:none;-webkit-appearance:none;background:var(--term-bg);color:var(--term-fg);border:1px solid var(--term-line);border-radius:999px;padding:9px 42px 9px 16px;min-width:130px;font:inherit;font-size:13px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.axs-sel:focus-visible{outline:2px solid #2A878F;outline-offset:2px}
+.axs-note{font-size:12px;opacity:.65;margin-top:14px;max-width:62ch}
+</style>
 </head>
 <body>
 
@@ -5500,6 +5512,12 @@ html.theme-light .bz-leaf.lit b{color:#fff}
       <button class="term-sb-item" data-view="prospects" onclick="setTermView('prospects')">
         <svg class="term-sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l1.500 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/></svg>
         <span>Prospects</span>
+      </button>
+    </div>
+    <div class="term-sb-group" id="sb-access-grp" style="display:none">
+      <button class="term-sb-item" data-view="access" onclick="setTermView('access')">
+        <svg class="term-sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18.500 14.300A6 6 0 0 1 21 20"/></svg>
+        <span>People and access</span>
       </button>
     </div>
     <div class="term-sb-group" id="sb-money-grp" style="display:none">
@@ -13226,8 +13244,8 @@ function routePrompt(text) {
     [/calendar|schedule|meeting|event/, () => setTermView('calendar')],
     [/notif|alert|attention/, () => setTermView('notifications')],
     [/client/, () => setTermView('clients')],
-    [/prospect|request|lead/, () => setTermView(isExec() ? 'prospects' : 'members')],
-    [/transactions?|sales|revenue|money in/, () => isExec() ? setTermView('money') : toast('Transactions are for the Executive Operator.')],
+    [/prospect|request|lead/, () => setTermView(isView() ? 'prospects' : 'members')],
+    [/transactions?|sales|revenue|money in/, () => isView() ? setTermView('money') : toast('Transactions are for the Executive Operator.')],
     [/member|people|add (a )?(member|client)|network/, () => setTermView('members')],
     [/review|verify|proof/, () => { const a = (window._nextUp || []).find(x => x.kind === 'verify'); a ? a.run() : setTermView('notifications'); }],
     [/escrow|fund|pay|seal|audit/, () => { const a = (window._nextUp || []).find(x => x.kind === 'escrow'); a ? a.run() : toast('No escrow steps are waiting on you.'); }],
@@ -13829,6 +13847,12 @@ function statementsListHtml() {
 // 0011, so what a screen shows is exactly what the signed-in member may see.
 // ══════════════════════════════════════════════════════════════════════
 const isExec = () => !!operator?.is_genesis;
+// Access levels (migration 0049): Executive (is_genesis) has every power; Adjusted (is_adjusted) can look at Prospects and
+// Transactions and make small changes; everyone else has the ordinary member view. The database enforces this; the screens
+// only hide what the person cannot use.
+const isView = () => !!operator?.is_genesis || !!operator?.is_adjusted;
+const adjNote = () => (operator?.is_adjusted && !operator?.is_genesis)
+  ? '<div class="vz-note" style="margin:0 0 14px">Adjusted access: you can look around, add notes and move requests along. Money, wallets, people, sign-in PINs and settings are for the Executive Operator.</div>' : '';
 const roleLabel = op => op?.is_genesis ? 'Executive Operator' : tier(op?.total_logs);
 const TIER_COLOR = { Apprentice: 'apprentice', Wrangler: 'wrangler', Architect: 'architect', Operator: 'operator' };
 const agoText = ts => {
@@ -13960,7 +13984,7 @@ function lbClientRow(c, i) {
 const lbSearchBox = (id, ph, val, on) => `<label class="lb-search">${ico(ICON.search)}<input id="${id}" placeholder="${esc(ph)}" value="${esc(val)}" oninput="${on}"></label>`;
 
 async function renderClientsPanel() {
-  if (CL.tab === 'prospects') { if (isExec()) return renderProspectsPanel(); CL.tab = 'members'; }
+  if (CL.tab === 'prospects') { if (isView()) return renderProspectsPanel(); CL.tab = 'members'; }
   const panel = document.getElementById('term-panel');
   if (!panel.querySelector('.cl-wrap')) panel.innerHTML = '<div class="term-panel-empty">Loading…</div>';
   try { await loadPeople(); } catch (e) { panel.innerHTML = `<div class="term-panel-empty">Couldn’t load the network — ${esc(e.message)}</div>`; return; }
@@ -14348,7 +14372,7 @@ async function renderProspectsPanel() {
       <div class="pp-head-acts">
         <button class="pp-btn" onclick="prCopyLink()">${ico(ICON.copy)}Copy request link</button>
         <button class="pp-btn" onclick="prRefresh()">${ico(ICON.search)}Refresh</button>
-      </div></div>`;
+      </div></div>${adjNote()}`;
   if (PR.err || !d) {
     const unset = /prospect_overview|schema cache|could not find/i.test(PR.err || '');
     panel.innerHTML = `<div class="cl-wrap">${head}<div class="pp-card"><div class="rq-empty"><b>${unset ? 'The Prospects tool is not switched on yet' : 'Couldn’t load the requests'}</b>${unset ? 'Its database update (migration 0042) has not been applied to this database.' : esc(PR.err || '')}</div></div></div>`;
@@ -14460,7 +14484,7 @@ function prDraw() {
       <dt>Agreed</dt><dd>${esc(prWhen(p.consent_at))}: “${esc(PR.detail.prospect.consent_text || 'agreed to be contacted')}”</dd>
     </dl>${p.message ? `<div class="rq-msg">${esc(p.message)}</div>` : ''}</div>
     ${isClient ? '' : `<div class="rq-sec"><h4>Move it along</h4><div class="rq-moves">${moves}</div></div>`}
-    ${isClient || isClosed ? '' : `<div class="rq-sec"><h4>Can the network take it?</h4>
+    ${isClient || isClosed || !isExec() ? '' : `<div class="rq-sec"><h4>Can the network take it?</h4>
       <div class="vz-note">Two refusal gates from the canon: the work is over capacity (W × M), or the critical path alone is longer than one member’s window.</div>
       <div class="rq-g2" style="margin-top:12px">
         <label class="pp-field"><span>Size of the work, LOGs (E)</span><input class="rq-in" id="rq-e" type="number" min="0" step="any" value="${p.estimate_logs ?? ''}" oninput="prGate()"></label>
@@ -14476,14 +14500,15 @@ function prDraw() {
       <div class="rq-moves"><button class="pp-btn" onclick="prNote('note')">Add note</button><button class="pp-btn" onclick="prNote('contact')">Log a contact</button></div></form>
       <ul class="rq-log" style="margin-top:14px">${notes.map(n => `<li><small>${esc(prWhen(n.created_at))} · ${({ form: 'Form', note: 'Note', contact: 'Contact', stage: 'Stage' })[n.kind] || n.kind}${n.author && n.author !== 'visitor' ? ' · ' + esc(n.author) : ''}</small>${esc(n.body)}</li>`).join('')}</ul></div>
     <div class="rq-sec" style="display:flex;flex-wrap:wrap;gap:8px">
-      ${isClient || isClosed ? '' : `<button class="pp-btn solid" onclick="prConvert()">Make a client</button>`}
-      <button class="pp-btn rq-danger" onclick="prErase()">Erase this request</button></div>`;
+      ${isClient || isClosed || !isExec() ? '' : `<button class="pp-btn solid" onclick="prConvert()">Make a client</button>`}
+      ${isExec() ? `<button class="pp-btn rq-danger" onclick="prErase()">Erase this request</button>` : ''}</div>`;
   prGate();
 }
 
 // The capacity check, live as the numbers are typed. Nothing is stored except E, the critical path and the date.
 function prUseMembers() { const n = (CL.members || []).filter(m => m.active !== false).length; document.getElementById('rq-m').value = n; prGate(); }
 function prGate() {
+  if (!document.getElementById('rq-gate')) return;
   const out = document.getElementById('rq-gate');
   if (!out) return;
   const v = id => { const x = parseFloat(document.getElementById(id)?.value); return Number.isFinite(x) ? x : 0; };
@@ -16157,8 +16182,9 @@ function secBar(view) {
 
 function setTermView(view) {
   const navView = (view === 'decomposed' || view === 'places' || view === 'analog') ? 'tracker' : SEC_DASH.includes(view) ? 'terminal' : view;
-  const prg = document.getElementById('sb-pr-grp'); if (prg) prg.style.display = isExec() ? '' : 'none';
-  const mng = document.getElementById('sb-money-grp'); if (mng) mng.style.display = isExec() ? '' : 'none';
+  const prg = document.getElementById('sb-pr-grp'); if (prg) prg.style.display = isView() ? '' : 'none';
+  const mng = document.getElementById('sb-money-grp'); if (mng) mng.style.display = isView() ? '' : 'none';
+  const axg = document.getElementById('sb-access-grp'); if (axg) axg.style.display = isExec() ? '' : 'none';
   document.querySelectorAll('.term-sb-item').forEach(el => el.classList.toggle('active', el.dataset.view === navView));
   document.querySelectorAll('.term-sb-subitem[data-sub]').forEach(el => el.classList.toggle('on', el.dataset.sub === view));
   if (view !== 'chat') clearInterval(CH.timer);
@@ -16187,7 +16213,8 @@ function setTermView(view) {
     else if (view === 'ledger') renderLedgerPanel();
     else if (view === 'trades') renderTrackerPanel();
     else if (view === 'cycle') renderCyclePanel();
-    else if (view === 'money') { if (isExec()) renderMoneyPanel(); else setTermView('terminal'); }
+    else if (view === 'money') { if (isView()) renderMoneyPanel(); else setTermView('terminal'); }
+    else if (view === 'access') { if (isExec()) renderAccessPanel(); else setTermView('terminal'); }
     else if (view === 'members' || view === 'clients' || view === 'prospects') { CL.tab = view; renderClientsPanel(); }
     else if (view === 'notifications') renderNotificationsPanel();
     else if (view === 'chat') renderChatPanel();
@@ -16225,6 +16252,49 @@ async function renderMoneyPanel() {
   txDraw();
 }
 async function txRefresh() { try { await txLoad(); TX.err = null; } catch (e) { toast('Couldn’t refresh — ' + (e.message || e)); } if (txOnPanel()) txDraw(); }
+// ── People and access (migration 0049) ──────────────────────────────────────────────────────────────────────────────────
+// The Executive Operator sets each person's level himself. Executive is not given out here: it stays his alone. Adjusted
+// looks at Prospects and Transactions and makes small changes; Member is the ordinary view. The database refuses anyone else.
+const AXS = { rows: null, err: null };
+const AXS_NAME = { executive: 'Executive Operator', adjusted: 'Adjusted', member: 'Member' };
+const axsOnPanel = () => document.getElementById('terminal-shell')?.getAttribute('data-view') === 'access';
+async function axsLoad() { const r = await sb.rpc('access_list'); if (r.error) throw r.error; AXS.rows = r.data || []; }
+async function renderAccessPanel() {
+  const panel = document.getElementById('term-panel');
+  if (!panel.querySelector('.axs-wrap')) panel.innerHTML = '<div class="term-panel-empty">Loading…</div>';
+  try { await axsLoad(); AXS.err = null; } catch (e) { AXS.err = e.message || String(e); }
+  if (!axsOnPanel()) return;
+  axsDraw();
+}
+function axsDraw() {
+  const panel = document.getElementById('term-panel'); if (!panel) return;
+  const head = `<div class="pp-head">
+      <div><h2>People and access</h2><p>Who can do what. You alone are the Executive Operator. An Adjusted person can look at Prospects and Transactions, add notes and move requests along. They cannot change money, wallets, people, sign-in PINs, invites or anything else important. A Member has the ordinary member view.</p></div>
+      <div class="pp-head-acts"><button class="pp-btn" onclick="renderAccessPanel()">${ico(ICON.search)}Refresh</button></div></div>`;
+  if (AXS.err || !AXS.rows) {
+    const unset = /access_list|schema cache|could not find/i.test(AXS.err || '');
+    panel.innerHTML = `<div class="cl-wrap axs-wrap">${head}<div class="pp-card"><div class="rq-empty"><b>${unset ? 'Access levels are not switched on yet' : 'Couldn’t load the list'}</b>${unset ? 'Its database update (migration 0049) has not been applied.' : esc(AXS.err || '')}</div></div></div>`;
+    return;
+  }
+  const row = (r, i) => `<div class="axs-row${i ? '' : ' first'}">
+      <div><b>${esc(r.peer_name)}</b><small>${esc(r.member_id || '')}${r.active === false ? ' · not active' : ''}</small></div>
+      ${r.tier === 'executive'
+        ? `<span class="axs-fixed">${AXS_NAME.executive}${r.id === operator?.id ? ' (you)' : ''}</span>`
+        : `<select class="axs-sel" aria-label="Access level for ${esc(r.peer_name)}" ${r.active === false ? 'disabled' : ''} onchange="axsSet('${esc(r.member_id)}', this.value, '${esc(r.peer_name)}')">
+             ${['adjusted', 'member'].map(t => `<option value="${t}"${r.tier === t ? ' selected' : ''}>${AXS_NAME[t]}</option>`).join('')}</select>`}
+    </div>`;
+  panel.innerHTML = `<div class="cl-wrap axs-wrap">${head}<div class="pp-card axs-card">${AXS.rows.map(row).join('')}</div>
+    <p class="axs-note">A change applies at once, and the person sees it the next time they open a screen. Every change is written to the event log. Adding someone new still happens through an invite.</p></div>`;
+}
+async function axsSet(memberId, tier, name) {
+  try {
+    const r = await sb.rpc('access_set', { p_member_id: memberId, p_tier: tier });
+    if (r.error) throw r.error;
+    toast(`${name} now has ${AXS_NAME[tier]} access.`);
+  } catch (e) { toast('Couldn’t change it — ' + (e.message || e)); }
+  if (axsOnPanel()) renderAccessPanel();
+}
+
 function txDraw() {
   const panel = document.getElementById('term-panel'); if (!panel) return;
   panel.innerHTML = txHTML();
@@ -16268,7 +16338,7 @@ function txRow(r) {
       ${r.note ? `<div class="lb-sub">Note</div><div>${esc(r.note)}</div>` : ''}
       ${r.reverses_id ? `<div class="lb-sub">Reverses</div><div>${esc((TX.rows.find(x => x.id === r.reverses_id) || {}).external_ref || 'an earlier entry')}</div>` : ''}
       <div class="lb-sub">Seal</div><div class="tx-seal">${esc(seal)}…</div>
-      <div class="tx-acts"><button class="pp-btn" onclick="txReverse('${r.id}')">Reverse this entry</button></div>
+      ${isExec() ? `<div class="tx-acts"><button class="pp-btn" onclick="txReverse('${r.id}')">Reverse this entry</button></div>` : ''}
     </div></div>`;
 }
 
@@ -16419,11 +16489,11 @@ function txHTML() {
   const head = `<div class="pp-head">
       <div><h2>Transactions</h2><p>Every payment in and out, in one add-only record. Nothing here can be edited: a mistake is fixed by a new entry that reverses the old one. Amounts and references only, never names or emails.</p></div>
       <div class="pp-head-acts">
-        <button class="pp-btn solid" onclick="txOpenForm()">Record one</button>
-        <button class="pp-btn" onclick="txPickFile()">Import Shopify orders</button>
+        ${isExec() ? `<button class="pp-btn solid" onclick="txOpenForm()">Record one</button>
+        <button class="pp-btn" onclick="txPickFile()">Import Shopify orders</button>` : ''}
         <button class="pp-btn" onclick="txRefresh()">${ico(ICON.search)}Refresh</button>
         <input type="file" id="tx-file" accept=".csv,text/csv" hidden onchange="txFile(this)">
-      </div></div>`;
+      </div></div>${adjNote()}`;
   if (TX.err || !TX.sum) {
     const unset = /ledger_tx|schema cache|could not find/i.test(TX.err || '');
     return `<div class="cl-wrap tx-wrap">${head}<div class="pp-card"><div class="rq-empty"><b>${unset ? 'The Transactions record is not switched on yet' : 'Couldn’t load the transactions'}</b>${unset ? 'Its database update (migration 0046) has not been applied to this database.' : esc(TX.err || '')}</div></div></div>`;

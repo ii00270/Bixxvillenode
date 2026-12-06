@@ -27181,5 +27181,120 @@ async function deliverLeafUI(leafId) {
 /* fields: hairline, rounded */
 .form-input,.prof-field-input,.gw-input,.rel-q-input,.sch-in{border-radius:10px !important}
 </style>
+<style id="bz-look">
+/* ==========================================================================
+   Blitz look across the OS (draft 5 Dec 2026). The Executive Operator: "i want clients and members
+   and all branding to follow that of blitz branding". The Blitz screen and the leaderboard set it:
+   compact rows, the neon gradient (yellow #F3E516, coral #E86553, teal #2A878F) on bars, ranks and
+   the selected control, mist #A8D2CB for "live" and "yours", Anton numbers, mono labels, not wide.
+   Loaded after lg-look; delete this one <style> block to undo it.
+   ========================================================================== */
+:root{--bz-neon:linear-gradient(90deg,#F3E516 0%,#E86553 55%,#2A878F 100%);--bz-neon-v:linear-gradient(180deg,#F3E516,#E86553 55%,#2A878F);--bz-mist:#A8D2CB}
+
+/* ── Members, Clients and Prospects: compact, not wide ── */
+.cl-wrap.lb{max-width:1080px}
+.lb .pp-head{margin-bottom:12px}
+.lb .pp-head h2{font-size:28px;background:var(--bz-neon);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lb .pp-head p{font-size:12px;margin-top:4px}
+.lb-board{gap:8px;margin:2px 0 12px}
+.lb-tile{position:relative;overflow:hidden;border-radius:10px !important;padding:9px 11px}
+.lb-tile::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--bz-neon)}
+.lb-tile b{font-size:24px !important;line-height:1}
+.lb-tile span{margin-top:4px;font:9.5px var(--mono);letter-spacing:.12em}
+.lb-tools{gap:6px;margin-bottom:8px}
+.lb-pill{min-height:0;padding:4px 10px;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;gap:5px}
+.lb-pill.on{background:var(--bz-neon);color:#0b1a20}
+.lb-pill.on em{opacity:.75}
+.lb-search{height:30px;min-width:200px;padding:0 11px;border:1px solid var(--term-line)}
+.lb-search input{font-size:12px !important}
+.lb-list{gap:4px}
+.lb-row{border-radius:10px}
+.lb-row::before{width:3px;background:var(--bz-neon-v)}
+.lb-row::after{display:none}
+.lb-row:hover{background:var(--g-row2,rgba(255,255,255,.07))}
+.lb-row.open{border-color:var(--bz-mist)}
+.lb-main{grid-template-columns:22px 28px minmax(0,1fr) auto 14px;gap:9px;padding:7px 10px 7px 12px}
+.lb-main:focus-visible{border-radius:10px}
+.lb-rk{font:17px var(--lg-display,Anton,sans-serif) !important;color:var(--term-dim)}
+.lb-rk.r1,.lb-rk.r2,.lb-rk.r3{background:var(--bz-neon-v);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lb-av{width:28px;height:28px;font-size:11px;background:var(--g-chip,#222);border:1px solid var(--term-line)}
+.lb-nm b{font-size:13px;font-weight:500;gap:6px}
+.lb-nm small{font-size:10.5px;font-family:var(--mono);margin-top:1px}
+.lb-nm .pp-tier,.lb-nm .pp-standing{font:600 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:1px 6px}
+.lb-live{font:600 8.5px var(--mono);letter-spacing:.1em;padding:1px 6px;color:#0b1a20;background:var(--bz-mist)}
+.lb-live i{width:5px;height:5px;background:#0b1a20}
+.lb-stats{gap:14px}
+.lb-st{min-width:36px}
+.lb-st b{font:500 14px var(--mono);letter-spacing:0}
+.lb-st small{font-size:9px;margin-top:2px}
+.lb-chev{width:13px;height:13px}
+.lb-more{padding:2px 12px 12px}
+.lb-facts{gap:6px;margin:10px 0}
+.lb-fact{position:relative;overflow:hidden;border-radius:8px;padding:7px 9px}
+.lb-fact::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--bz-neon);opacity:.7}
+.lb-fact b{font:18px var(--lg-display,Anton,sans-serif);letter-spacing:.01em}
+.lb-fact small{font:9px var(--mono);letter-spacing:.1em}
+.lb-sub{font:9.5px var(--mono);letter-spacing:.12em;margin:10px 0 5px}
+.lb-chip{font-size:11px;padding:3px 9px}
+.lb-info{font-size:12px;gap:4px}
+.lb-acts{margin-top:10px;gap:6px}
+.lb-empty{padding:12px;border-radius:10px;font-size:12px}
+
+/* ── everywhere: the selected control wears the gradient ── */
+.lg-f{font-size:10.5px;padding:4px 10px;letter-spacing:.06em}
+.lg-f.on,.bf-seg2 button.on,.rkx-seg button.on{background:var(--bz-neon) !important;color:#0b1a20 !important;border-color:transparent !important}
+.lg-f.on span{color:#0b1a20}
+
+/* ── everywhere: progress bars fill with the gradient ── */
+.bz-bar i,.prog-fill,.progress-fill,.dc-prog i,.hud-bar-fill,.vz-bar i,.gm-bar i,.tk-bar i{background:var(--bz-neon) !important}
+
+/* ── rank and tier chips: mono, small ── */
+.pp-tier{font:600 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px}
+/* ── the rest of the screens (Dashboard, Decomposition tabs, Cycle, Agents, Messages, Transactions, Profile) ── */
+/* tabs: the open tab wears the gradient */
+.sec-tabs button.on{background:var(--bz-neon) !important;color:#0b1a20 !important;font-weight:600}
+.sec-tabs button.on svg{color:#0b1a20}
+.dc-tabset{border-radius:999px;padding:2px}
+.dc-tabset button{border-radius:999px;padding:4px 10px;font-size:11.5px}
+.dc-tabset button.on{background:var(--bz-neon) !important;color:#0b1a20 !important;box-shadow:none !important;font-weight:600}
+/* cards: slim, compact, hairline */
+.dc-card,.ap-card,.gm-card,.pp-card,.ca-main,.ca-side,.nt-list,.an-card,.tx-card,.bf-tile,.dc-box{border-radius:12px !important}
+.dc-kpi{padding:9px 11px !important;gap:8px !important}
+.ap-kpi{padding:9px 11px 8px !important}
+.ap-card{padding:8px 10px !important;margin-bottom:5px !important}
+.gm-card{padding:12px !important}
+.tx-card{padding:12px !important;margin-bottom:10px !important}
+.pf-sec{padding:16px 18px !important}
+.rq-sec{padding:12px 16px !important}
+.bf-tile{padding:7px 9px !important}
+/* number tiles: the Blitz gradient line on top */
+.dc-kpi,.ap-kpi,.bf-tile,.tx-card,.vz-tile{position:relative;overflow:hidden}
+.dc-kpi::before,.ap-kpi::before,.bf-tile::before,.tx-card::before,.vz-tile::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--bz-neon);opacity:.85;pointer-events:none}
+.dc-kpi-v,.ap-kpi b{font-family:var(--lg-display,Anton,sans-serif) !important;font-weight:400 !important;letter-spacing:.01em}
+.dc-kpi-h,.ap-kpi-h,.bf-tile > small:first-child,.tx-card h3{font-family:var(--mono) !important;font-size:9.5px !important;letter-spacing:.12em !important;text-transform:uppercase}
+/* rows: compact; the selected one gets mist and a gradient edge */
+.bf-row{border-radius:10px !important;padding:7px 10px !important}
+.bf-row.on{border-color:var(--bz-mist) !important;box-shadow:inset 3px 0 0 #F3E516}
+.cy-row{border-radius:10px;padding:7px 10px;margin-top:6px;border-left-color:var(--bz-mist)}
+.ch-item{border-radius:10px;padding:7px 8px}
+.ch-item.on,.ch-item.active{box-shadow:inset 3px 0 0 #F3E516}
+/* chips: mono, small; a selected chip wears the gradient */
+.bf-chip,.gm-chip,.dh-chip,.ca-chip,.tx-kind{font-family:var(--mono) !important;font-size:9.5px !important;letter-spacing:.06em;text-transform:uppercase}
+.cy-chip{min-height:0;padding:5px 11px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.cy-chip.on{background:var(--bz-neon);color:#0b1a20;border-color:transparent}
+/* pages: not wide; every page title wears the gradient */
+.cy-wrap,.cl-wrap,.nt-wrap,.np-wrap{max-width:1080px}
+.pp-head h2{background:var(--bz-neon);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent;font-size:28px !important}
+/* Cycle: compact term tiles with the gradient line; the start button sized to its words */
+.cy-terms{gap:8px}
+.cy-terms>div{position:relative;overflow:hidden;border-radius:10px !important;padding:9px 11px !important}
+.cy-terms>div::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--bz-neon);opacity:.85}
+.cy-terms b{font-family:var(--lg-display,Anton,sans-serif) !important;font-weight:400 !important;font-size:20px !important;letter-spacing:.01em}
+.cy-wrap .act-btn{width:auto !important;min-width:220px;padding-left:24px !important;padding-right:24px !important}
+/* Dashboard: the wallet card and tiles carry the gradient line */
+.dh-wc::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:var(--bz-neon);opacity:.9;pointer-events:none;z-index:2}
+.dash-mcard,.term-card{border-radius:12px !important}
+@media (max-width:767px){ .lb-main{grid-template-columns:20px 26px minmax(0,1fr) 12px} .lb-stats{display:none} .lb-board{grid-template-columns:repeat(2,minmax(0,1fr))} }
+</style>
 </body>
 </html>

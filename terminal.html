@@ -26795,5 +26795,77 @@ async function deliverLeafUI(leafId) {
   queue();
 })();
 </script>
+<style id="lg-look">
+/* ==========================================================================
+   Land of Geb look in the OS (draft 5 Dec 2026). The Executive Operator loved the
+   landofgeb.net branding and asked for it in the OS: look and type.
+   Anton for headings and big numbers (uppercase, the OS gradient on the main titles),
+   IBM Plex Mono for labels, slim rounded cards with hairline edges and no heavy
+   shadows, and small round pill buttons (mist solid, hairline ghost).
+   Colours come from the OS tokens, so light and dark both follow. Loaded last;
+   delete this one <style> block to undo it all.
+   ========================================================================== */
+:root{--lg-display:'Anton','Impact','Arial Narrow',sans-serif;--lg-neon:linear-gradient(90deg,#F3E516 0%,#E86553 50%,#2A878F 100%)}
+
+/* headings: Anton, uppercase, calmer sizes */
+.dh-name,.ch-top h2,.ap-top h3,.ap-hd h3,.bf-dh h3,.rq-id h3,.dash-greeting-text,.hud-greet,.sig-title,.tk-goal,
+#terminal-shell h1,#terminal-shell h2,.dh-dec-h h3{
+  font-family:var(--lg-display) !important;font-weight:400 !important;text-transform:uppercase;letter-spacing:.01em !important;line-height:1 !important}
+.dh-name{font-size:30px !important;margin-top:12px !important}
+.ch-top h2{font-size:30px !important}
+.ap-top h3,.ap-hd h3,.bf-dh h3,.rq-id h3,.dh-dec-h h3{font-size:22px !important}
+/* the main titles take the OS gradient, as on the site */
+.dh-name,.dash-greeting-text,.hud-greet,.ch-top h2,.sig-title{
+  background:var(--lg-neon);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent}
+
+/* big numbers: Anton */
+.dh-amt,.stat-val,.hud-cycle-num,.hud-project-pct,.hud-role-count,.dr-standing-num,.tk-stat-v,.dash-calc-result-val,
+.lb-tile b,.ap-kpi b,.bf-head-n b,.bw-tot b,.dc-kpi-v,.vz-big,.gm-big,.sk-amount{
+  font-family:var(--lg-display) !important;font-weight:400 !important;letter-spacing:.01em !important}
+.dh-amt{font-size:48px !important}
+
+/* labels: Plex Mono, small caps-style */
+.section-lbl,.form-lbl,.eyebrow,.stat-lbl,.prof-field-lbl,.rel-q-lbl,.ig-k,.empty-label{
+  font-family:var(--mono) !important;text-transform:uppercase;letter-spacing:.14em !important;font-size:10.5px !important}
+
+/* cards: slim radius, hairline edge, no heavy shadow */
+.bz-card,.dh-wc,.dh-day,.dc,.lb-tile,.ap-kpi,.vz-tile,.dash-mcard,.term-card,.rq-card,.bf-card{
+  border-radius:14px !important}
+.bz-card,.lb-tile,.ap-kpi,.dash-mcard,.term-card{box-shadow:0 1px 0 rgba(255,255,255,.03) inset !important;border:1px solid var(--line) !important}
+.dh-wc{border-radius:18px !important;box-shadow:0 10px 26px rgba(0,0,0,.18) !important}
+.dh-day{border-radius:12px !important}
+
+/* buttons: small round pills; solid = mist (teal in light), ghost = hairline */
+.dash-btn,.pp-btn,.pf-btn,.bf-btn,.ap-btn,.lm-btn,.term-card-btn,.act-btn,.act-btn-sm,.gate-btn,.sg-btn{
+  border-radius:999px !important;font-family:var(--mono) !important;text-transform:uppercase;letter-spacing:.1em !important;font-size:10.5px !important;
+  min-height:34px;padding-left:16px !important;padding-right:16px !important;border-color:var(--line2) !important;
+  transition:background .25s,color .25s,border-color .25s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s !important}
+.dash-btn:hover,.pp-btn:hover,.pf-btn:hover,.bf-btn:hover,.ap-btn:hover,.lm-btn:hover,.term-card-btn:hover,.act-btn:hover,.gate-btn:hover{transform:translateY(-1px);border-color:var(--cream) !important}
+.dash-btn.solid,.pp-btn.solid,.pf-btn.solid,.lm-btn.solid,.term-card-btn.primary,.ap-btn.primary,.bf-btn.primary,.act-btn.primary,.gate-btn.solid,.gate-btn.primary{
+  background:var(--green) !important;background-image:none !important;color:var(--on-accent) !important;border-color:var(--green) !important;font-weight:600 !important}
+.dash-btn.solid:hover,.pp-btn.solid:hover,.pf-btn.solid:hover,.lm-btn.solid:hover,.term-card-btn.primary:hover{box-shadow:0 8px 22px rgba(42,135,143,.25) !important}
+.dash-btn.sm,.act-btn-sm{min-height:28px;padding-left:12px !important;padding-right:12px !important;font-size:10px !important}
+
+/* Dashboard details: stats, calendar, wallet label */
+.dh-stat b{font-family:var(--lg-display) !important;font-weight:400 !important;font-size:20px !important;text-transform:uppercase;letter-spacing:.02em}
+.dh-stat > span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.dh-cal-nav2 b,.dh-cal-title{font-family:var(--lg-display) !important;font-weight:400 !important;font-size:18px !important;text-transform:uppercase;letter-spacing:.02em}
+.dh-day b{font-family:var(--lg-display) !important;font-weight:400 !important;font-size:20px !important}
+.dh-day-w,.dh-day > span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.dh-avail{font-family:var(--mono) !important;font-size:10.5px !important;letter-spacing:.14em;text-transform:uppercase}
+
+/* Cycle step headings: Anton, with the hint in mono */
+.cy-h{font-family:var(--lg-display) !important;font-weight:400 !important;font-size:16px !important;letter-spacing:.03em !important;text-transform:uppercase}
+.cy-h span{font-family:var(--mono) !important;font-size:11px !important;font-weight:400 !important;letter-spacing:0 !important;text-transform:none !important}
+
+/* Decomposition: card titles in Anton, KPI labels in mono, pill buttons */
+.dc-card{border-radius:14px !important}
+.dc-card-h > span{font-family:var(--lg-display) !important;font-weight:400 !important;font-size:16px !important;letter-spacing:.03em;text-transform:uppercase}
+.dc-kpi-h{font-family:var(--mono) !important;font-size:10.5px !important;letter-spacing:.12em;text-transform:uppercase}
+.dc-btn{border-radius:999px !important;font-family:var(--mono) !important;font-size:10.5px !important;letter-spacing:.1em;text-transform:uppercase;padding:0 14px !important}
+
+/* fields: hairline, rounded */
+.form-input,.prof-field-input,.gw-input,.rel-q-input,.sch-in{border-radius:10px !important}
+</style>
 </body>
 </html>

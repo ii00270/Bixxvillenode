@@ -11,7 +11,7 @@
 // Database calls (Supabase) are never handled here. The page keeps its own
 // offline copy of data (see "OFFLINE COPY" in terminal.html).
 
-const CACHE_NAME = 'bixxville-v9';   // bump busts every older cache on activate
+const CACHE_NAME = 'bixxville-v10';   // bump busts every older cache on activate
 const LIB_CACHE = 'bixxville-libs-v1';
 const SHELL = ['./', './index.html', './terminal.html', './manifest.json',
   './analog/src/ui.js', './analog/src/canon.js', './analog/src/schema.js', './analog/src/keys.js', './analog/src/store.js', './analog/src/record.js', './analog/src/log.js',

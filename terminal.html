@@ -1135,6 +1135,94 @@ html.theme-light .dc{--dc-card:#FFFFFF;--dc-card2:#F6F6F8;--dc-line:#E5E6EA;--dc
 .dc-tabset button{appearance:none;display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--dc-dim);font-size:12.5px;padding:5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
 .dc-tabset button svg{width:13px;height:13px}
 .dc-tabset button.on{background:var(--dc-card2);color:var(--dc-fg);box-shadow:inset 0 0 0 1px var(--dc-line)}
+/* Discovery (LG-RD/1 form) */
+.ds{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ds .bf-btn.solid{background:var(--dc-fg);color:var(--term-bg);border-color:var(--dc-fg)}
+.ds .bf-btn[disabled]{opacity:.45;cursor:not-allowed}
+.ds label.bf-btn{cursor:pointer}
+.ds-msg{position:relative;padding-right:34px}.ds-msg p{margin:3px 0 0}.ds-msg.bad{border-color:color-mix(in srgb,#E5484D 55%,transparent);background:color-mix(in srgb,#E5484D 9%,transparent)}
+.ds-note.bad{border-color:color-mix(in srgb,#E5484D 55%,transparent);background:color-mix(in srgb,#E5484D 9%,transparent)}
+.ds-x{appearance:none;border:0;background:none;color:var(--dc-dim);font-size:17px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}.ds-x:hover{color:var(--dc-fg);background:var(--dc-card2)}
+.ds-msg>.ds-x{position:absolute;top:6px;right:6px}
+.ds-hero{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-end;padding:18px 20px;border:1px solid var(--dc-line);border-radius:14px;background:var(--dc-card);position:relative;overflow:hidden}
+.ds-hero::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#013B38,#157954 55%,#E6E7E8)}
+.ds-hero>div:first-child{flex:1 1 360px;min-width:0}.ds-hero h2{font:600 22px Inter,system-ui,sans-serif;margin:4px 0 6px;letter-spacing:-.01em}.ds-hero p{color:var(--dc-dim);max-width:64ch;margin:0;line-height:1.5}
+.ds-k{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dc-dim)}
+.ds-acts{display:flex;gap:8px;flex-wrap:wrap}
+.ds-list{display:flex;flex-direction:column;border:1px solid var(--dc-line);border-radius:12px;background:var(--dc-card);overflow:hidden}
+.ds-row{appearance:none;display:grid;grid-template-columns:104px minmax(0,1fr) auto auto 64px;gap:12px;align-items:center;text-align:left;border:0;border-top:1px solid var(--dc-line);background:none;color:var(--dc-fg);padding:11px 14px;cursor:pointer}
+.ds-row:first-child{border-top:0}.ds-row:hover{background:var(--dc-card2)}
+.ds-ref{font:600 12px var(--mono)}.ds-biz{min-width:0}.ds-biz b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-biz small{color:var(--dc-dim);font-size:11.5px}
+.ds-st{font:500 11px Inter,system-ui,sans-serif;font-style:normal;padding:3px 8px;border-radius:999px;border:1px solid var(--dc-line2);color:var(--dc-dim);white-space:nowrap}
+.ds-st.ready{color:#C6A15B;border-color:color-mix(in srgb,#C6A15B 55%,transparent)}.ds-st.mapped{color:#30A46C;border-color:color-mix(in srgb,#30A46C 55%,transparent)}
+.ds-where{display:flex;gap:4px}.ds-where i{font:500 10px var(--mono);font-style:normal;color:var(--dc-dim);border:1px solid var(--dc-line);border-radius:5px;padding:1px 5px}
+.ds-when{color:var(--dc-dim);font-size:11.5px;text-align:right}
+.ds-empty{padding:28px;text-align:center;color:var(--dc-dim);border:1px dashed var(--dc-line2);border-radius:12px}
+.ds-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ds-id{display:flex;align-items:baseline;gap:8px;flex:1 1 220px;min-width:0}.ds-id b{font:600 14px var(--mono)}.ds-id span{color:var(--dc-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-mode{display:flex;padding:3px;border:1px solid var(--dc-line);border-radius:9px;background:var(--dc-card)}
+.ds-mode button{appearance:none;border:0;background:none;color:var(--dc-dim);padding:5px 12px;border-radius:6px;font-size:12.5px;cursor:pointer}.ds-mode button.on{background:var(--dc-card2);color:var(--dc-fg);box-shadow:inset 0 0 0 1px var(--dc-line)}
+.ds-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:4;padding:8px 0;background:var(--term-bg)}
+.ds-go{border-color:#157954!important;color:#30A46C!important}
+.ds-saved{margin-left:auto;color:var(--dc-dim);font-size:11.5px}
+.ds-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:start}
+.ds-form{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ds-side{position:sticky;top:56px;display:flex;flex-direction:column;gap:8px}
+.sd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:16px;align-items:start;margin-top:14px}
+.sd-side{position:sticky;top:56px;border:1px solid var(--dc-line);border-radius:12px;background:var(--dc-card);overflow:hidden}
+.sd-pvh{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dc-dim);padding:9px 12px;border-bottom:1px solid var(--dc-line)}
+#sd-prev{display:block;width:816px;height:calc((100vh - 140px) / .52);border:0;zoom:.52;background:#9AA3A1}
+.sd-pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.sd-pick button{appearance:none;border:1px solid var(--dc-line);background:var(--dc-card);color:var(--dc-dim);border-radius:8px;padding:6px 10px;font-size:12.5px;cursor:pointer;text-align:left}
+.sd-pick button b{font-family:var(--mono);color:var(--dc-fg);margin-right:4px}.sd-pick button.on{border-color:var(--dc-fg);color:var(--dc-fg);background:var(--dc-card2)}
+.sd-hint{display:block;color:var(--dc-faint);font-size:11px;margin-top:3px}
+@media (max-width:980px){.sd-grid{grid-template-columns:1fr}.sd-side{position:static;order:-1}#sd-prev{height:900px;width:816px;zoom:.42}}
+.ds-ro{font-size:13px;line-height:1.4;padding:6px 2px}.ds-ro small{display:block;color:var(--dc-dim);font-size:11.5px;margin-top:2px}
+.ds-tile{border:1px solid var(--dc-line);border-radius:12px;background:var(--dc-card);padding:11px 13px}
+.ds-tile small{display:block;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dc-dim)}
+.ds-tile b{display:block;font:600 20px Inter,system-ui,sans-serif;margin:3px 0 2px}.ds-tile span{color:var(--dc-dim);font-size:12px}
+.ds-tile ul{margin:5px 0 0;padding-left:16px;font-size:12px;color:var(--dc-dim)}.ds-tile li{margin:2px 0}
+.ds-tile.ok{border-color:color-mix(in srgb,#30A46C 50%,transparent)}.ds-tile.warn{border-color:color-mix(in srgb,#C6A15B 60%,transparent)}
+.ds-sec{border:1px solid var(--dc-line);border-radius:14px;background:var(--dc-card);padding:14px 16px;min-width:0;scroll-margin-top:60px}
+.ds-sh{display:flex;gap:11px;align-items:flex-start;margin-bottom:11px}
+.ds-num{flex:none;display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:#013B38;color:#F9F2D6;font:600 12px var(--mono)}
+.ds-sh h3{margin:2px 0 1px;font:600 14.5px Inter,system-ui,sans-serif}.ds-sh p{margin:0;color:var(--dc-dim);font-size:12px;line-height:1.45}
+.ds-fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ds-f{display:flex;flex-direction:column;gap:4px;min-width:0}.ds-f.wide{grid-column:1/-1}.ds-f span{font-size:11.5px;color:var(--dc-dim)}
+.ds-f textarea{resize:vertical;line-height:1.45}
+.ds-tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.ds-t{width:100%;min-width:640px;border-collapse:collapse}
+.ds-t th{font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dc-dim);text-align:left;padding:0 6px 6px 0;vertical-align:bottom;line-height:1.3}
+.ds-t td{padding:3px 6px 3px 0;vertical-align:top}.ds-t .bw-in{padding:6px 8px;font-size:12.5px}
+.ds-t .ds-n{width:30px;color:var(--dc-dim);font:600 11.5px var(--mono);padding-top:9px}
+.ds-t input[type=checkbox]{margin-top:9px;width:16px;height:16px;accent-color:#157954}
+.ds-add{margin-top:6px}
+.ds-calc{margin-top:10px;padding:8px 11px;border-radius:9px;background:var(--dc-card2);color:var(--dc-dim);font-size:12.5px}.ds-calc b{color:var(--dc-fg)}
+.ds-bars{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.ds-bar-row{display:grid;grid-template-columns:minmax(0,160px) 1fr 44px;gap:10px;align-items:center;font-size:12.5px}.ds-bar-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-bar-row b{text-align:right;font:600 12px var(--mono)}
+.ds-track{position:relative;height:8px;border-radius:4px;background:var(--dc-card2)}.ds-track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.ds-track em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--dc-fg);opacity:.6}
+.ds-track .room{background:#30A46C}.ds-track .near{background:#C6A15B}.ds-track .over{background:#E5484D}
+.ds-map{margin-top:12px}.ds-map-h{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dc-dim);margin-bottom:8px}
+.ds-tiers{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.ds-tier{display:flex;flex-direction:column;gap:6px;min-width:130px}.ds-tier small{color:var(--dc-faint);font-size:10.5px}
+.ds-node{appearance:none;text-align:left;border:1px solid var(--dc-line2);background:var(--dc-card2);color:var(--dc-fg);border-radius:8px;padding:6px 8px;font-size:12px;cursor:pointer}
+.ds-node b{font:600 11px var(--mono);color:#30A46C;margin-right:5px}.ds-node.nb{border-color:color-mix(in srgb,#E5484D 60%,transparent)}
+.ds-node.out{background:var(--dc-fg);color:var(--term-bg)}.ds-node.hit{opacity:.45;text-decoration:line-through}
+.ds-map-n{margin:8px 0 0;font-size:12.5px;color:var(--dc-dim)}
+.ds-lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.ds-lv div{border:1px solid var(--dc-line);border-radius:9px;padding:8px 10px}.ds-lv b{display:block;font:600 15px var(--mono)}.ds-lv span{color:var(--dc-dim);font-size:12px}
+.ds-lv .bad{border-color:color-mix(in srgb,#E5484D 55%,transparent);background:color-mix(in srgb,#E5484D 8%,transparent)}
+.ds-surge td{vertical-align:middle}.ds-lvx{font:600 13px var(--mono)}.ds-surge small{color:var(--dc-dim)}.ds-sv{font-size:12.5px}.ds-brk{color:#E5484D}.ds-ok{color:#30A46C}.ds-dim{color:var(--dc-faint)}
+.ds-tick{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12.5px}.ds-tick input{margin-top:2px;width:16px;height:16px;accent-color:#157954}
+.ds-scope{color:var(--dc-faint);font-size:11.5px;margin:0}
+.ds-photos{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ds-photos figure{margin:0;width:110px}.ds-photos img{width:110px;height:142px;object-fit:cover;border-radius:8px;border:1px solid var(--dc-line);cursor:zoom-in;display:block}
+.ds-photos figcaption{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--dc-dim);margin-top:3px}
+.ds-addpic{display:grid;place-items:center;width:110px;height:142px;border:1px dashed var(--dc-line2);border-radius:8px;color:var(--dc-dim);font-size:12.5px;cursor:pointer;text-align:center}
+.ds-addpic:hover{color:var(--dc-fg);border-color:var(--dc-fg)}
+.ds-big{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:max(16px,env(safe-area-inset-top,0px)) 16px}
+.ds-big img{max-width:100%;max-height:calc(100% - 60px);object-fit:contain;border-radius:6px}.ds-big .bf-btn{color:#fff;border-color:#fff}
+@media (max-width:980px){.ds-grid{grid-template-columns:1fr}.ds-side{position:static;order:-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media (max-width:640px){.ds-row{grid-template-columns:1fr auto;row-gap:4px}.ds-ref{grid-column:1}.ds-biz{grid-column:1/-1;grid-row:2}.ds-where,.ds-when{display:none}.ds-saved{margin-left:0;width:100%}.ds-sec{padding:12px}}
 .dc-range{font-size:12px;color:var(--dc-dim);border:1px solid var(--dc-line);border-radius:8px;padding:6px 10px;background:var(--dc-card)}
 /* cards */
 .dc-body{display:flex;flex-direction:column;gap:12px}
@@ -17065,12 +17153,1467 @@ async function apLog() {
   } catch (e) { toast(e.message || String(e)); }
 }
 
+// <discovery>
+// ── DISCOVERY: the Readiness Decomposition, filled in with the client at the discovery meeting (standard LG-RD/1,
+// spec/RD_FORM_STANDARD.md, migration 0052). An Architect, an Operator, the Adjusted member or the Executive Operator fills it
+// in here. It is kept sealed on this device (the device code) and in the network once 0052 is applied. Pictures of a paper
+// form can be added and read into a draft by BIX AI (a person checks every field). It prints as the branded PDF
+// (OWAV pattern, the Land of Geb mark, the Bixxville wordmark) and downloads as a signed .bixx. The Executive Operator turns
+// the fix order into a map and opens the Blitz start already filled in. The Executive still declares the Blitz. ──
+const DS = { list: null, net: null, cur: null, msg: null, busy: false, timer: null, out: '', locked: 0 };
+const dsCan = () => !!operator && (isView() || ['Architect', 'Operator'].includes(tier(operator.total_logs)));
+const dsOn = () => document.getElementById('terminal-shell')?.dataset.view === 'tracker' && DC.tab === 'discovery';
+const DS_TIERS = ['apprentice', 'wrangler', 'architect', 'operator'];
+const DS_LIMITS = 'We do not do work that needs a licence, such as legal, medical or electrical. We tell you plainly, and point you to someone who holds one.';
+const DS_SCOPE = 'Planning, analysis and administrative services. Not engineering, safety certification, legal, financial or medical advice.';
+const DS_LEVELS = [1, 1.25, 1.5, 2];
+const dsNum = v => { const n = parseFloat(String(v ?? '').replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : null; };
+const dsTxt = v => String(v ?? '').trim();
+
+function dsBlank() {
+  return { v: 1, mode: 'short', example: false,
+    client: { name: '', business: '', date: '', ref: '', operation: '', prepared: '', preparedBy: '', checkedBy: '' },
+    intents: [0, 1, 2].map(() => ({ what: '', by: '', done: '' })),
+    answer: { point: '', what: '', short: '' },
+    tasks: ['A', 'B', 'C', 'D', 'E'].map(id => ({ id, name: '', who: '', waits: '', hours: '', backup: '' })),
+    spof: [0, 1, 2].map(() => ({ what: '', why: '', gone: '', fix: '' })),
+    over: [0, 1, 2].map(() => ({ step: '', unit: '', now: '', load: '', after: '', sign: '' })),
+    surge: { custom: '', sees: ['', '', '', '', ''], m: 1 },
+    weak: [0, 1, 2].map(() => ({ point: '', kind: '', bad: '', fix: '', effort: '' })),
+    fixes: [0, 1, 2].map(() => ({ fix: '', check: '', fixes: '', waits: '', hours: '', owner: '', week: '', done: false, tier: 'apprentice' })),
+    keys: [0, 1, 2].map(() => ({ name: '', fix: '', step: '', why: '' })),
+    next: { unlocks: '' }, refer: '',
+    pay: { start: '', due: '' },
+    sign: { prep: { name: '', date: '' }, check: { name: '', date: '' }, client: { name: '', date: '' } },
+    consent: { no_minors: false },
+    // Proof: the after-document. Each row lines up with the Discovery row of the same number (intents, fixes, over).
+    proof: { by: '', date: '', left: '',
+      intents: [0, 1, 2].map(() => ({ met: '', evidence: '', date: '' })),
+      fixes: [0, 1, 2].map(() => ({ passed: '', evidence: '', date: '' })),
+      over: [0, 1, 2].map(() => ({ now: '', load: '' })),
+      client: { name: '', date: '' } } };
+}
+// Keeps the proof rows lined up with the Discovery rows they answer.
+function dsProofAlign(d) {
+  const t = dsBlank().proof;
+  for (const k of ['intents', 'fixes', 'over']) {
+    const a = d.proof[k];
+    while (a.length < d[k].length) a.push({ ...t[k][0] });
+    a.length = d[k].length;
+  }
+  return d;
+}
+// Brings any LG-RD/1 data (the stand-alone report's export, a picture read, an older save) to the full shape. Unknown fields are dropped.
+function dsShape(x) {
+  const b = dsBlank();
+  if (!x || typeof x !== 'object') return b;
+  const str = v => String(v ?? '').slice(0, 4000);
+  const fill = (t, s) => {
+    if (!s || typeof s !== 'object') return t;
+    for (const k of Object.keys(t)) {
+      const v = s[k]; if (v == null) continue;
+      if (Array.isArray(t[k])) { if (Array.isArray(v)) { const tpl = t[k][0]; t[k] = v.slice(0, 60).map(r => typeof tpl === 'string' ? str(r) : fill(JSON.parse(JSON.stringify(tpl)), r)); } }
+      else if (typeof t[k] === 'object') fill(t[k], v);
+      else t[k] = typeof t[k] === 'boolean' ? !!v : typeof t[k] === 'number' ? (Number(v) || 0) : str(v);
+    }
+    return t;
+  };
+  fill(b, x);
+  b.v = 1; b.mode = x.mode === 'long' ? 'long' : 'short'; b.example = !!x.example;
+  b.fixes.forEach(f => { if (!DS_TIERS.includes(f.tier)) f.tier = 'apprentice'; });
+  b.proof.intents.forEach(r => { if (!['yes', 'partly', 'no'].includes(r.met)) r.met = ''; });
+  b.proof.fixes.forEach(r => { if (!['yes', 'no'].includes(r.passed)) r.passed = ''; });
+  return dsProofAlign(b);
+}
+const dsIsForm = x => !!x && typeof x === 'object' && Number(x.v) === 1 && x.client && typeof x.client === 'object' && Array.isArray(x.fixes);
+const dsRec = (data, extra) => ({ lid: crypto.randomUUID(), id: null, status: 'draft', map_id: null, data, photos: [], sha: '', savedAt: null, netAt: null, ...extra });
+
+// ── the numbers the form produces (the same rules as the stand-alone report) ──
+function dsCalc(d) {
+  const ids = new Set(d.tasks.map(t => String(t.id).toUpperCase()));
+  const deps = {}, unknown = {};
+  d.tasks.forEach(t => {
+    const w = String(t.waits || '').toUpperCase().split(/[\s,;/]+/).filter(Boolean);
+    deps[t.id] = w.filter(x => ids.has(x) && x !== String(t.id).toUpperCase());
+    unknown[t.id] = w.filter(x => !ids.has(x) && !/^(NOTHING|NONE|-|—)$/.test(x));
+  });
+  const depth = {}, seen = new Set();
+  const dep = id => {
+    if (depth[id] != null) return depth[id];
+    if (seen.has(id) || !deps[id]) return 0;
+    seen.add(id); const r = deps[id].length ? 1 + Math.max(...deps[id].map(dep)) : 0; seen.delete(id);
+    return (depth[id] = r);
+  };
+  d.tasks.forEach(t => dep(t.id));
+  const maxD = Math.max(0, ...Object.values(depth));
+  const kids = {}; d.tasks.forEach(t => { kids[t.id] = []; });
+  Object.entries(deps).forEach(([id, ds]) => ds.forEach(x => kids[x] && kids[x].push(id)));
+  const downstream = id => { const out = new Set(), st = [...(kids[id] || [])]; while (st.length) { const x = st.pop(); if (!out.has(x)) { out.add(x); st.push(...(kids[x] || [])); } } return out; };
+  const named = d.tasks.filter(t => dsTxt(t.name));
+  const hours = named.reduce((a, t) => a + (dsNum(t.hours) || 0), 0);
+  const noBackup = named.filter(t => /^n/i.test(dsTxt(t.backup)));
+  const over = d.over.map(o => { const n = dsNum(o.now), l = dsNum(o.load); return n && l ? n / l : null; });
+  const firstIdx = over.reduce((b, x, i) => (x != null && (b < 0 || x < over[b]) ? i : b), -1);
+  const fixes = d.fixes.filter(f => dsTxt(f.fix));
+  const fixLogs = fixes.reduce((a, f) => a + Math.max(1, Math.ceil(dsNum(f.hours) || 0)), 0);
+  const logs = fixes.length ? fixLogs + 1 : 0;                       // + 1 LOG: the review with the client that closes the map
+  const size = logs ? BZ_SIZES.find(([, n]) => n >= logs) || null : null;
+  return { deps, unknown, depth, maxD, downstream, named, hours, noBackup, over, firstIdx, first: firstIdx >= 0 ? over[firstIdx] : null,
+    fixes, fixLogs, logs, folders: Math.ceil(logs / 4), size };
+}
+const dsPct = x => x == null ? '—' : Math.round(100 / x) + '%';
+const dsBand = x => x == null ? '' : 1 / x >= 1 ? 'over' : 1 / x >= .75 ? 'near' : 'room';
+const dsX = x => x == null ? '—' : (Math.round(x * 100) / 100).toFixed(2).replace(/\.?0+$/, '') + '×';
+
+// What must be filled in before a form is "ready".
+function dsMissing(d) {
+  const m = [], C = dsCalc(d), t = dsTxt;
+  if (!t(d.client.business)) m.push('The business name (section 1).');
+  if (!t(d.client.name)) m.push('The client’s name (section 1).');
+  if (!/^LG-RD-\d{4,6}$/.test(t(d.client.ref).toUpperCase())) m.push('A ref like LG-RD-0001 (section 1).');
+  if (!d.intents.some(r => t(r.what))) m.push('What they intend to complete (section 2).');
+  d.intents.forEach((r, i) => { if (t(r.what) && !t(r.done)) m.push(`Intention ${i + 1}: how they will know it is complete (section 2).`); });
+  if (!t(d.answer.point)) m.push('Where it breaks first (section 3).');
+  if (!C.named.length) m.push('At least one of their tasks (section 4).');
+  if (!C.fixes.length) m.push('At least one fix in the fix order (section 8).');
+  C.fixes.forEach((f, i) => { if (!t(f.check)) m.push(`Fix ${i + 1}: how you know it is done.`); if (!dsNum(f.hours)) m.push(`Fix ${i + 1}: the hours.`); });
+  if (d.mode === 'long') {
+    if (!d.spof.some(r => t(r.what))) m.push('At least one single point of failure (section 5).');
+    if (!d.over.some(r => dsNum(r.now) && dsNum(r.load))) m.push('One overload line with “handles now” and “load today” (section 6).');
+    if (!d.weak.some(r => t(r.point))) m.push('At least one weak point (section 7).');
+  }
+  return m;
+}
+
+// ── Proof: the opposite of Discovery. What they intended and each fix's check, marked against what was done, with evidence,
+// and the same overload steps measured again. ──
+function dsProofCalc(d) {
+  const C = dsCalc(d), t = dsTxt, P = d.proof;
+  const intents = d.intents.map((r, i) => ({ r, p: P.intents[i] || {}, i })).filter(x => t(x.r.what));
+  const fixes = d.fixes.map((r, i) => ({ r, p: P.fixes[i] || {}, i })).filter(x => t(x.r.fix));
+  const over = d.over.map((o, i) => {
+    const n = dsNum(o.now), l = dsNum(o.load); if (!(n && l)) return null;
+    const p = P.over[i] || {}, n2 = dsNum(p.now), l2 = dsNum(p.load) || l;
+    return { o, p, i, before: n / l, after: n2 ? n2 / l2 : null };
+  }).filter(Boolean);
+  const measured = over.filter(x => x.after != null).length;
+  return { C, intents, fixes, over, measured,
+    met: intents.filter(x => x.p.met === 'yes').length, partly: intents.filter(x => x.p.met === 'partly').length,
+    passed: fixes.filter(x => x.p.passed === 'yes').length,
+    passedLogs: fixes.filter(x => x.p.passed === 'yes').reduce((a, x) => a + Math.max(1, Math.ceil(dsNum(x.r.hours) || 0)), 0),
+    before: C.first, after: measured ? Math.min(...over.map(x => x.after ?? x.before)) : null };
+}
+// What the proof still needs before the client signs it.
+function dsProofMissing(d) {
+  const P = dsProofCalc(d), m = [], t = dsTxt;
+  if (!P.intents.length) m.push('The Discovery form names nothing they intend to complete (Discovery, section 2).');
+  P.intents.forEach((x, j) => { if (!x.p.met) m.push(`Intention ${j + 1}: was it met?`); else if (!t(x.p.evidence)) m.push(`Intention ${j + 1}: what shows it.`); });
+  P.fixes.forEach((x, j) => { if (!x.p.passed) m.push(`Fix ${j + 1}: did its check pass?`); else if (x.p.passed === 'yes' && !t(x.p.evidence)) m.push(`Fix ${j + 1}: what shows it passed.`); });
+  if (P.over.length && !P.measured) m.push('Measure at least one overload step again (section 3).');
+  if (!t(d.proof.by)) m.push('Who delivered it.');
+  if (!t(d.proof.client.name) || !t(d.proof.client.date)) m.push('The client’s sign-off.');
+  return m;
+}
+
+// ── storage: sealed on this device (the same device code as contract files), and in the network (migration 0052) ──
+const dsLocalKey = lid => 'disc:' + lid;
+async function dsLocalPut(r) {
+  const { dirty, ...keep } = r;
+  await blPut('keys', dsLocalKey(r.lid), { sealed: await VT.seal(VS.key, JSON.stringify(keep), dsLocalKey(r.lid)), savedAt: new Date().toISOString() });
+}
+async function dsLocalAll() {
+  const st = await blStore('keys');
+  const keys = (await blReq(st.getAllKeys())).filter(k => String(k).startsWith('disc:'));
+  DS.locked = VS.key ? 0 : keys.length;
+  if (!VS.key) return [];
+  const out = [];
+  for (const k of keys) {
+    try { const v = await blGet('keys', k); const t = v?.sealed ? await VT.open(VS.key, v.sealed, k) : null; if (t) out.push(JSON.parse(t)); } catch (e) {}
+  }
+  return out;
+}
+const dsNoNet = e => e && (e.code === 'PGRST202' || /could not find the function|does not exist|schema cache/i.test(e.message || ''));
+async function dsLoad() {
+  const local = await dsLocalAll().catch(() => []);
+  let net = [];
+  try {
+    const { data, error } = await sb.rpc('discovery_list');
+    if (error) { if (dsNoNet(error)) DS.net = false; else { DS.net = true; DS.msg = DS.msg || { kind: 'bad', head: 'Could not read the network copies', lines: [error.message] }; } }
+    else { DS.net = true; net = data || []; }
+  } catch (e) { DS.net = DS.net ?? null; }
+  const rows = local.map(r => ({ lid: r.lid, id: r.id, ref: r.data.client.ref, business: r.data.client.business, form: r.data.mode, status: r.status,
+    updated: r.savedAt, photos: r.photos.length, map_id: r.map_id, proof: !!dsTxt(r.data.proof?.client?.name), here: true, there: !!(r.id && net.some(n => n.id === r.id)), example: r.data.example }));
+  for (const n of net) if (!rows.some(r => r.id === n.id)) rows.push({ lid: null, id: n.id, ref: n.ref, business: n.business, form: n.form, status: n.status, map_id: n.map_id, proof: !!n.proof_signed, updated: n.updated_at, photos: n.photos, here: false, there: true, by: n.by_name });
+  for (const r of rows) { const n = net.find(x => x.id === r.id); if (n) { r.status = n.status; r.map_id = n.map_id || r.map_id; r.by = n.by_name; r.proof = r.proof || !!n.proof_signed; } }
+  DS.list = rows.sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || '')));
+}
+function dsNextRef() {
+  const nums = (DS.list || []).map(r => +(String(r.ref || '').match(/^LG-RD-(\d+)$/i)?.[1] || 0));
+  return 'LG-RD-' + String(Math.max(0, ...nums) + 1).padStart(4, '0');
+}
+async function dsSha(d) { return BXF.sha(BXF.canon(d)); }
+
+// ── screens ──
+async function renderDiscoveryPanel() {
+  const panel = document.getElementById('term-panel');
+  panel.classList.add('dc-on');
+  if (!dsCan()) { DC.tab = 'overview'; return renderDcOverview(); }
+  if (!panel.querySelector(':scope > .dc-body')) panel.innerHTML = dcHeadHtml('discovery') + '<div class="dc dc-body"><div class="dc-loading">Reading the discovery forms…</div></div>';
+  if (!DS.cur) await dsLoad();
+  if (!dsOn()) return;
+  dsDraw();
+}
+function dsDraw() {
+  if (!dsOn()) return;
+  const body = document.querySelector('#term-panel .dc-body');
+  if (!body) return;
+  body.innerHTML = `<div class="ds">${vtPanelHtml()}${dsMsgHtml()}${DS.cur ? dsEditHtml() : dsListHtml()}</div>`;
+  if (DS.cur) dsPaint();
+}
+// The contract-file screens redraw through bfRedraw (the device-code prompt uses it too); on this tab it draws Discovery.
+{ const _bf = bfRedraw; bfRedraw = function () { if (DC.tab === 'discovery') return dsDraw(); if (DC.tab === 'digest') return sdDraw(); return _bf.apply(this, arguments); }; }
+function dsSay(kind, head, lines) { DS.msg = { kind, head, lines: lines || [] }; dsDraw(); document.querySelector('#term-panel .ds-msg')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+const dsMsgHtml = () => DS.msg ? `<div class="bf-note ds-msg ${DS.msg.kind}" role="status"><b>${esc(DS.msg.head)}</b>${DS.msg.lines.map(l => `<p>${esc(l)}</p>`).join('')}<button class="ds-x" onclick="DS.msg=null;dsDraw()" aria-label="Close">×</button></div>` : '';
+const DS_ST = { draft: 'Draft', ready: 'Ready for review', mapped: 'Mapped' };
+
+function dsListHtml() {
+  const rows = DS.list || [];
+  const net = DS.net === false ? `<div class="bf-note ds-note"><b>Kept on this device for now.</b> Forms are sealed on this device with your device code. The network copy (shared with the Executive Operator) starts once migration 0052 is applied.</div>` : '';
+  const locked = DS.locked ? `<div class="bf-note ds-note"><b>${DS.locked} form${DS.locked === 1 ? '' : 's'} on this device ${DS.locked === 1 ? 'is' : 'are'} locked.</b> <button class="bf-btn" onclick="vtRequire(async()=>{await dsLoad();dsDraw();})">Unlock</button></div>` : '';
+  const list = rows.length ? `<div class="ds-list">${rows.map(r => `<button class="ds-row" onclick="dsOpen(${r.lid ? `'${esc(r.lid)}'` : 'null'},${r.id ? `'${esc(r.id)}'` : 'null'})">
+      <span class="ds-ref">${esc(r.ref || 'No ref')}</span>
+      <span class="ds-biz"><b>${esc(r.business || 'Untitled business')}</b><small>${r.form === 'long' ? 'Long form' : 'Short form'}${r.photos ? ` · ${r.photos} picture${r.photos === 1 ? '' : 's'}` : ''}${r.by ? ' · ' + esc(r.by) : ''}${r.example ? ' · mock' : ''}${r.proof ? ' · proof signed' : ''}</small></span>
+      <span class="ds-st ${esc(r.status)}">${DS_ST[r.status] || esc(r.status)}</span>
+      <span class="ds-where">${r.here ? '<i title="Sealed on this device">Device</i>' : ''}${r.there ? '<i title="In the network">Network</i>' : ''}</span>
+      <span class="ds-when">${r.updated ? dcWhen(r.updated) : ''}</span></button>`).join('')}</div>`
+    : `<div class="ds-empty">No discovery forms yet. Start one with the client at the discovery meeting, or upload a picture of a paper form.</div>`;
+  return `<div class="ds-hero">
+      <div><small class="ds-k">Service 01 · Readiness Decomposition · LG-RD/1</small><h2>Discovery</h2>
+      <p>Fill this in with the client during the discovery meeting. The live breakdown builds as you type. Save it, print the branded PDF, or download the signed .bixx. The Executive Operator turns the fix order into a map and starts the Blitz.</p></div>
+      <div class="ds-acts">
+        <button class="bf-btn solid" onclick="dsNew('short')">+ Short form</button>
+        <button class="bf-btn" onclick="dsNew('long')">+ Long form</button>
+        <label class="bf-btn">Upload a picture or file<input type="file" hidden multiple accept="image/*,application/pdf,.bixx,.json,application/json" onchange="dsUpload(this)"></label>
+        <button class="bf-btn" onclick="dsPdf(true,'short')">Blank short form (PDF)</button>
+        <button class="bf-btn" onclick="dsPdf(true,'long')">Blank long form (PDF)</button>
+        <button class="bf-btn" onclick="dsPdf(true,null,true)">Blank proof sheet (PDF)</button>
+      </div></div>${net}${locked}${list}`;
+}
+function dsNew(mode) {
+  vtRequire(async () => {
+    if (!DS.list) await dsLoad();
+    const d = dsBlank(); d.mode = mode; d.client.ref = dsNextRef(); d.client.date = bzToday(); d.client.preparedBy = operator?.peer_name || '';
+    DS.cur = dsRec(d); DS.msg = null; DS.out = ''; dsDraw(); window.scrollTo?.(0, 0);
+  });
+}
+async function dsOpen(lid, id) {
+  vtRequire(async () => {
+    DS.msg = null; DS.out = '';
+    let r = null;
+    if (lid) { const v = await blGet('keys', dsLocalKey(lid)); const t = v?.sealed ? await VT.open(VS.key, v.sealed, dsLocalKey(lid)) : null; r = t ? JSON.parse(t) : null; }
+    if (id && DS.net) {
+      const { data, error } = await sb.rpc('discovery_get', { p_id: id });
+      if (!error && data && (!r || String(data.updated_at) > String(r.netAt || ''))) {
+        r = { ...(r || dsRec(null)), id: data.id, status: data.status, map_id: data.map_id, data: dsShape(data.data), photos: Array.isArray(data.photos) ? data.photos : [], sha: data.sha256 || '', netAt: data.updated_at };
+      } else if (error && !r) return dsSay('bad', 'Could not open the form', [error.message]);
+    }
+    if (!r) return dsSay('bad', 'Could not open the form', ['It is not on this device, and the network copy could not be read.']);
+    r.data = dsShape(r.data); DS.cur = r; dsDraw(); window.scrollTo?.(0, 0);
+  });
+}
+function dsClose() { if (DS.cur?.dirty && VS.key) dsLocalPut(DS.cur).catch(() => {}); DS.cur = null; DS.msg = null; dsLoad().then(dsDraw); }
+
+// ── the form ──
+const dsV = p => p.split('.').reduce((o, k) => o?.[k], DS.cur.data) ?? '';
+const dsF = (p, label, o = {}) => `<label class="ds-f${o.wide ? ' wide' : ''}"><span>${esc(label)}</span>${o.area
+  ? `<textarea class="bw-in" rows="${o.rows || 2}" data-p="${p}" oninput="dsSet(this)" placeholder="${esc(o.ph || '')}">${esc(String(dsV(p)))}</textarea>`
+  : `<input class="bw-in"${o.type ? ` type="${o.type}"` : ''} data-p="${p}" value="${esc(String(dsV(p)))}" oninput="dsSet(this)" placeholder="${esc(o.ph || '')}">`}</label>`;
+function dsCell(p, c) {
+  const v = dsV(p);
+  if (c.t === 'sel') return `<select class="bw-in" data-p="${p}" onchange="dsSet(this)" aria-label="${esc(c.l)}">${(c.o.some(([val]) => val === String(v)) ? c.o : [...c.o, [esc(String(v)), esc(String(v))]]).map(([val, lab]) => `<option value="${val}"${String(v) === val ? ' selected' : ''}>${lab}</option>`).join('')}</select>`;
+  if (c.t === 'chk') return `<input type="checkbox" data-p="${p}"${v ? ' checked' : ''} onchange="dsSet(this)" aria-label="${esc(c.l)}">`;
+  return `<input class="bw-in"${c.type ? ` type="${c.type}"` : ''} data-p="${p}" value="${esc(String(v))}" oninput="dsSet(this)"${c.ph ? ` placeholder="${esc(c.ph)}"` : ''} aria-label="${esc(c.l)}">`;
+}
+function dsTable(key, cols, num) {
+  const rows = DS.cur.data[key];
+  return `<div class="ds-tw"><table class="ds-t"><thead><tr>${num ? '<th class="ds-n">#</th>' : ''}${cols.map(c => `<th${c.w ? ` style="width:${c.w}"` : ''}>${esc(c.l)}</th>`).join('')}<th class="ds-n"></th></tr></thead>
+    <tbody>${rows.map((r, i) => `<tr data-row="${key}.${i}">${num ? `<td class="ds-n">${num(i)}</td>` : ''}${cols.map(c => `<td>${dsCell(`${key}.${i}.${c.k}`, c)}</td>`).join('')}<td class="ds-n"><button class="ds-x" onclick="dsRow('${key}',${i})" aria-label="Remove row ${i + 1}">×</button></td></tr>`).join('')}</tbody></table></div>
+    <button class="bf-btn ds-add" onclick="dsRow('${key}')">+ Add a row</button>`;
+}
+const dsSec = (n, title, sub, body, cls = '') => `<section class="ds-sec ${cls}" id="ds-s${n}"><div class="ds-sh"><span class="ds-num">${n}</span><div><h3>${esc(title)}</h3>${sub ? `<p>${esc(sub)}</p>` : ''}</div></div>${body}</section>`;
+
+function dsTopHtml() {
+  const c = DS.cur, d = c.data, long = d.mode === 'long', pv = c.view === 'proof';
+  return `<div class="ds-top">
+      <button class="bf-btn" onclick="dsClose()">‹ All forms</button>
+      <div class="ds-id"><b>${esc(d.client.ref || 'No ref')}</b><span>${esc(d.client.business || 'New discovery')}</span><em class="ds-st ${esc(c.status)}">${DS_ST[c.status]}</em></div>
+      <div class="ds-mode" role="group" aria-label="Before or after"><button class="${pv ? '' : 'on'}" onclick="dsView('')">Discovery</button><button class="${pv ? 'on' : ''}" onclick="dsView('proof')">Proof</button></div>
+      ${pv ? '' : `<div class="ds-mode" role="group" aria-label="Form length"><button class="${long ? '' : 'on'}" onclick="dsMode('short')">Short</button><button class="${long ? 'on' : ''}" onclick="dsMode('long')">Long</button></div>`}
+    </div>`;
+}
+function dsView(v) { const c = DS.cur; if (!c) return; c.view = v === 'proof' ? 'proof' : ''; dsProofAlign(c.data); DS.out = ''; DS.msg = null; dsDraw(); window.scrollTo?.(0, 0); }
+function dsEditHtml() {
+  if (DS.cur.view === 'proof') return dsProofEditHtml();
+  const c = DS.cur, d = c.data, long = d.mode === 'long', ex = isExec();
+  const lockNote = c.status === 'mapped' && !ex ? '<div class="bf-note ds-note"><b>This form is already a map.</b> Only the Executive Operator can change it now. You can still fill in its Proof.</div>' : '';
+  const mock = d.example ? '<div class="bf-note ds-note bad"><b>Mock example.</b> It can be printed, but it never enters the live OS or becomes a map.</div>' : '';
+  const ai = c.aiDraft ? `<div class="bf-note ds-note"><b>Read from the pictures by BIX AI. This is a draft.</b> Check every field against the paper before you save it as ready.${c.unclear?.length ? ` Hard to read: ${esc(c.unclear.slice(0, 12).join(', '))}.` : ''}</div>` : '';
+  const YN = [['', '—'], ['yes', 'Yes'], ['no', 'No']], KIND = [['', '—'], ['No backup', 'No backup'], ["Can't keep up", 'Can’t keep up']], BAD = [['', '—'], ['High', 'High'], ['Medium', 'Medium'], ['Low', 'Low']], TI = DS_TIERS.map(t => [t, t[0].toUpperCase() + t.slice(1)]);
+  return `${dsTopHtml()}
+    <div class="ds-bar">
+      <button class="bf-btn solid" onclick="dsSave('draft')">Save</button>
+      <button class="bf-btn" onclick="dsSave('ready')">Save as ready</button>
+      <button class="bf-btn" onclick="dsPdf(false)">PDF</button>
+      <button class="bf-btn" onclick="dsDownload()">.bixx</button>
+      ${ex ? `<button class="bf-btn ds-go" onclick="dsMakeMap()" ${d.example ? 'disabled' : ''}>${c.map_id ? 'Open the map' : 'Create the map'}</button>` : ''}
+      ${ex && c.map_id ? '<button class="bf-btn ds-go" onclick="dsBlitz()">Set up the Blitz</button>' : ''}
+      <span class="ds-saved" id="ds-saved">${dsSavedText()}</span>
+    </div>${lockNote}${mock}${ai}
+    <div class="ds-grid"><div class="ds-form">
+    ${dsSec('P', 'Pictures of a paper form', 'Optional. Take or add a picture of each page. BIX AI can read them into a draft, then you check it.', dsPhotosHtml(), 'ds-pics')}
+    ${dsSec(1, 'The client and the meeting', 'Who it is for, and the operation in their own words.', `<div class="ds-fs">
+      ${dsF('client.name', 'Client name')}${dsF('client.business', 'Business')}${dsF('client.date', 'Meeting date', { type: 'date' })}${dsF('client.ref', 'Ref', { ph: 'LG-RD-0001' })}
+      ${dsF('client.preparedBy', 'Prepared by')}${dsF('client.checkedBy', 'Checked by')}
+      ${dsF('client.operation', 'The operation, in the client’s own words', { area: true, wide: true, ph: 'One sentence. What they do, for whom, and by when.' })}</div>`)}
+    ${dsSec(2, 'What they intend to complete', 'In their own words: what they mean to finish, by when, and how they will know it is complete. Proof is measured against this.', dsTable('intents', [
+      { k: 'what', l: 'What they intend to complete' }, { k: 'by', l: 'By when', w: '15%', ph: 'e.g. end of March' }, { k: 'done', l: 'They will know it is complete when' }], i => i + 1))}
+    ${dsSec(3, 'The answer', 'Where they break first, and what happens when they do.', `<div class="ds-fs">
+      ${dsF('answer.point', 'Where it breaks first', { area: true, wide: true })}${dsF('answer.what', 'What happens when it breaks', { area: true, wide: true })}
+      ${dsF('answer.short', 'Hours short at their peak', { ph: 'e.g. 6 h a week' })}</div><div class="ds-calc" data-c="answer"></div>`)}
+    ${dsSec(4, 'Their tasks', 'Everything the operation does in a normal week. “Waits on” uses the task letters.', dsTable('tasks', [
+      { k: 'id', l: 'ID', w: '52px' }, { k: 'name', l: 'Task' }, { k: 'who', l: 'Who does it', w: '16%' }, { k: 'waits', l: 'Waits on', w: '13%', ph: 'A, B' },
+      { k: 'hours', l: 'Hours / week', w: '11%' }, { k: 'backup', l: 'Backup?', w: '11%', t: 'sel', o: YN }]) + (long ? '<div class="ds-map" data-c="map"></div>' : ''))}
+    ${dsSec(5, 'Single points of failure', 'One person, supplier or tool everything waits on.', dsTable('spof', [{ k: 'what', l: 'Who or what' }, { k: 'why', l: 'Why there is no backup' }, { k: 'gone', l: 'If it is gone for a day' }, { k: 'fix', l: 'Fix' }], i => 'S' + (i + 1)))}
+    ${dsSec(6, 'Overload points', 'What one step handles now against today’s load. 100% or more is over: exactly full counts as broken.', dsTable('over', [
+      { k: 'step', l: 'Step', w: '20%' }, { k: 'unit', l: 'Unit', w: '10%' }, { k: 'now', l: 'Handles now (a day)', w: '13%' }, { k: 'load', l: 'Load today (a day)', w: '13%' }, { k: 'after', l: 'Handles after fix', w: '13%' }, { k: 'sign', l: 'First sign' }], i => 'O' + (i + 1)) + '<div class="ds-bars" data-c="bars"></div>')}
+    ${long ? dsSec('6b', 'The surge test', 'What breaks as demand rises, worked out from section 6, and what the customer sees at each level.', `<div class="ds-tw"><table class="ds-t ds-surge"><thead><tr><th style="width:110px">Demand</th><th style="width:30%">What breaks</th><th>What the customer sees</th></tr></thead><tbody>${[...DS_LEVELS, null].map((m, i) => `<tr><td>${m == null ? `<input class="bw-in" data-p="surge.custom" value="${esc(String(d.surge.custom))}" oninput="dsSet(this)" placeholder="Busy day ×" aria-label="Their busy day, times today">` : `<b class="ds-lvx">${dsX(m)}</b>${m === 1 ? '<small> today</small>' : ''}`}</td><td class="ds-sv" data-c="sv${i}"></td><td>${dsCell(`surge.sees.${i}`, { l: 'What the customer sees', ph: 'What the customer sees' })}</td></tr>`).join('')}</tbody></table></div>`) : ''}
+    ${dsSec(7, 'Weak points, ranked', 'Worst first. How bad: High stops the operation, Medium slows it, Low annoys the customer.', dsTable('weak', [{ k: 'point', l: 'Weak point' }, { k: 'kind', l: 'Kind', w: '17%', t: 'sel', o: KIND }, { k: 'bad', l: 'How bad', w: '13%', t: 'sel', o: BAD }, { k: 'fix', l: 'Fix' }, { k: 'effort', l: 'Effort (hours)', w: '12%' }], i => i + 1))}
+    ${dsSec(8, 'The fix order', 'Each fix becomes one step of the map. Hours become LOGs (1 LOG = 1 hour). “Done when” is the check.', dsTable('fixes', [
+      { k: 'fix', l: 'Fix' }, { k: 'check', l: 'Done when' }, { k: 'fixes', l: 'Fixes', w: '8%', ph: 'S1' }, { k: 'waits', l: 'Waits on', w: '9%', ph: 'step 1' },
+      { k: 'hours', l: 'Hours', w: '8%' }, { k: 'owner', l: 'Owner', w: '11%' }, { k: 'week', l: 'Week', w: '7%' }, { k: 'tier', l: 'Tier', w: '12%', t: 'sel', o: TI }, { k: 'done', l: 'Done', w: '46px', t: 'chk' }], i => i + 1) + '<div class="ds-calc" data-c="fixes"></div>')}
+    ${long ? dsSec(9, 'Keys and the next move', 'The fixes that unlock the most. Step is the fix number.', dsTable('keys', [{ k: 'name', l: 'Key' }, { k: 'fix', l: 'Fix' }, { k: 'step', l: 'Step', w: '9%' }, { k: 'why', l: 'Why it matters' }]) +
+      `<div class="ds-fs" style="margin-top:12px">${dsF('next.unlocks', 'When step 1 is done, these can start', { wide: true, ph: 'e.g. step 4 (the early batch)' })}</div>`) : ''}
+    ${dsSec(10, 'Limits, payment and sign-off', DS_LIMITS, `<div class="ds-fs">
+      ${dsF('refer', 'Referred out (licensed work)', { wide: true, ph: 'Who we pointed them to, if anyone' })}
+      ${dsF('pay.start', '$50 to start, paid on', { type: 'date' })}${dsF('pay.due', '$50 on delivery, due', { type: 'date' })}
+      ${dsF('sign.prep.name', 'Prepared by (sign)')}${dsF('sign.prep.date', 'Date', { type: 'date' })}
+      ${dsF('sign.check.name', 'Checked by (sign)')}${dsF('sign.check.date', 'Date', { type: 'date' })}
+      ${dsF('sign.client.name', 'Client (sign)')}${dsF('sign.client.date', 'Date', { type: 'date' })}</div>
+      <label class="ds-tick"><input type="checkbox" data-p="consent.no_minors" ${d.consent.no_minors ? 'checked' : ''} onchange="dsSet(this)"> No one under 18 is named in this form. Minors are never recorded.</label>`)}
+    <p class="ds-scope">${esc(DS_SCOPE)}</p>
+    </div><aside class="ds-side" data-c="side"></aside></div>`;
+}
+function dsProofEditHtml() {
+  const c = DS.cur, d = c.data, P = dsProofCalc(d);
+  const MET = [['', '—'], ['yes', 'Yes'], ['partly', 'Partly'], ['no', 'No']], PASS = [['', '—'], ['yes', 'Passed'], ['no', 'Not yet']];
+  const ro = (v, sub) => `<div class="ds-ro">${esc(dsTxt(v)) || '<span class="ds-dim">—</span>'}${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+  const tbl = (cols, rows) => `<div class="ds-tw"><table class="ds-t"><thead><tr><th class="ds-n">#</th>${cols.map(([l, w]) => `<th${w ? ` style="width:${w}"` : ''}>${esc(l)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const note = c.status !== 'mapped' ? '<div class="bf-note ds-note"><b>Proof is filled in when the work is done.</b> It is measured against what they intended (Discovery, section 2) and each fix’s “done when” (Discovery, section 8). You can start it now.</div>' : '';
+  return `${dsTopHtml()}
+    <div class="ds-bar">
+      <button class="bf-btn solid" onclick="dsSave(DS.cur.status==='ready'?'ready':'draft')">Save</button>
+      <button class="bf-btn" onclick="dsPdf(false,null,true)">Proof PDF</button>
+      <button class="bf-btn" onclick="dsDownload()">.bixx</button>
+      <span class="ds-saved" id="ds-saved">${dsSavedText()}</span>
+    </div>${note}${d.example ? '<div class="bf-note ds-note bad"><b>Mock example.</b> It never enters the live OS.</div>' : ''}
+    <div class="ds-grid"><div class="ds-form">
+    ${dsSec(1, 'What they intended, and what was done', 'Read back what they said at the discovery meeting. Mark each one and say what shows it.', P.intents.length
+      ? tbl([['They intended'], ['They would know it is complete when'], ['Met?', '14%'], ['What shows it'], ['Date', '15%']], P.intents.map((x, j) => `<tr><td class="ds-n">${j + 1}</td><td>${ro(x.r.what, dsTxt(x.r.by) ? 'by ' + dsTxt(x.r.by) : '')}</td><td>${ro(x.r.done)}</td>
+          <td>${dsCell(`proof.intents.${x.i}.met`, { t: 'sel', o: MET, l: `Intention ${j + 1} met?` })}</td><td>${dsCell(`proof.intents.${x.i}.evidence`, { l: `Intention ${j + 1}: what shows it`, ph: 'A number, a record, a picture' })}</td><td>${dsCell(`proof.intents.${x.i}.date`, { l: 'Date', type: 'date' })}</td></tr>`).join(''))
+      : '<p class="ds-empty">Nothing they intend to complete is written down yet. Add it in Discovery, section 2.</p>')}
+    ${dsSec(2, 'Each fix, against its check', 'A fix is done when its “done when” passes. Passed ticks it done in the fix order.', P.fixes.length
+      ? tbl([['Fix'], ['Done when'], ['Result', '16%'], ['What shows it'], ['Date', '15%']], P.fixes.map((x, j) => `<tr><td class="ds-n">${j + 1}</td><td>${ro(x.r.fix, dsTxt(x.r.hours) ? dsTxt(x.r.hours) + ' h' : '')}</td><td>${ro(x.r.check)}</td>
+          <td>${dsCell(`proof.fixes.${x.i}.passed`, { t: 'sel', o: PASS, l: `Fix ${j + 1} result` })}</td><td>${dsCell(`proof.fixes.${x.i}.evidence`, { l: `Fix ${j + 1}: what shows it`, ph: 'What was checked' })}</td><td>${dsCell(`proof.fixes.${x.i}.date`, { l: 'Date', type: 'date' })}</td></tr>`).join(''))
+      : '<p class="ds-empty">No fixes yet. They are in Discovery, section 8.</p>')}
+    ${P.over.length ? dsSec(3, 'Before and after', 'The same steps, measured again after the fixes. Load is today’s unless it changed.', tbl([['Step'], ['Before', '20%'], ['Handles now (a day)', '15%'], ['Load now (a day)', '15%'], ['Now', '18%']],
+      P.over.map((x, j) => `<tr><td class="ds-n">O${x.i + 1}</td><td>${ro(x.o.step)}</td><td><b class="ds-lvx">${dsX(x.before)}</b><small class="ds-dim"> · ${dsPct(x.before)} in use</small></td>
+        <td>${dsCell(`proof.over.${x.i}.now`, { l: 'Handles now', ph: dsTxt(x.o.now) })}</td><td>${dsCell(`proof.over.${x.i}.load`, { l: 'Load now', ph: dsTxt(x.o.load) })}</td><td class="ds-sv" data-c="pa${x.i}"></td></tr>`).join(''))) : ''}
+    ${dsSec(P.over.length ? 4 : 3, 'Pictures that show it', 'Optional. Before and after, a signed delivery sheet, the new rota. They print on the proof.', dsProofPhotosHtml(), 'ds-pics')}
+    ${dsSec(P.over.length ? 5 : 4, 'What is left, and sign-off', 'Anything not finished, and what comes next. The client signs that this is what was done.', `<div class="ds-fs">
+      ${dsF('proof.left', 'What is left, and the next move', { area: true, wide: true, ph: 'Nothing, or what is still open and who has it' })}
+      ${dsF('proof.by', 'Delivered by')}${dsF('proof.date', 'Delivered on', { type: 'date' })}
+      ${dsF('proof.client.name', 'Client accepts (sign)')}${dsF('proof.client.date', 'Date', { type: 'date' })}</div>`)}
+    <p class="ds-scope">${esc(DS_SCOPE)}</p>
+    </div><aside class="ds-side" data-c="side"></aside></div>`;
+}
+function dsProofPhotosHtml() {
+  let n = 0;
+  return `<div class="ds-photos">${DS.cur.photos.map((p, i) => p.kind !== 'proof' ? '' : `<figure><img src="data:${esc(p.type)};base64,${p.data_b64}" alt="Evidence ${++n}" onclick="dsBig(${i})"><figcaption>Evidence ${n}<button class="ds-x" onclick="dsDropPhoto(${i})" aria-label="Remove evidence ${n}">×</button></figcaption></figure>`).join('')}
+    <label class="ds-addpic">+ Add a picture<input type="file" hidden accept="image/*" capture="environment" multiple onchange="dsAddPhotos(this,null,'proof')"></label></div>`;
+}
+function dsProofPaint() {
+  const d = DS.cur.data, P = dsProofCalc(d), put = (k, h) => { const el = document.querySelector(`#term-panel [data-c="${k}"]`); if (el) el.innerHTML = h; };
+  P.over.forEach(x => put('pa' + x.i, x.after != null ? `<b class="ds-lvx">${dsX(x.after)}</b> <span class="${x.after > x.before ? 'ds-ok' : 'ds-brk'}">${dsPct(x.after)} in use</span>` : '<span class="ds-dim">measure it again</span>'));
+  const miss = dsProofMissing(d);
+  put('side', `<div class="ds-tile"><small>Intentions met</small><b>${P.met} of ${P.intents.length}</b><span>${P.partly ? P.partly + ' partly' : P.intents.length ? 'measured against Discovery' : 'none written yet'}</span></div>
+    <div class="ds-tile"><small>Checks passed</small><b>${P.passed} of ${P.fixes.length}</b><span>${P.passedLogs} of ${P.C.fixLogs} LOG of fixes</span></div>
+    <div class="ds-tile"><small>Breaks first at</small><b>${P.before != null ? dsX(P.before) : '—'} → ${P.after != null ? dsX(P.after) : '—'}</b><span>${P.over.length ? `before → now · ${P.measured} of ${P.over.length} measured again` : 'no overload steps in Discovery'}</span></div>
+    <div class="ds-tile ${miss.length ? '' : 'ok'}"><small>${miss.length ? 'Before the client signs' : 'Ready to sign'}</small>${miss.length ? `<ul>${miss.slice(0, 6).map(m => `<li>${esc(m)}</li>`).join('')}${miss.length > 6 ? `<li>and ${miss.length - 6} more</li>` : ''}</ul>` : '<span>Every intention and check is marked, with what shows it.</span>'}</div>`);
+  const s = document.getElementById('ds-saved'); if (s) s.textContent = dsSavedText();
+}
+function dsSavedText() {
+  const c = DS.cur; if (!c) return '';
+  const t = s => s ? new Date(s).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '';
+  return [c.savedAt ? `Device ${t(c.savedAt)}` : 'Not saved yet', DS.net === false ? 'Network: after 0052' : c.netAt ? `Network ${t(c.netAt)}` : 'Network: not yet'].join(' · ') + (c.dirty ? ' · changes not saved' : '');
+}
+function dsMode(m) { DS.cur.data.mode = m; DS.cur.dirty = true; dsDraw(); dsAutosave(); }
+function dsSet(el) {
+  const c = DS.cur; if (!c) return;
+  const p = el.dataset.p.split('.'); let o = c.data;
+  for (let i = 0; i < p.length - 1; i++) { o = o?.[p[i]]; if (o == null) return; }
+  o[p[p.length - 1]] = el.type === 'checkbox' ? el.checked : el.value;
+  const pf = el.dataset.p.match(/^proof\.fixes\.(\d+)\.passed$/); if (pf && c.data.fixes[+pf[1]]) c.data.fixes[+pf[1]].done = el.value === 'yes';
+  c.dirty = true; dsPaint(); dsAutosave();
+}
+function dsRow(key, i) {
+  const a = DS.cur.data[key];
+  if (i == null) {
+    const t = dsBlank()[key][0];
+    if (key === 'tasks') { const used = new Set(a.map(x => String(x.id).toUpperCase())); let n = 0, id; do { id = n < 26 ? String.fromCharCode(65 + n) : 'T' + (n + 1); n++; } while (used.has(id)); t.id = id; }
+    a.push(t);
+  } else { a.splice(i, 1); DS.cur.data.proof[key]?.splice(i, 1); }
+  dsProofAlign(DS.cur.data);
+  DS.cur.dirty = true; dsDraw(); dsAutosave();
+}
+// Quietly keeps the draft on this device while you type (only when the device code is already unlocked).
+function dsAutosave() {
+  clearTimeout(DS.timer);
+  DS.timer = setTimeout(async () => {
+    const c = DS.cur; if (!c || !VS.key) return;
+    try { c.savedAt = new Date().toISOString(); await dsLocalPut(c); const s = document.getElementById('ds-saved'); if (s) s.textContent = dsSavedText(); } catch (e) {}
+  }, 1500);
+}
+
+// The live breakdown: redrawn on every keystroke without touching the inputs.
+function dsPaint() {
+  const c = DS.cur; if (!c) return;
+  if (c.view === 'proof') return dsProofPaint();
+  const d = c.data, C = dsCalc(d), put = (k, h) => { const el = document.querySelector(`#term-panel [data-c="${k}"]`); if (el) el.innerHTML = h; };
+  const firstName = C.firstIdx >= 0 ? (dsTxt(d.over[C.firstIdx].step) || 'O' + (C.firstIdx + 1)) : '';
+  put('answer', C.first != null ? `<b>${C.first < 1 ? 'Already over today' : 'Breaks at ' + dsX(C.first) + ' today’s demand'}</b> · first to give: ${esc(firstName)}` : 'Fill in section 6 and the breaking point is worked out here.');
+  put('bars', d.over.map((o, i) => { const x = C.over[i]; if (x == null) return ''; const use = Math.min(130, 100 / x);
+    return `<div class="ds-bar-row"><span>${esc(dsTxt(o.step) || 'O' + (i + 1))}</span><div class="ds-track"><i class="${dsBand(x)}" style="width:${use / 1.3}%"></i><em style="left:${100 / 1.3}%"></em></div><b>${dsPct(x)}</b></div>`; }).join(''));
+  put('fixes', C.fixes.length ? `${C.fixes.length} fix${C.fixes.length === 1 ? '' : 'es'} · ${C.fixLogs} LOG + 1 LOG review = <b>${C.logs} LOG</b> · ${C.folders} folder${C.folders === 1 ? '' : 's'} · ${C.size ? `fits a <b>${C.size[0]}</b> Blitz (${C.size[1]} LOG)` : '<b>more than a Major Blitz (32 LOG): split it into two Blitzes, or leave a fix for later</b>'}` : 'Add fixes and the LOG count and Blitz size are worked out here.');
+  if (d.mode === 'long') {
+    const tiers = []; C.named.forEach(t => { (tiers[C.depth[t.id] || 0] = tiers[C.depth[t.id] || 0] || []).push(t); });
+    const down = DS.out ? C.downstream(DS.out) : new Set();
+    put('map', C.named.length ? `<div class="ds-map-h">The map · tap a task to see what stops without it</div><div class="ds-tiers">${tiers.map((ts, i) => `<div class="ds-tier"><small>${i === 0 ? 'Start' : 'Then'}</small>${(ts || []).map(t => `<button class="ds-node${DS.out === t.id ? ' out' : down.has(t.id) ? ' hit' : ''}${/^n/i.test(dsTxt(t.backup)) ? ' nb' : ''}" onclick="DS.out=DS.out==='${esc(t.id)}'?'':'${esc(t.id)}';dsPaint()"><b>${esc(t.id)}</b>${esc(t.name)}</button>`).join('')}</div>`).join('')}</div>${DS.out ? `<p class="ds-map-n">Without ${esc(DS.out)}: ${down.size ? [...down].sort().join(', ') + ' stop.' : 'nothing else stops.'}</p>` : ''}` : '');
+    [...DS_LEVELS, dsNum(d.surge.custom)].forEach((m, li) => { if (m == null) return put('sv' + li, '<span class="ds-dim">add their busy day</span>');
+      const br = d.over.map((o, i) => ({ o, x: C.over[i], i })).filter(r => r.x != null && m >= r.x);
+      put('sv' + li, br.length ? `<span class="ds-brk">${br.map(r => esc(dsTxt(r.o.step) || 'O' + (r.i + 1))).join(', ')} over</span>` : '<span class="ds-ok">holds</span>'); });
+  }
+  const miss = dsMissing(d), unk = Object.entries(C.unknown).filter(([, u]) => u.length);
+  put('side', `<div class="ds-tile"><small>Breaks first at</small><b>${C.first != null ? dsX(C.first) : '—'}</b><span>${C.first != null ? esc(firstName) : 'needs section 6'}</span></div>
+    <div class="ds-tile"><small>Their week</small><b>${C.named.length} task${C.named.length === 1 ? '' : 's'}</b><span>${Math.round(C.hours * 10) / 10} h · ${C.maxD + (C.named.length ? 1 : 0)} deep · ${C.noBackup.length} without backup</span></div>
+    <div class="ds-tile"><small>The work</small><b>${C.logs} LOG</b><span>${C.size ? C.size[0] + ' Blitz' : C.logs ? 'over 32: two Blitzes' : 'no fixes yet'}</span></div>
+    <div class="ds-tile ${miss.length ? '' : 'ok'}"><small>${miss.length ? 'Before “ready”' : 'Ready'}</small>${miss.length ? `<ul>${miss.slice(0, 6).map(m => `<li>${esc(m)}</li>`).join('')}${miss.length > 6 ? `<li>and ${miss.length - 6} more</li>` : ''}</ul>` : '<span>Everything the standard needs is here.</span>'}</div>
+    ${unk.length ? `<div class="ds-tile warn"><small>Check “waits on”</small><span>${unk.map(([id, u]) => `${esc(id)} waits on ${esc(u.join(', '))}, which is not a task`).join('. ')}.</span></div>` : ''}`);
+  const s = document.getElementById('ds-saved'); if (s) s.textContent = dsSavedText();
+}
+
+// ── save ──
+function dsSave(status) {
+  const c = DS.cur; if (!c) return;
+  const d = c.data;
+  d.client.ref = dsTxt(d.client.ref).toUpperCase();
+  if (!/^LG-RD-\d{4,6}$/.test(d.client.ref)) return dsSay('bad', 'Check the ref', ['A ref looks like LG-RD-0001.']);
+  if ((DS.list || []).some(r => r.ref === d.client.ref && r.lid !== c.lid && r.id !== c.id)) return dsSay('bad', 'That ref is already used', [`Another form is ${d.client.ref}. Use ${dsNextRef()}.`]);
+  if (status === 'ready') { const m = dsMissing(d); if (m.length) return dsSay('bad', 'Not ready yet', m); }
+  if (!d.consent.no_minors) return dsSay('bad', 'One box to tick first', ['Section 10: tick “No one under 18 is named in this form.” Minors are never recorded.']);
+  vtRequire(() => dsSaveGo(status));
+}
+async function dsSaveGo(status) {
+  const c = DS.cur, d = c.data, lines = [];
+  if (c.status !== 'mapped') c.status = status;
+  c.sha = await dsSha(d); c.savedAt = new Date().toISOString();
+  try { await dsLocalPut(c); lines.push('Sealed on this device.'); } catch (e) { return dsSay('bad', 'Could not save on this device', [e.message || String(e)]); }
+  if (d.example) lines.push('Mock example: kept on this device only.');
+  else if (DS.net !== false) {
+    const { data, error } = await sb.rpc('discovery_save', { p_id: c.id || null, p_ref: d.client.ref, p_form: d.mode, p_status: c.status === 'mapped' ? 'ready' : c.status, p_data: d, p_photos: c.photos, p_sha256: c.sha });
+    if (error) { if (dsNoNet(error)) { DS.net = false; lines.push('The network copy starts once migration 0052 is applied.'); } else lines.push('Not saved to the network: ' + error.message); }
+    else { c.id = data.id; c.status = data.status; c.netAt = data.updated_at; DS.net = true; await dsLocalPut(c); lines.push('Saved to the network.'); }
+  } else lines.push('The network copy starts once migration 0052 is applied.');
+  c.dirty = false;
+  await dsLoad().catch(() => {});
+  dsSay('ok', `${d.client.ref} saved${c.status === 'ready' ? ' as ready for review' : ''}`, [...lines, `Fingerprint ${c.sha.slice(0, 12)}.`]);
+}
+
+// ── pictures of a paper form ──
+function dsPhotosHtml() {
+  const ph = DS.cur.photos;
+  let n = 0;
+  return `<div class="ds-photos">${ph.map((p, i) => p.kind === 'proof' ? '' : `<figure><img src="data:${esc(p.type)};base64,${p.data_b64}" alt="Page ${++n}" onclick="dsBig(${i})"><figcaption>Page ${n}<button class="ds-x" onclick="dsDropPhoto(${i})" aria-label="Remove page ${n}">×</button></figcaption></figure>`).join('')}
+    <label class="ds-addpic">+ Add a page<input type="file" hidden accept="image/*" capture="environment" multiple onchange="dsAddPhotos(this)"></label></div>
+    ${ph.some(p => p.kind !== 'proof') ? `<button class="bf-btn" onclick="dsReadPhotos()" ${DS.busy ? 'disabled' : ''}>${DS.busy ? 'Reading…' : 'Read the pictures with BIX AI'}</button>` : ''}`;
+}
+// Pictures are shrunk on the device (longest side 1600 px, JPEG) before they are kept anywhere.
+function dsShrink(blob) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(blob), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url); res(cv.toDataURL('image/jpeg', .72).split(',')[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('That picture could not be read.')); };
+    img.src = url;
+  });
+}
+// kind 'proof': a picture that shows the work was done (Proof). Otherwise a page of the paper form. Eight of each at most.
+async function dsAddPhotos(input, rec, kind) {
+  const files = [...(input.files || input)]; if (input.value != null) input.value = '';
+  const r = rec || DS.cur; if (!r) return;
+  const pf = kind === 'proof', count = () => r.photos.filter(p => (p.kind === 'proof') === pf).length;
+  for (const f of files) {
+    if (count() >= 8) { dsSay('bad', pf ? 'Eight pictures at most' : 'Eight pages at most', [pf ? 'Keep the eight that show it best.' : 'Start a second form for the rest.']); break; }
+    try { r.photos.push({ name: pf ? `proof-${count() + 1}.jpg` : (f.name || `page-${count() + 1}.jpg`), type: 'image/jpeg', data_b64: await dsShrink(f), ...(pf ? { kind: 'proof' } : {}) }); } catch (e) { dsSay('bad', 'A picture was skipped', [e.message]); }
+  }
+  r.dirty = true; if (!rec) { dsDraw(); dsAutosave(); }
+}
+function dsDropPhoto(i) { DS.cur.photos.splice(i, 1); DS.cur.dirty = true; dsDraw(); dsAutosave(); }
+function dsBig(i) {
+  const p = DS.cur.photos[i]; if (!p) return;
+  const ov = document.createElement('div'); ov.className = 'ds-big'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', `Page ${i + 1}`);
+  ov.innerHTML = `<img src="data:${p.type};base64,${p.data_b64}" alt="Page ${i + 1}"><button class="bf-btn" aria-label="Close">Close</button>`;
+  ov.onclick = () => ov.remove(); document.body.appendChild(ov);
+}
+async function dsReadPhotos() {
+  const c = DS.cur; if (!c?.photos.some(p => p.kind !== 'proof') || DS.busy) return;
+  DS.busy = true; dsDraw();
+  try {
+    const res = await fetch(`${SB_URL}/functions/v1/bix-ai`, { method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${SB_KEY}`, 'x-bixx-session': opSessionToken || '' },
+      body: JSON.stringify({ mode: 'read_form', images: c.photos.filter(p => p.kind !== 'proof').map(p => ({ type: p.type, data_b64: p.data_b64 })) }) });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || out.error || !out.form) throw new Error(out.error || (res.status === 404 ? 'Reading pictures needs the updated BIX AI function deployed.' : 'No draft came back.'));
+    const keep = { ref: c.data.client.ref, mode: c.data.mode };
+    const nd = dsShape({ ...out.form, mode: keep.mode });
+    if (!dsTxt(nd.client.ref)) nd.client.ref = keep.ref;
+    nd.consent.no_minors = false;
+    c.data = nd; c.aiDraft = true; c.unclear = Array.isArray(out.form.unclear) ? out.form.unclear.map(String) : []; c.dirty = true;
+    DS.busy = false; dsSay('ok', 'Draft read from the pictures', ['Check every field against the paper, then save.']);
+  } catch (e) { DS.busy = false; dsSay('bad', 'The pictures were not read', [e.message || String(e), 'You can still type the form in beside the pictures.']); }
+}
+
+// ── upload: a picture, a scanned PDF, a PDF printed from here, a .bixx, or the stand-alone report's JSON ──
+function dsFromUpload(file) {
+  if (!dsCan()) return termPrint(`${file.name} is a discovery form. Discovery is for Architects, Operators and the Executive Operator.`, 'system');
+  DC.tab = 'discovery'; DS.cur = null; setTermView('tracker');
+  setTimeout(() => dsUpload({ files: [file], value: '' }), 400);
+}
+async function dsUpload(input) {
+  const files = [...(input.files || [])]; input.value = '';
+  if (!files.length) return;
+  vtRequire(async () => {
+    await dsLoad();
+    const imgs = files.filter(f => /^image\//.test(f.type));
+    try {
+      for (const f of files.filter(f => !/^image\//.test(f.type))) await dsUploadOne(f);
+      if (imgs.length) {
+        const d = dsBlank(); d.client.ref = dsNextRef(); d.client.preparedBy = operator?.peer_name || '';
+        const r = dsRec(d); await dsAddPhotos(imgs, r); r.dirty = true;
+        DS.cur = r; DS.msg = { kind: 'ok', head: `${imgs.length} picture${imgs.length === 1 ? '' : 's'} added to a new form`, lines: ['Type the form in beside the pictures, or have BIX AI read them into a draft.'] };
+        dsDraw();
+      }
+    } catch (e) { dsSay('bad', 'That file could not be used', [e.message || String(e)]); }
+  });
+}
+async function dsUploadOne(f) {
+  const name = f.name.toLowerCase();
+  if (name.endsWith('.bixx')) {
+    const r = await BXF.open(await f.text());
+    if (!r.ok) throw new Error(`${f.name}: ${r.problems.join(' ')}`);
+    const a = r.file.attachments.find(x => x.name === 'discovery.lg-rd.json' && x.data_b64);
+    if (!a) throw new Error(`${f.name} is a contract file, not a discovery form. Open it under Folders.`);
+    const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(a.data_b64), ch => ch.charCodeAt(0))));
+    const photos = r.file.attachments.filter(x => /^image\//.test(x.type || '') && x.data_b64).map(x => ({ name: x.name, type: x.type, data_b64: x.data_b64 }));
+    return dsTakeIn(data, photos, `${f.name} opened. The signature checks out; whose device signed it is confirmed once keys are registered.`);
+  }
+  if (name.endsWith('.json') || f.type === 'application/json') {
+    let x; try { x = JSON.parse(await f.text()); } catch (e) { throw new Error(`${f.name} is not readable JSON.`); }
+    if (!dsIsForm(x)) throw new Error(`${f.name} is not a Readiness Decomposition (LG-RD/1).`);
+    return dsTakeIn(x, [], `${f.name} read.`);
+  }
+  if (name.endsWith('.pdf') || f.type === 'application/pdf') {
+    const lines = await pdfLines(f), ref = lines.join(' ').match(/LG-RD-\d{4,6}/)?.[0];
+    const known = ref && (DS.list || []).find(r => r.ref === ref);
+    if (known) return dsOpen(known.lid, known.id);
+    if (ref && DS.net) { const { data } = await sb.rpc('discovery_find', { p_ref: ref }); if (data) return dsOpen(null, data); }
+    // A scan: every page becomes a picture of a new form.
+    const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise, pages = [];
+    for (let p = 1; p <= Math.min(8, pdf.numPages); p++) {
+      const pg = await pdf.getPage(p), vp = pg.getViewport({ scale: 2 }), cv = document.createElement('canvas');
+      cv.width = vp.width; cv.height = vp.height; await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+      pages.push(await new Promise(res => cv.toBlob(res, 'image/jpeg', .85)));
+    }
+    const d = dsBlank(); d.client.ref = ref || dsNextRef(); d.client.preparedBy = operator?.peer_name || '';
+    const r = dsRec(d); await dsAddPhotos(pages, r); r.dirty = true; DS.cur = r;
+    DS.msg = { kind: 'ok', head: `${f.name}: ${pages.length} page${pages.length === 1 ? '' : 's'} added as pictures`, lines: [ref ? `Ref ${ref} is not in the OS yet, so this starts a new form.` : 'No ref was found in it, so this starts a new form.', 'Type it in beside the pictures, or have BIX AI read them into a draft.'] };
+    return dsDraw();
+  }
+  throw new Error(`${f.name}: upload a picture, a PDF, a .bixx file, or the report's JSON.`);
+}
+function dsTakeIn(x, photos, note) {
+  const d = dsShape(x);
+  if (!/^LG-RD-\d{4,6}$/i.test(dsTxt(d.client.ref))) d.client.ref = dsNextRef();
+  const same = (DS.list || []).find(r => r.ref === dsTxt(d.client.ref).toUpperCase());
+  const r = dsRec(d, { photos: photos.slice(0, 16) });
+  if (same) { r.lid = same.lid || r.lid; r.id = same.id; r.status = same.status || 'draft'; r.map_id = same.map_id || null; }
+  r.dirty = true; DS.cur = r;
+  DS.msg = { kind: 'ok', head: `${d.client.ref} · ${d.client.business || 'form'} loaded`, lines: [note, same ? 'A form with this ref is already in the OS. Saving replaces it with this one.' : 'Save it to keep it.'] };
+  dsDraw();
+}
+
+// ── the fix order as contract steps (the shape the .bixx file and the map take) ──
+function dsSteps(d) {
+  const C = dsCalc(d), steps = [], branch = '1', idx = [];
+  C.fixes.forEach((f, i) => {
+    let h = Math.max(1, Math.ceil(dsNum(f.hours) || 0)), part = 0, parts = Math.ceil(h / 32), prev = null;
+    const codes = [];
+    while (h > 0) {
+      const logs = Math.min(32, h); h -= logs; part++;
+      const s = { leaf_code: BXT.code(steps, branch), task: (dsTxt(f.fix) + (parts > 1 ? ` (part ${part} of ${parts})` : '')).slice(0, 500), logs, tier: DS_TIERS.includes(f.tier) ? f.tier : 'apprentice',
+        requires: prev ? [prev] : [], kind: 'leaf', is_key: false, done_criterion: (part < parts ? `Part ${part} of “${dsTxt(f.fix)}” is finished and shown to the owner.` : dsTxt(f.check)).slice(0, 1000), branch };
+      steps.push(s); codes.push(s.leaf_code); prev = s.leaf_code;
+    }
+    idx.push(codes);
+  });
+  // "Waits on" names earlier fixes by number ("step 1", "1, 2"). "nothing" or blank: it can start at once.
+  C.fixes.forEach((f, i) => {
+    const want = (String(f.waits || '').match(/\d+/g) || []).map(n => +n - 1).filter(n => n >= 0 && n < idx.length && n !== i);
+    const first = steps.find(s => s.leaf_code === idx[i][0]);
+    for (const n of want) { const last = idx[n][idx[n].length - 1]; if (!first.requires.includes(last)) first.requires.push(last); }
+  });
+  const keyNums = new Set(d.keys.map(k => (dsNum(k.step) || 0) - 1).filter(n => n >= 0 && n < idx.length));
+  keyNums.forEach(n => { const s = steps.find(x => x.leaf_code === idx[n][idx[n].length - 1]); if (s) s.is_key = true; });
+  if (steps.length) {
+    const needed = new Set(steps.flatMap(s => s.requires));
+    const ends = steps.filter(s => !needed.has(s.leaf_code)).map(s => s.leaf_code);
+    const g = steps.find(s => !s.requires.length); if (g) g.kind = 'genesis';
+    steps.push({ leaf_code: BXT.code(steps, branch), task: 'Review the fixes with the client', logs: 1, tier: 'apprentice', requires: ends, kind: 'outcome', is_key: false,
+      done_criterion: 'The client has seen each fix pass its check and signed the review.', branch });
+  }
+  return { steps, branches: [{ code: branch, title: 'Fix order' }] };
+}
+const dsTitle = d => `${dsTxt(d.client.business) || 'Client'} readiness fixes (${dsTxt(d.client.ref).toUpperCase()})`;
+async function dsAtt(name, type, bytes) {
+  let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return { name, type, size: bytes.length, sha256: [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join(''), data_b64: btoa(bin) };
+}
+// The signed .bixx: the fix order as steps, the whole form attached as discovery.lg-rd.json, and the pictures.
+async function dsPack(withPhotos) {
+  const c = DS.cur, d = c.data, S = dsSteps(d);
+  if (!S.steps.length) throw new Error('The .bixx needs at least one fix with its hours and “done when” (section 8).');
+  const bad = BX.check(S.steps.map(BXF.asLeaf)).filter(x => x.level === 'error');
+  if (bad.length) throw new Error(bad.slice(0, 4).map(x => x.msg).join(' '));
+  const att = [await dsAtt('discovery.lg-rd.json', 'application/json', new TextEncoder().encode(JSON.stringify(d)))];
+  if (withPhotos) for (const p of c.photos) att.push(await dsAtt(p.name, p.type, Uint8Array.from(atob(p.data_b64), ch => ch.charCodeAt(0))));
+  const k = await blKey();
+  return BXF.pack({ title: dsTitle(d), client: dsTxt(d.client.business), service: 'readiness-decomposition', goal: dsTitle(d), steps: S.steps, branches: S.branches, attachments: att },
+    { key: k.kp, by: operator?.id || '', device: k.deviceId });
+}
+async function dsDownload() {
+  try { const f = await dsPack(true); blDownload(JSON.stringify(f), blSlug(DS.cur.data.client.ref + '-' + (DS.cur.data.client.business || 'discovery')) + '.bixx'); }
+  catch (e) { dsSay('bad', 'The .bixx was not made', [e.message || String(e)]); }
+}
+
+// ── the map, and the Blitz start filled in (Executive Operator) ──
+async function dsMakeMap() {
+  const c = DS.cur; if (!c || !isExec()) return;
+  if (c.map_id) { DC.mapId = c.map_id; await loadWorkMap(c.map_id); return dcGo('map'); }
+  if (c.data.example) return dsSay('bad', 'Mock examples never become maps', []);
+  const miss = dsMissing(c.data); if (miss.length) return dsSay('bad', 'Finish the form first', miss);
+  if (!c.data.consent.no_minors) return dsSay('bad', 'One box to tick first', ['Section 10: tick “No one under 18 is named in this form.”']);
+  vtRequire(async () => {
+    try {
+      const f = await dsPack(false), cn = BXF.toDecomposition(f);
+      normalizeContract(cn);
+      const { data: maps } = await sb.from('work_maps').select('id,goal');
+      if ((maps || []).some(m => normGoal(m.goal) === normGoal(cn.goal))) return dsSay('bad', 'A map with this name already exists', [cn.goal]);
+      const kind = await askWorkKind(cn.goal);
+      if (!kind) return dsSay('bad', 'No map made', ['Say whether it is personal or network work.']);
+      const { data: map, error } = await sb.rpc('create_work_map_from_decomposition', { p_goal: cn.goal, p_mapped_by: operator.id, p_nodes: cn.nodes, p_checkpoints: cn.checkpoints, p_source_html: null, p_source_filename: blSlug(cn.goal) + '.bixx' });
+      if (error) throw error;
+      const mapId = map?.map?.id; if (!mapId) throw new Error('The map was not returned.');
+      await setMapKind(mapId, kind);
+      const text = JSON.stringify(f);
+      await sb.rpc('set_work_map_details', { p_map: mapId, p_prepared_for: cn.prepared_for || null, p_contract_date: dsTxt(c.data.client.date) || cn.date || null, p_source_mime: 'application/json', p_source_raw: text.length < 2e6 ? text : null });
+      await blSave(f.manifest.contract_id, text); await blPut('keys', bsKey(f.manifest.contract_id), { mapId, head: f.head, at: Date.now() });
+      c.map_id = mapId; c.status = 'mapped';
+      if (c.id && DS.net) { const { error: e2 } = await sb.rpc('discovery_set_map', { p_id: c.id, p_map: mapId }); if (e2) console.warn('discovery_set_map:', e2.message); }
+      await dsLocalPut(c); DC.maps = null; DC.mapId = mapId;
+      const C = dsCalc(c.data);
+      dsSay('ok', 'The map is made', [`${cn.nodes.length} steps · ${C.logs} LOG · ${cn.goal}.`, C.size ? `It fits a ${C.size[0]} Blitz. “Set up the Blitz” opens the start with it filled in; you still declare it.` : 'It is more than a Major Blitz (32 LOG). Run it as two Blitzes.']);
+    } catch (e) { dsSay('bad', 'The map was not made', [e.message || String(e)]); }
+  });
+}
+async function dsBlitz() {
+  const c = DS.cur; if (!c?.map_id || !isExec()) return;
+  const C = dsCalc(c.data);
+  BZ.prefill = { size: (C.size || BZ_SIZES[BZ_SIZES.length - 1])[0], note: `${c.data.client.ref} · ${dsTxt(c.data.client.business)}: ${C.fixes.length} fixes, ${C.logs} LOG${C.size ? '' : ' (more than one Blitz: this is the first)'}.` };
+  DC.mapId = c.map_id; await loadWorkMap(c.map_id);
+  DC.tab = 'blitz'; setTermView('tracker');
+  setTimeout(() => { if (bzPanelOn()) bzWizOpen(); }, 600);
+}
+
+// ── the printed document: OWAV pattern for Land of Geb, the Land of Geb mark for the network, the Bixxville wordmark ──
+const DS_OWAV_TILE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.48 0 120 92.71"><g fill="#E6E7E8"><path d="M9.48,42.39c0-6.63,4.95-11.98,12.36-11.98s12.39,5.34,12.39,11.98-4.99,12.05-12.39,12.05-12.36-5.34-12.36-12.05ZM27.18,42.39c0-3.37-2.21-5.81-5.34-5.81-2.92,0-5.31,2.44-5.31,5.81s2.21,5.88,5.31,5.88,5.34-2.44,5.34-5.88Z"/><path d="M35.02,30.77h6.95l2.49,13.02c.11.65.25,1.18.36,1.79.14-.61.25-.97.43-1.79l3.03-13.02h6.73l2.99,13.02c.18.82.28,1.18.43,1.79.14-.61.25-1.04.39-1.79l2.78-13.02h6.66l-5.84,23.24h-7.12l-3.13-12.59c-.21-.82-.36-1.54-.53-2.33-.18.79-.32,1.51-.53,2.33l-3.13,12.59h-7.09l-5.84-23.24Z"/><path d="M82.99,30.76h-6.98l-9.33,23.24h6.91l1.07-3.01c1.52-4.36,3.04-8.73,4.56-13.09.21-.61.28-.93.28-.93.04.14.07.36.28.93,1.52,4.36,3.04,8.73,4.56,13.09l1.07,3.01h6.91l-9.33-23.24Z"/><path d="M89.69,30.77h6.98l4.1,14.2c.28.93.46,1.76.46,1.76,0,0,.25-.9.5-1.76l4.31-14.2h6.77l-7.84,23.24h-7.44l-7.84-23.24Z"/><path d="M117.68,17.77c0,6.63-4.95,11.98-12.36,11.98s-12.39-5.34-12.39-11.98,4.99-12.05,12.39-12.05,12.36,5.34,12.36,12.05ZM99.97,17.77c0,3.37,2.21,5.81,5.34,5.81,2.92,0,5.31-2.44,5.31-5.81s-2.21-5.88-5.31-5.88-5.34,2.44-5.34,5.88Z"/><path d="M92.14,29.39h-6.95l-2.49-13.02c-.11-.65-.25-1.18-.36-1.79-.14.61-.25.97-.43,1.79l-3.03,13.02h-6.73l-2.99-13.02c-.18-.82-.28-1.18-.43-1.79-.14.61-.25,1.04-.39,1.79l-2.78,13.02h-6.66l5.84-23.24h7.12l3.13,12.59c.21.82.36,1.54.53,2.33.18-.79.32-1.51.53-2.33l3.13-12.59h7.09l5.84,23.24Z"/><path d="M44.16,29.39h6.98l9.33-23.24h-6.91l-1.07,3.01c-1.52,4.36-3.04,8.73-4.56,13.09-.21.61-.28.93-.28.93-.04-.14-.07-.36-.28-.93-1.52-4.36-3.04-8.73-4.56-13.09l-1.07-3.01h-6.91l9.33,23.24Z"/><path d="M37.47,29.39h-6.98l-4.1-14.2c-.28-.93-.46-1.76-.46-1.76,0,0-.25.9-.5,1.76l-4.31,14.2h-6.77l7.84-23.24h7.44l7.84,23.24Z"/></g></svg>';
+const DS_LG_MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="438.24 671.69 619.90 822.86" aria-hidden="true"><path fill="currentColor" d="M933.92,1061.02l-51.88,242.92c-2.59,13.99-4.66,22.01-7.25,33.41-2.68-11.4-4.66-18.04-8.03-33.41l-41.78-182.15c98.5-29.78,160.74-116.54,160.74-220.3,0-127.33-95.74-229.8-237.83-229.8s-237.22,102.47-237.22,229.8c0,103.85,61.9,190.69,160.57,220.39l-42.3,182.06c-3.37,15.37-5.35,22.01-7.94,33.41-2.07-11.4-4.66-21.41-6.65-33.41l-46.53-242.92h-129.58l108.94,433.53h402.02l108.94-433.53h-124.22ZM646.02,901.49c0-64.66,45.75-111.45,101.86-111.45,60.08,0,102.47,46.79,102.47,111.45s-42.39,112.91-102.47,112.91-101.86-46.79-101.86-112.91ZM723.71,1316.46l14.16-56.72c3.97-15.37,6.65-28.75,10.01-43.51,3.28,14.76,5.96,28.14,9.93,43.51l14.16,56.72h-48.26Z"/></svg>';
+const dsTileUri = (fill, op) => 'url("data:image/svg+xml,' + encodeURIComponent(DS_OWAV_TILE.replace('fill="#E6E7E8"', `fill="${fill}" fill-opacity="${op}"`)) + '")';
+function dsWordmark(fill) {
+  const g = document.querySelector('.gate-wordmark');
+  if (!g) return `<b style="font:700 20pt 'UnifrakturCook',serif;color:${fill}">Bixxville</b>`;
+  const s = g.cloneNode(true); s.removeAttribute('class'); s.setAttribute('viewBox', '250 166 580 208'); s.setAttribute('aria-label', 'Bixxville');
+  s.querySelectorAll('path').forEach(p => p.setAttribute('fill', fill));
+  return s.outerHTML;
+}
+// The style every printed form shares (OWAV bands, type, tables).
+function dsDocCss(o) {
+  return `
+@page{size:Letter;margin:0 0 .3in 0;@bottom-center{content:"Page " counter(page) " of " counter(pages);font:7pt 'IBM Plex Mono',monospace;color:#6E7372}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:9.4pt/1.45 'IBM Plex Sans',Helvetica,Arial,sans-serif;color:#141416;background:#fff}
+.hd,.ft{position:fixed;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 .55in;background-color:#013B38;color:#E6E7E8}
+.hd{top:0;height:.9in;background-image:${dsTileUri('#E6E7E8', .13)};background-size:1.1in auto;background-position:-.1in -.06in}
+.hd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2.5pt;background:#F9F2D6}
+.hd .l{display:flex;align-items:center;gap:.16in}.hd .mk{color:#E6E7E8;display:flex}.hd .mk svg{height:.52in;width:auto}
+.hd .t small{display:block;font:600 6.6pt 'IBM Plex Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:#C9CFCE}
+.hd .t b{display:block;font:500 15pt 'Newsreader',Georgia,serif;color:#F9F2D6;margin-top:1pt}
+.hd .bx svg{height:.5in;width:auto;display:block}
+.ft{bottom:0;height:.46in;background-image:${dsTileUri('#E6E7E8', .11)};background-size:.85in auto;font:6.6pt 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.ft .bx svg{height:.27in;width:auto;display:block}.ft .mk{color:#E6E7E8;display:flex}.ft .mk svg{height:.25in;width:auto}.ft .c{text-align:center;line-height:1.5}
+table.pg{width:100%;border-collapse:collapse}table.pg>thead td{height:1.12in}table.pg>tfoot td{height:.66in}table.pg td{padding:0}
+.b{padding:0 .55in}
+h1{font:500 22pt/1.1 'Newsreader',Georgia,serif;color:#013B38;letter-spacing:-.01em}
+.kick{font:600 7pt 'IBM Plex Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#157954;margin-bottom:3pt}
+.lede{font:italic 10.5pt 'Newsreader',Georgia,serif;color:#45504F;margin-top:2pt}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #CAD2D0;margin-top:9pt}
+.meta div{padding:5pt 8pt;border-right:1px solid #CAD2D0;border-bottom:1px solid #CAD2D0;min-height:${o.blank ? '.42in' : 'auto'}}
+.meta div:nth-child(3n){border-right:0}.meta div:nth-last-child(-n+3){border-bottom:0}
+.k{display:block;font:500 6.4pt 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#5F6A68}
+.v{font:500 10pt 'Newsreader',Georgia,serif;color:#141416}
+.quote{margin-top:8pt;padding:8pt 11pt;background:#F9F2D6;border-left:3pt solid #013B38;font:italic 10.5pt/1.45 'Newsreader',Georgia,serif;min-height:${o.blank ? '.6in' : 'auto'}}
+h2{display:flex;align-items:center;gap:7pt;font:600 8.4pt 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#013B38;margin:15pt 0 5pt;padding-bottom:3pt;border-bottom:1.4pt solid #013B38;break-after:avoid}
+h2 span{display:inline-grid;place-items:center;min-width:16pt;height:16pt;padding:0 3pt;background:#013B38;color:#F9F2D6;font-size:7.6pt;letter-spacing:0}
+.sub{font-size:8.2pt;color:#5F6A68;margin:-1pt 0 5pt;break-after:avoid}
+.ans{display:grid;grid-template-columns:1.25fr 1fr .7fr;border:1px solid #013B38;break-inside:avoid}
+.ans>div{padding:7pt 9pt;border-right:1px solid #CAD2D0;min-height:${o.blank ? '.75in' : 'auto'}}.ans>div:last-child{border-right:0}
+.ans .v{font-size:11pt;line-height:1.35}
+.calc{margin-top:4pt;font:8pt 'IBM Plex Mono',monospace;color:#157954}
+table.t{width:100%;border-collapse:collapse;font-size:8.4pt;break-inside:auto}
+table.t th{font:500 6.4pt 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#5F6A68;text-align:left;border-bottom:1.2pt solid #141416;padding:3pt 5pt 3pt 0}
+table.t td{border-bottom:1px solid #D6DCDA;padding:4pt 5pt 4pt 0;vertical-align:top;height:${o.blank ? '.34in' : 'auto'}}
+table.t tr{break-inside:avoid}
+table.t .n{width:22pt;font:600 8pt 'IBM Plex Mono',monospace;color:#157954}
+td.none{color:#8A9391;font-style:italic}
+.bars div{display:grid;grid-template-columns:1.6in 1fr 36pt;gap:6pt;align-items:center;margin:3pt 0;font-size:8.2pt}
+.bars i{display:block;height:7pt;background:#E9ECEB;position:relative}.bars i b{position:absolute;left:0;top:0;bottom:0}.bars i em{position:absolute;top:-2pt;bottom:-2pt;width:1pt;background:#141416}
+.room{background:#157954}.near{background:#C6A15B}.over{background:#C0411A}
+.lv{display:grid;grid-template-columns:repeat(${o.cols || 4},1fr);border:1px solid #CAD2D0}.lv div{padding:5pt 7pt;border-right:1px solid #CAD2D0;font-size:8.2pt;min-height:${o.blank ? '.5in' : 'auto'}}.lv div:last-child{border-right:0}.lv b{display:block;font:600 10pt 'IBM Plex Mono',monospace}.lv .bad{background:#FBEDE8}
+.tiers{display:flex;gap:6pt;align-items:flex-start;flex-wrap:wrap;break-inside:avoid}.tier{display:flex;flex-direction:column;gap:3pt;min-width:1.1in}.tier small{font:500 6.2pt 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#5F6A68}
+.node{border:1px solid #013B38;padding:3pt 5pt;font-size:7.8pt}.node b{font-family:'IBM Plex Mono',monospace;color:#157954;margin-right:3pt}.node.nb{border-color:#C0411A;border-width:1.4pt}
+.lines{border-bottom:1px solid #D6DCDA;height:.3in}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12pt}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:14pt;margin-top:8pt;break-inside:avoid}.sig div{border-top:1px solid #141416;padding-top:3pt;min-height:.5in}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #CAD2D0;break-inside:avoid}.pay div{padding:6pt 8pt;border-right:1px solid #CAD2D0}.pay div:last-child{border-right:0}
+.box{display:inline-block;width:8pt;height:8pt;border:1px solid #141416;vertical-align:-1pt;margin-right:4pt}
+.fine{margin-top:12pt;font-size:7.4pt;color:#5F6A68;border-top:1px solid #CAD2D0;padding-top:5pt}
+.mock{display:inline-block;font:600 7pt 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#C0411A;border:1px solid #C0411A;padding:1pt 5pt;margin-left:6pt;vertical-align:3pt}
+.score{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #013B38;margin-top:9pt;break-inside:avoid}.score div{padding:7pt 9pt;border-right:1px solid #CAD2D0}.score div:last-child{border-right:0}.score b{display:block;font:500 17pt/1.15 'Newsreader',Georgia,serif;color:#013B38;margin-top:2pt}.score small{font-size:7.8pt;color:#5F6A68}
+.m{display:inline-block;font:600 6.8pt 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:1pt 4pt;border:1px solid}.m.yes{color:#157954}.m.partly{color:#8A6A1F}.m.no{color:#C0411A}
+td.w{height:.34in}.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8pt}.pics figure{break-inside:avoid}.pics img{width:100%;border:1px solid #CAD2D0;display:block}.pics figcaption{font:6.6pt 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#5F6A68;margin-top:2pt}
+@media screen{body{background:#9AA3A1}.hd,.ft{position:static}table.pg{max-width:8.5in;margin:0 auto;background:#fff}table.pg>thead td,table.pg>tfoot td{height:.3in}}
+`;
+}
+// The page every printed form shares: the header and footer bands on every page, and the type.
+// o.inline: the form placed inside another document (the services digest). The bands then repeat as the table's head and
+// foot on each printed page, instead of being fixed to the page.
+function dsDocShell(o) {
+  const hd = `<div class="hd"><div class="l"><span class="mk">${DS_LG_MARK}</span><div class="t"><small>${o.small}</small><b>${o.head}</b></div></div><span class="bx">${dsWordmark('#F1F2F2')}</span></div>`, ft = `<div class="ft"><span class="bx">${dsWordmark('#F1F2F2')}</span><span class="c">${o.foot}<br>Land of Geb, LLC · confidential</span><span class="mk">${DS_LG_MARK}</span></div>`;
+  if (o.inline) return `<div class="rdf"><table class="pg"><thead><tr><td>${hd}</td></tr></thead><tfoot><tr><td>${ft}</td></tr></tfoot><tbody><tr><td><div class="b">\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${o.title}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>${dsDocCss(o)}</style></head><body>
+${hd}
+${ft}
+<table class="pg"><thead><tr><td></td></tr></thead><tfoot><tr><td></td></tr></tfoot><tbody><tr><td><div class="b">
+`;
+}
+const dsDocEnd = o => o.inline ? '</div></td></tr></tbody></table></div>' : '</div></td></tr></tbody></table></body></html>';
+function dsDocHtml(d, o) {
+  const blank = !!o.blank, C = dsCalc(d), long = d.mode === 'long', e = v => blank ? '' : esc(dsTxt(v));
+  const rowsOf = (arr, n) => blank ? Array.from({ length: n }, () => ({})) : arr.filter(r => Object.entries(r).some(([k, v]) => typeof v !== 'boolean' && !['id', 'tier'].includes(k) && dsTxt(v)));
+  const tbl = (cols, rows, num) => `<table class="t"><thead><tr>${num ? '<th class="n">#</th>' : ''}${cols.map(c => `<th style="width:${c[2] || 'auto'}">${c[1]}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.map((r, i) => `<tr>${num ? `<td class="n">${num(i, r)}</td>` : ''}${cols.map(c => `<td>${typeof c[0] === 'function' ? esc(dsTxt(c[0](r, i))) : blank ? '' : esc(dsTxt(r[c[0]]))}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${cols.length + (num ? 1 : 0)}" class="none">None recorded.</td></tr>`}</tbody></table>`;
+  const sec = (n, t, sub) => `<h2><span>${n}</span>${t}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}`;
+  const meta = [['Prepared for', e(d.client.name)], ['Business', e(d.client.business)], ['Meeting', e(d.client.date)], ['Ref', blank ? '' : esc(dsTxt(d.client.ref).toUpperCase())], ['Prepared by', e(d.client.preparedBy)], ['Checked by', e(d.client.checkedBy)]];
+  const over = rowsOf(d.over, 3), firstName = C.firstIdx >= 0 ? dsTxt(d.over[C.firstIdx].step) || 'O' + (C.firstIdx + 1) : '';
+  const fixes = blank ? rowsOf([], long ? 6 : 5) : C.fixes;
+  const lv = [...DS_LEVELS, ...(dsNum(d.surge.custom) ? [dsNum(d.surge.custom)] : [])];
+  const tiers = []; C.named.forEach(t => { (tiers[C.depth[t.id] || 0] = tiers[C.depth[t.id] || 0] || []).push(t); });
+  const fp = o.sha ? o.sha.slice(0, 12) : '';
+  const ref = blank ? 'LG-RD-____' : esc(dsTxt(d.client.ref).toUpperCase());
+  return dsDocShell({ inline: o.inline, blank, cols: lv.length, small: `Land of Geb · Readiness Decomposition · ${long ? 'Long' : 'Short'} form`, head: blank ? 'Discovery worksheet' : 'Where you break first',
+    title: blank ? 'Readiness Decomposition, blank ' + (long ? 'long' : 'short') + ' form' : ref + ' · ' + esc(dsTxt(d.client.business)) + ' · Readiness Decomposition',
+    foot: `${ref}${fp ? ' · fingerprint ' + fp : ''} · LG-RD/1` }) + `<div class="kick">Service 01 · $100 fixed · ${blank ? 'fill in with the client' : 'prepared ' + esc(dsTxt(d.client.date) || bzToday())}</div>
+<h1>Readiness Decomposition${d.example && !blank ? '<span class="mock">MOCK</span>' : ''}</h1>
+<p class="lede">Where the operation breaks first, why, and the order to fix it in.</p>
+<div class="meta">${meta.map(([k, v]) => `<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div>
+<div class="quote"><span class="k">The operation, in the client’s own words</span>${blank ? '' : '“' + e(d.client.operation) + '”'}</div>
+${sec(1, 'What you intend to complete', 'In your own words. When the work is done, the proof is measured against this.')}
+${tbl([['what', 'What you intend to complete'], ['by', 'By when', '15%'], ['done', 'You will know it is complete when', '38%']], rowsOf(d.intents, 3), i => i + 1)}
+${sec(2, 'The answer')}
+<div class="ans"><div><span class="k">Where it breaks first</span><span class="v">${e(d.answer.point)}</span></div><div><span class="k">What happens when it breaks</span><span class="v">${e(d.answer.what)}</span></div><div><span class="k">Hours short at your peak</span><span class="v">${e(d.answer.short)}</span></div></div>
+${!blank && C.first != null ? `<p class="calc">${C.first < 1 ? 'Already over today' : 'Breaks at ' + dsX(C.first) + ' today’s demand'} · first to give: ${esc(firstName)}</p>` : ''}
+${sec(3, 'Your tasks', 'Everything the operation does in a normal week. “Waits on” uses the task letters. A red outline on the map means no backup.')}
+${tbl([['id', 'ID', '30pt'], ['name', 'Task'], ['who', 'Who does it', '16%'], ['waits', 'Waits on', '12%'], ['hours', 'Hours / week', '11%'], ['backup', 'Backup?', '10%']], blank ? rowsOf([], long ? 10 : 8) : C.named)}
+${long && !blank && tiers.length ? `<p class="sub" style="margin-top:7pt">The map, left to right: what has to happen before what.</p><div class="tiers">${tiers.map((ts, i) => `<div class="tier"><small>${i === 0 ? 'Start' : 'Then'}</small>${(ts || []).map(t => `<div class="node${/^n/i.test(dsTxt(t.backup)) ? ' nb' : ''}"><b>${esc(t.id)}</b>${esc(dsTxt(t.name))}</div>`).join('')}</div>`).join('')}</div>` : ''}
+${sec(4, 'Single points of failure', 'One person, supplier or tool that everything waits on.')}
+${tbl([['what', 'Who or what', '20%'], ['why', 'Why there is no backup'], ['gone', 'If it is gone for a day'], ['fix', 'Fix', '22%']], rowsOf(d.spof, 3), i => 'S' + (i + 1))}
+${sec(5, 'Overload points', 'What one step handles now against today’s load. 100% or more is over: exactly full counts as broken.')}
+${tbl([['step', 'Step'], ['unit', 'Unit', '9%'], ['now', 'Handles now (a day)', '11%'], ['load', 'Load today (a day)', '11%'], [r => { const n = dsNum(r.now), l = dsNum(r.load); return n && l ? Math.round(100 * l / n) + '%' : ''; }, 'In use', '8%'], [r => { const n = dsNum(r.now), l = dsNum(r.load); return n && l ? dsX(n / l) : ''; }, 'Breaks at', '8%'], ['after', 'Handles after fix', '10%'], ['sign', 'First sign', '18%']], over, i => 'O' + (i + 1))}
+${!blank && C.over.some(x => x != null) ? `<div class="bars" style="margin-top:6pt">${d.over.map((o, i) => { const x = C.over[i]; if (x == null) return ''; const use = Math.min(130, 100 / x); return `<div><span>${esc(dsTxt(o.step) || 'O' + (i + 1))}</span><i><b class="${dsBand(x)}" style="width:${use / 1.3}%"></b><em style="left:${100 / 1.3}%"></em></i><span>${dsPct(x)}</span></div>`; }).join('')}</div>` : ''}
+${long ? sec('5b', 'The surge test', 'What gives as demand rises above today, and what the customer sees.') + tbl([[r => r.lab, 'Demand', '14%'], [r => r.brk, 'What breaks', '30%'], [r => r.sees, 'What the customer sees']], [...DS_LEVELS, dsNum(d.surge.custom)].map((m, i) => { const br = blank || m == null ? [] : d.over.map((o, j) => ({ o, x: C.over[j], j })).filter(r => r.x != null && m >= r.x);
+  return { lab: m == null ? (blank ? '____× (busy day)' : '') : dsX(m) + (m === 1 ? ' (today)' : ''), brk: blank || m == null ? '' : br.length ? br.map(r => dsTxt(r.o.step) || 'O' + (r.j + 1)).join(', ') + ' over' : 'holds', sees: d.surge.sees[i] }; }).filter(r => blank || r.lab), null) : ''}
+${sec(6, 'Weak points, ranked', 'Worst first. How bad: High stops the operation, Medium slows it, Low annoys the customer.')}
+${tbl([['point', 'Weak point'], ['kind', 'Kind', '14%'], ['bad', 'How bad', '10%'], ['fix', 'Fix', '26%'], ['effort', 'Effort (hours)', '10%']], rowsOf(d.weak, 3), i => i + 1)}
+${sec(7, 'The fix order', 'Do them in this order. Each fix is done when its check passes.')}
+${tbl([['fix', 'Fix'], ['check', 'Done when'], ['fixes', 'Fixes', '8%'], ['waits', 'Waits on', '9%'], ['hours', 'Hours', '7%'], ['owner', 'Owner', '11%'], ['week', 'Week', '7%']], fixes, i => i + 1)}
+${!blank && C.fixes.length ? `<div class="quote" style="background:#EEF4F1;margin-top:7pt"><span class="k">Your one next move · ${C.fixes.length} fix${C.fixes.length === 1 ? '' : 'es'}, ${C.fixLogs} hours of work in all</span>Do step 1 this week: ${esc(dsTxt(C.fixes[0].fix).replace(/[.\s]+$/, ''))}. Done when: ${esc(dsTxt(C.fixes[0].check).replace(/[.\s]+$/, ''))}.</div>` : ''}
+${long ? sec(8, 'Keys and the next move') + tbl([['name', 'Key'], ['fix', 'Fix'], ['step', 'Step', '8%'], ['why', 'Why it matters']], rowsOf(d.keys, 3)) + `<div class="quote" style="background:#F2F4F3"><span class="k">When step 1 is done, these can start</span>${e(d.next.unlocks)}</div>` : ''}
+${sec(long ? 9 : 8, 'Limits, payment and sign-off')}
+<p style="margin-bottom:6pt">${esc(DS_LIMITS)}${!blank && dsTxt(d.refer) ? ' Referred: ' + esc(dsTxt(d.refer).replace(/[.\s]+$/, '')) + '.' : ''}</p>
+${blank ? '<p class="k" style="margin-bottom:2pt">Referred out (licensed work)</p><div class="lines"></div>' : ''}
+<div class="pay" style="margin-top:8pt"><div><span class="k">Price</span><span class="v">$100 fixed</span></div><div><span class="k">$50 to start, paid</span><span class="v">${e(d.pay.start)}</span></div><div><span class="k">$50 on delivery, due</span><span class="v">${e(d.pay.due)}</span></div></div>
+<div class="sig"><div><span class="k">Prepared by</span>${e(d.sign.prep.name)} ${e(d.sign.prep.date)}</div><div><span class="k">Checked by</span>${e(d.sign.check.name)} ${e(d.sign.check.date)}</div><div><span class="k">Client</span>${e(d.sign.client.name)} ${e(d.sign.client.date)}</div></div>
+${blank ? '<p style="margin-top:8pt;font-size:8.4pt"><span class="box"></span>No one under 18 is named in this form.</p>' : ''}
+<p class="fine">${esc(DS_SCOPE)} Prepared in the Bixxville OS for Land of Geb, LLC.${blank ? ' Take a picture of each page and upload it under Decomposition › Discovery.' : ''}</p>
+${dsDocEnd(o)}`;
+}
+// The Proof document: the opposite of the Discovery form. What they set out to complete, what was done, and what shows it.
+// Empty marks print as writing space, so the same document works on paper at the handover.
+// o.blank: the proof sheet with empty rows, to print and fill in by hand at the handover.
+function dsProofHtml(d, o) {
+  const blank = !!o.blank, P = dsProofCalc(d), t = dsTxt, pr = d.proof, e = v => blank ? '' : esc(t(v)), ref = blank ? 'LG-RD-____' : esc(t(d.client.ref).toUpperCase()), fp = o.sha ? o.sha.slice(0, 12) : '';
+  const rows = n => Array.from({ length: n }, (_, i) => ({ r: {}, p: {}, o: {}, i, before: null, after: null }));
+  const I = blank ? rows(3) : P.intents, F = blank ? rows(5) : P.fixes, O = blank ? rows(3) : P.over;
+  const of = (a, b) => blank ? '___ of ___' : `${a} of ${b}`;
+  const MET = { yes: 'Yes', partly: 'Partly', no: 'No' }, PASS = { yes: 'Passed', no: 'Not yet' };
+  const mark = (v, L) => v ? `<b class="m ${esc(v)}">${L[v]}</b>` : '';
+  const cell = (h, w) => `<td${h ? '' : ' class="w"'}${w ? ` style="width:${w}"` : ''}>${h}</td>`;
+  const th = cols => `<table class="t"><thead><tr><th class="n">#</th>${cols.map(([l, w]) => `<th style="width:${w || 'auto'}">${l}</th>`).join('')}</tr></thead><tbody>`;
+  const sec = (n, ti, sub) => `<h2><span>${n}</span>${ti}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}`;
+  const pics = (o.photos || []).filter(p => p.kind === 'proof');
+  let n = 0;
+  return dsDocShell({ inline: o.inline, blank, small: 'Land of Geb · Readiness Decomposition · Proof', head: blank ? 'Proof sheet' : 'What was completed',
+    title: blank ? 'Proof of completion, blank sheet' : ref + ' · ' + e(d.client.business) + ' · Proof of completion', foot: `${ref}${fp ? ' · fingerprint ' + fp : ''} · LG-RD/1 · Proof` }) + `
+<div class="kick">Service 01 · Proof of completion · ${blank ? 'fill in with the client at the handover' : t(pr.date) ? 'delivered ' + e(pr.date) : 'prepared ' + esc(bzToday())}</div>
+<h1>Proof of completion${d.example && !blank ? '<span class="mock">MOCK</span>' : ''}</h1>
+<p class="lede">What you set out to complete, what was done, and what shows it.</p>
+<div class="meta">${[['Prepared for', e(d.client.name)], ['Business', e(d.client.business)], ['Discovery meeting', e(d.client.date)], ['Ref', blank ? '' : ref], ['Delivered by', e(pr.by)], ['Delivered on', e(pr.date)]].map(([k, v]) => `<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div>
+<div class="score"><div><span class="k">Intentions met</span><b>${of(P.met, P.intents.length)}</b><small>${!blank && P.partly ? P.partly + ' partly met' : 'as you said them at discovery'}</small></div>
+<div><span class="k">Checks passed</span><b>${of(P.passed, P.fixes.length)}</b><small>${blank ? 'each fix against its “done when”' : `${P.passedLogs} of ${P.C.fixLogs} hours of fixes`}</small></div>
+<div><span class="k">Breaks first at</span><b>${blank ? '____× → ____×' : `${P.before != null ? dsX(P.before) : '—'} → ${P.after != null ? dsX(P.after) : '—'}`}</b><small>${blank ? 'before → now' : P.over.length ? `before → now${P.measured < P.over.length ? ` · ${P.measured} of ${P.over.length} steps measured again` : ''}` : 'no overload steps measured'}</small></div></div>
+${sec(1, 'What you intended, and what was done', 'Measured against what you said at the discovery meeting.')}
+${th([['You intended', '24%'], ['By when', '10%'], ['You would know it is complete when', '24%'], ['Met', '9%'], ['What shows it'], ['Date', '10%']])}${I.length ? I.map((x, j) => `<tr><td class="n">${j + 1}</td><td>${e(x.r.what)}</td><td>${e(x.r.by)}</td><td>${e(x.r.done)}</td>${cell(mark(x.p.met, MET))}${cell(e(x.p.evidence))}${cell(e(x.p.date))}</tr>`).join('') : '<tr><td></td><td colspan="6" class="none">Nothing was written down at discovery.</td></tr>'}</tbody></table>
+${sec(2, 'Each fix, against its check', 'A fix is done when its check passes.')}
+${th([['Fix', '27%'], ['Done when', '27%'], ['Result', '10%'], ['What shows it'], ['Date', '10%']])}${F.length ? F.map((x, j) => `<tr><td class="n">${j + 1}</td><td>${e(x.r.fix)}</td><td>${e(x.r.check)}</td>${cell(mark(x.p.passed, PASS))}${cell(e(x.p.evidence))}${cell(e(x.p.date))}</tr>`).join('') : '<tr><td></td><td colspan="5" class="none">No fixes.</td></tr>'}</tbody></table>
+${O.length ? (++n, sec(3, 'Before and after', 'The same steps measured again after the fixes. 100% or more in use is over.')) + th([['Step'], ['Handled before (a day)', '13%'], ['Load then', '10%'], ['Broke at', '10%'], ['Handles now (a day)', '13%'], ['Load now', '10%'], ['Breaks at now', '12%']]) +
+  O.map(x => `<tr><td class="n">O${x.i + 1}</td>${blank ? cell('') : `<td>${e(x.o.step)}</td>`}<td>${e(x.o.now)}</td><td>${e(x.o.load)}</td><td>${blank ? '' : dsX(x.before)}</td>${cell(e(x.p.now))}${cell(t(x.p.now) ? e(t(x.p.load) || x.o.load) : '')}${cell(x.after != null ? dsX(x.after) : '')}</tr>`).join('') + '</tbody></table>' : ''}
+${pics.length ? sec(3 + n++, 'Pictures that show it') + `<div class="pics">${pics.map((p, i) => `<figure><img src="data:${esc(p.type)};base64,${p.data_b64}" alt="Evidence ${i + 1}"><figcaption>Evidence ${i + 1}</figcaption></figure>`).join('')}</div>` : ''}
+${sec(3 + n++, 'What is left')}
+<div class="quote" style="background:#F2F4F3;min-height:${!blank && t(pr.left) ? 'auto' : '.6in'}"><span class="k">Anything not finished, and the next move</span>${e(pr.left)}</div>
+${sec(3 + n, 'Sign-off')}
+<p style="margin-bottom:6pt">By signing, the client agrees this is what was completed. ${esc(DS_LIMITS)}</p>
+<div class="pay"><div><span class="k">Price</span><span class="v">$100 fixed</span></div><div><span class="k">$50 to start, paid</span><span class="v">${e(d.pay.start)}</span></div><div><span class="k">$50 on delivery, due</span><span class="v">${e(d.pay.due)}</span></div></div>
+<div class="sig"><div><span class="k">Delivered by</span>${e(pr.by)} ${e(pr.date)}</div><div><span class="k">Checked by</span>${e(d.client.checkedBy)}</div><div><span class="k">Client accepts</span>${e(pr.client.name)} ${e(pr.client.date)}</div></div>
+${blank ? '<p style="margin-top:8pt;font-size:8.4pt"><span class="box"></span>No one under 18 is named in this sheet.</p>' : ''}
+<p class="fine">${esc(DS_SCOPE)} Prepared in the Bixxville OS for Land of Geb, LLC. The Discovery form with the same ref holds what was intended.${blank ? ' Take a picture of each page and add it under the form’s Proof in Decomposition › Discovery.' : ''}</p>
+${dsDocEnd(o)}`;
+}
+async function dsPdf(blank, mode, proof) {
+  try {
+    let d, sha = '';
+    if (blank) { d = dsBlank(); d.mode = mode || 'short'; if (proof) return dsPrint(dsProofHtml(d, { blank: true })); }
+    else { d = DS.cur.data; sha = DS.cur.sha || await dsSha(d); }
+    dsPrint(proof ? dsProofHtml(d, { sha, photos: DS.cur.photos }) : dsDocHtml(d, { blank, sha }));
+  } catch (e) { dsSay('bad', 'The PDF was not made', [e.message || String(e)]); }
+}
+function dsPrint(html) {
+  try {
+    document.getElementById('ds-print')?.remove();
+    const fr = document.createElement('iframe'); fr.id = 'ds-print'; fr.title = 'Print';
+    fr.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+    document.body.appendChild(fr);
+    fr.srcdoc = html;
+    fr.onload = async () => {
+      try { await fr.contentDocument.fonts?.ready; } catch (e) {}
+      setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { dsSay('bad', 'Printing is blocked here', [e.message]); } }, 250);
+    };
+  } catch (e) { dsSay('bad', 'The PDF was not made', [e.message || String(e)]); }
+}
+// </discovery>
+
+// <sdigest>
+// ── SERVICES DIGEST: the seven services, filled in once in the OS and exported as the two digest layouts:
+// PDF and HTML exactly like the Seven Services Sheet, Word exactly like Services-Digest.docx. The blank Discovery form and
+// the blank Proof sheet follow service 01 in both (in Word as tables you can type in). The standard wording comes from
+// ~/Desktop/Services Digest/digest-data.json. A copy is sealed on this device; the Executive Operator's copy is kept in the
+// network once migration 0053 is applied. Anyone who can use Discovery can fill it in and export it. ──
+const SD_DEFAULT = {"title": "The seven services", "kicker": "How we plan", "lead": "Land of Geb is the mind. We plan the moves for your business with human psychology, data and time. The first six services find where an operation overloads and take it out, in order. The seventh teaches your team to run it.", "startNote": "Start with a Readiness Decomposition. Every other service builds on it.", "org": "Land of Geb, LLC · Christiansted, St. Croix · U.S. Virgin Islands", "scope": "Planning, analysis and administrative services. Not engineering, safety certification, legal, financial or medical advice.", "contact": "bixxville@proton.me", "priceNote": "Every service is priced on our regional sliding scale. Each region is priced on its own, by what it can carry.", "needs": "Needs update", "steps": [{"n": 1, "name": "Assess", "line": "Find the weak points before demand finds them."}, {"n": 2, "name": "Plan", "line": "Put the order, the calls and the hand-offs on paper."}, {"n": 3, "name": "Staff and present", "line": "Cover every role, and say it so it reads once."}, {"n": 4, "name": "Teach", "line": "Teach your team to run it on its own."}], "stops": [{"name": "Plan"}, {"name": "Post"}, {"name": "Claim"}, {"name": "Award"}, {"name": "Verify"}, {"name": "Pay"}], "stopsNote": "Whatever the service, the moves it plans go round the same cycle. Anyone whose record fits can claim a step. Every step is checked against what done meant before it started, by someone else, before anyone is paid.", "services": [{"no": "01", "step": 1, "tag": "Start here", "name": "Readiness Decomposition", "question": "Where will we break first?", "summary": "We show you where your operation will overload first, and what to fix in what order.", "for": "Operations leads who need to know their weak points before the next surge.", "get": "A written report, with a ranked list of weak points and a fix order. Inside: the tasks, what each one depends on, the labor in hours, the single points of failure, and the points where the operation overloads.", "how": ["We review the operation with you: the tasks, who does them, and what each one waits on.", "We break it down into tasks, dependencies and labor hours, and mark each single point of failure and each overload point.", "We hand you the report: the weak points ranked, and the order to fix them."], "price": "Pilot price: $100, fixed. Delivered in five working days. Half to start, half on delivery.", "who": "Delivered by a trusted member of our labor and skilled network.", "limits": "We do not do work that needs a licence, such as legal, medical or electrical. We tell you plainly, and point you to someone who holds one.", "notes": "We fill in the Discovery form with you at the first meeting, starting with what you intend to complete. At delivery you get a Proof of completion: each of those, and each fix, marked against what was done, with what shows it. Both forms follow this page.", "ask": "Ask for a Readiness Decomposition", "sheetNote": "A Proof of completion: what you set out to complete at the first meeting, and each fix, marked against what was done, with what shows it. The Discovery form and the Proof sheet follow this page.", "look": ["Tasks", "Who does each one", "What each one waits on", "Labor hours", "Surge capacity"], "got": ["Weak points, ranked", "Single points of failure", "Overload points", "The order to fix them"], "tryit": "Push demand up and watch where it breaks first.", "id": "readiness-decomposition", "howTitle": ""}, {"no": "02", "step": 1, "tag": "", "name": "Market and Supply Readiness", "question": "What do we need on hand, and when do we reorder?", "summary": "We map what your operation needs from outside, and set the point at which you act.", "for": "Teams that depend on fuel, parts, goods or port capacity they do not control.", "get": "A supply and market brief: each outside input, how exposed it is to a shortage or a surge, and a trigger point for each.", "how": ["We list every outside input: fuel, parts, goods, port capacity and prices.", "We rate how exposed each one is to a shortage or a surge.", "We set a trigger point for each: the level at which you reorder or switch."], "price": "", "who": "", "limits": "This is preparedness, not investing advice.", "notes": "", "ask": "Ask about supply readiness", "look": ["Fuel", "Parts", "Goods", "Port capacity", "Prices"], "got": ["Every outside input, listed", "How exposed each one is", "A trigger point for each"], "tryit": "Pick an input, then raise demand: the day you must act moves.", "id": "market-and-supply-readiness", "howTitle": "", "sheetNote": ""}, {"no": "03", "step": 2, "tag": "", "name": "Project Mapping", "question": "What happens in what order, and what can slip?", "summary": "We turn a project into a dated map: what happens, when, by whom, and which steps cannot slip.", "for": "Anyone running a job with many hands and a fixed end date.", "get": "A dependency map with start and end dates and the critical path, plus a set of action cards.", "how": ["We list every task and what it waits on.", "We date each task, name an owner, and find the critical path: the chain of tasks that sets the end date.", "We hand you the map and the action cards."], "price": "", "who": "", "limits": "", "notes": "", "ask": "Ask for a project map", "look": ["Tasks", "What each one waits on", "Owners", "Dates"], "got": ["A dated dependency map", "The critical path", "Action cards"], "tryit": "Tap a task to make it slip two days. Does the end date move?", "id": "project-mapping", "howTitle": "", "sheetNote": ""}, {"no": "04", "step": 2, "tag": "", "name": "Continuity and Communications Plans", "question": "Who do we call, how, when, and what if they don't answer?", "summary": "We write down who calls whom, by which channel, and what happens when no one answers.", "for": "Teams that must keep working through a shift change, an outage or a storm.", "get": "A plan, and a one-page field card you can print. The plan covers call trees, escalation ladders, shift handoff formats, radio and offline communications, and after-action reviews.", "how": ["We map who needs to reach whom, and by which channel: phone, radio or in person.", "We write the call tree, the escalation ladder and the handoff format, with a step for when the network is down.", "We hand over the plan and the field card. After an event, we run an after-action review and update both."], "price": "", "who": "", "limits": "", "notes": "", "ask": "Ask for a continuity plan", "look": ["Who reaches whom", "Phone, radio, in person", "Shift handoffs", "What happens offline"], "got": ["Call tree", "Escalation ladder", "Handoff format", "One-page field card", "After-action review"], "tryit": "Take the network down, or make someone miss the call.", "id": "continuity-and-communications", "howTitle": "", "sheetNote": ""}, {"no": "05", "step": 3, "tag": "", "name": "Talent Management", "question": "Who is qualified, available and covered?", "summary": "We make sure every critical role has a qualified person, a backup, and a covered shift.", "for": "Operations that lean on a few people who cannot be replaced at short notice.", "get": "A staffing plan and a roster system: credentials, availability, shift coverage, cross-training, and skill levels with a record of who has proven what.", "how": ["We list every role, the credentials it needs, and who holds them.", "We find the gaps: roles with one person, shifts with no cover, credentials close to lapsing.", "We set the roster, the cross-training plan and the skill levels, so no one person is a single point of failure."], "price": "", "who": "", "limits": "", "notes": "", "ask": "Ask about staffing", "look": ["Roles", "Credentials", "Availability", "Shifts"], "got": ["Staffing plan", "Roster with backups", "Cross-training plan", "Skill levels"], "tryit": "Compare before and after, then take someone off the roster.", "id": "talent-management", "howTitle": "", "sheetNote": ""}, {"no": "06", "step": 3, "tag": "", "name": "Brand and Voice", "question": "Can people understand us in one read?", "summary": "We give you a name, a voice and documents that read clearly the first time, under pressure.", "for": "Organizations whose notices, forms and signs must be understood fast by people in a hurry.", "get": "A brand sheet, and your templates rebuilt from it.", "how": ["We review what you send now: names, notices, forms and signs.", "We set the voice and the visual system: words, type, color and layout.", "We apply them to your templates and hand over the brand sheet."], "price": "", "who": "", "limits": "", "notes": "", "ask": "Ask about brand and voice", "look": ["Names", "Notices", "Forms", "Signs"], "got": ["Voice and visual system", "Brand sheet", "Your templates, rebuilt"], "tryit": "How much of the notice does a reader in a hurry take in?", "id": "brand-and-voice", "howTitle": "", "sheetNote": ""}, {"no": "07", "step": 4, "tag": "", "name": "Teaching and Training", "question": "Can my team read this on its own?", "summary": "We teach your team, or work beside it, so it can read markets, maps and numbers without us.", "for": "Teams, schools and organizations that want the fundamentals, or want a hand while they do real work.", "get": "A course or a coaching plan for your team: the lessons, worked examples on your own numbers, and exercises. You choose: we teach it, or we sit with your team while they do the work.", "how": ["Trading markets: how they are built, what the instruments cost and what they risk.", "Markets and real estate mapping: how supply, demand and place set a price.", "Math and economics, and how people behave inside them: ratio, probability, expected value, and where judgment breaks under pressure."], "howTitle": "What we teach", "price": "", "who": "", "limits": "This is education, not investing advice. We do not tell anyone what to buy, sell or trade, and we do not manage money. Trading is risky: losses can exceed what you put in, and most retail traders lose money. We teach that first.", "notes": "", "ask": "Ask about teaching", "look": ["Your team and what it knows", "The work it does", "Your own numbers", "Teach it, or sit beside it"], "got": ["Lessons for your team", "Worked examples on your numbers", "Exercises", "A coaching plan, if you want one"], "tryit": "Change the odds and the payoff. Does the average trade pay, and how often is a short run still down?", "id": "teaching-and-training", "sheetNote": ""}], "date": "2026-12-07", "stats": [{"k": "Services", "v": "7"}, {"k": "Steps", "v": "4"}, {"k": "Start with", "v": "01 · Readiness"}, {"k": "Pilot price", "v": "$100 fixed"}, {"k": "Pilot delivery", "v": "5 working days"}, {"k": "Pricing", "v": "Regional scale"}]};
+const SD_SHEET_CSS = ":root{--paper:#FAF8F3;--card:#FFFDF8;--ink:#1B1A17;--soft:#524F47;--faint:#8A8579;--line:#E0DBCF;--line2:#CFC8B8;--genesis:#C8612E;--key:#A8852C;--done:#4A7C59;--tint:#F3EEE2}\n*{box-sizing:border-box;margin:0;padding:0}\n@page{size:Letter;margin:0}\nhtml,body{background:var(--paper)}\nbody{color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-size:10.5px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}\n.page{width:8.5in;height:11in;padding:.44in .52in .4in;position:relative;break-after:page;overflow:hidden}\n.page:last-child{break-after:auto}\n.run{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}\nh1{font-family:'Newsreader',serif;font-weight:500;font-size:36px;letter-spacing:-.02em;line-height:1.05;margin-top:8px}\n.sub{font-family:'Newsreader',serif;font-style:italic;font-size:15px;color:var(--soft);margin-top:4px}\n.rule{height:3px;background:var(--ink);margin:12px 0 10px}\n.stats{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--card)}\n.stats>div{padding:12px 14px;border-left:1px solid var(--line)}.stats>div:first-child{border-left:0}\n.k{font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}\n.stats .v{font-family:'Newsreader',serif;font-size:15px;margin-top:6px;line-height:1.2}\n.lead{font-family:'Newsreader',serif;font-size:14px;line-height:1.5;margin:14px 0 4px}\n.sec{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--genesis);margin:12px 0 7px}\n.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.card{background:var(--card);border:1px solid var(--line2);padding:11px 14px;margin-bottom:9px;break-inside:avoid}\n.grid .card{margin-bottom:0}\n.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}\nh3{font-family:'Newsreader',serif;font-weight:500;font-size:17px;line-height:1.15}\nh3 .no{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--genesis);margin-right:8px;vertical-align:2px}\n.chip{flex:none;font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);border-radius:20px;padding:2px 8px;color:var(--ink)}\n.chip.start{border-color:var(--genesis);color:var(--genesis)}\n.chip.ok{border-color:var(--done);color:var(--done)}\n.chip.warn{border-color:var(--key);color:var(--key)}\n.box{background:var(--tint);border-left:3px solid var(--key);padding:7px 12px;font-family:'Newsreader',serif;font-style:italic;font-size:13.5px;margin-bottom:8px}\n.box.mono{font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:11px}\np{color:var(--soft);margin-bottom:5px}p b{color:var(--ink);font-weight:600}\n.sum{color:var(--ink);font-size:11px}\n.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;margin-top:6px}\ntable{width:100%;border-collapse:collapse;margin-bottom:8px}\nth{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:left;padding:3px 6px 4px 0;border-bottom:1.5px solid var(--ink)}\ntd{padding:3px 6px 3px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}\ntd:first-child{color:var(--ink);font-weight:500}\n.svc td.q{font-family:'Newsreader',serif;font-style:italic;font-size:11.5px;font-weight:400}\n.mono,td.mono{font-family:'IBM Plex Mono',monospace;font-size:9.5px}\ntd.mono{color:var(--genesis);font-weight:600;width:30px}\n.idx td.mono:last-child{color:var(--soft);font-weight:400;width:auto}\n.lbl{font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-bottom:4px;border-bottom:1.5px solid var(--ink);margin-bottom:6px}\nol{padding-left:16px;color:var(--soft);margin-bottom:6px}ol li{margin-bottom:3px;padding-left:2px}\nol li::marker{font-family:'IBM Plex Mono',monospace;color:var(--genesis);font-weight:600}\n.got{border-top:1px dashed var(--line2);padding-top:6px}\n.ex{border-top:1px dashed var(--line2);margin-top:6px;padding-top:7px;color:var(--soft)}.ex b{color:var(--ink)}\n.url{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--faint);margin-left:6px}\n.note{background:var(--tint);padding:10px 14px;color:var(--soft);margin-top:10px}.note b{color:var(--ink)}\n.foot{position:absolute;left:.52in;right:.52in;bottom:.4in;border-top:3px solid var(--ink);padding-top:8px;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}";
+const SD_KEY = 'digest:services', SD_DOC = 'services-digest';
+const SD = { data: null, msg: null, net: null, timer: null, pvTimer: null, dirty: false, savedAt: null, netAt: null, by: '', open: '01', busy: '', confirm: false };
+const sdOn = () => document.getElementById('terminal-shell')?.dataset.view === 'tracker' && DC.tab === 'digest';
+const sdClone = x => JSON.parse(JSON.stringify(x));
+// Brings any saved copy to the full shape of the standard wording. Services, steps and stops are matched by position.
+function sdShape(x) {
+  const b = sdClone(SD_DEFAULT);
+  if (!x || typeof x !== 'object') return b;
+  const str = v => String(v ?? '').slice(0, 3000);
+  const fill = (t, s) => {
+    for (const k of Object.keys(t)) {
+      const v = s?.[k]; if (v == null) continue;
+      if (Array.isArray(t[k])) {
+        if (!Array.isArray(v)) continue;
+        const tpl = t[k];
+        t[k] = v.slice(0, 12).map((r, i) => { const m = tpl[i] ?? tpl[0]; return m && typeof m === 'object' ? fill(sdClone(m), r) : str(r); });
+      } else if (t[k] && typeof t[k] === 'object') fill(t[k], v);
+      else t[k] = typeof t[k] === 'number' ? (Number(v) || 0) : str(v);
+    }
+    return t;
+  };
+  fill(b, x);
+  b.services.forEach(s => { s.step = Math.min(4, Math.max(1, s.step || 1)); });
+  return b;
+}
+const sdDate = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return String(d || '').toUpperCase();
+  return `${['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][+m[2] - 1]} ${+m[3]}, ${m[1]}`; };
+
+// ── the Seven Services Sheet (the same pages build_sheet.py makes) ──
+function sdSheetPages(D) {
+  const e = esc, svc = Object.fromEntries(D.services.map(s => [s.no, s])), steps = Object.fromEntries(D.steps.map(s => [s.n, s]));
+  const DATE = sdDate(D.date), PAGES = 6;
+  const head = (title, sub) => `<div class="run"><span>Land of Geb, LLC · Christiansted</span><span>Services digest</span></div>
+<h1>${e(title)}</h1><div class="sub">${e(sub)}</div><div class="rule"></div>`;
+  const foot = n => `<div class="foot"><span>Land of Geb · Services digest · ${DATE}</span><span>${n} / ${PAGES}</span></div>`;
+  const card = s => {
+    const chip = s.tag ? '<span class="chip start">Start here</span>' : `<span class="chip">Service ${e(s.no)}</span>`;
+    const how = s.how.map(h => `<li>${e(h)}</li>`).join('');
+    const look = Array.from({ length: Math.max(s.look.length, s.got.length) }, (_, i) => `<tr><td>${e(s.look[i] || '')}</td><td>${e(s.got[i] || '')}</td></tr>`).join('');
+    const rows = [['For', s.for]];
+    if (s.limits) rows.push(['Limits', s.limits]);
+    rows.push(['Price', s.price || D.priceNote]);
+    if (s.who) rows.push(['Who', s.who]);
+    const meta = rows.map(([k, v]) => `<p><b>${k}.</b> ${e(v)}</p>`).join('');
+    return `<div class="card">
+<div class="ch"><h3><span class="no">${e(s.no)}</span>${e(s.name)}</h3>${chip}</div>
+<div class="box">“${e(s.question)}”</div>
+<p class="sum">${e(s.summary)}</p>
+<div class="cols">
+ <div><table><thead><tr><th>What we look at</th><th>What you get</th></tr></thead><tbody>${look}</tbody></table>
+  ${meta}</div>
+ <div><div class="lbl">${e(s.howTitle || 'How it works')}</div><ol>${how}</ol>
+  <p class="got"><b>You receive.</b> ${e(s.get)}</p>${s.sheetNote ? `<p class="got"><b>At delivery.</b> ${e(s.sheetNote)}</p>` : ''}</div>
+</div>
+<div class="ex"><b>Try it.</b> ${e(s.tryit)} <span class="url">landofgeb.net/breakdown.html#${e(s.id)}</span></div>
+</div>`;
+  };
+  const stats = D.stats.map(x => `<div><div class="k">${e(x.k)}</div><div class="v">${e(x.v)}</div></div>`).join('');
+  let stepcards = '';
+  for (let n = 1; n <= 4; n++) {
+    const st = steps[n] || { name: '', line: '' };
+    const items = D.services.filter(s => s.step === n).map(s => `<tr><td class="mono">${e(s.no)}</td><td>${e(s.name)}</td><td class="q">${e(s.question)}</td></tr>`).join('');
+    stepcards += `<div class="card"><div class="ch"><h3>${e(st.name)}</h3><span class="chip">Step ${n}</span></div>
+<div class="box">${e(st.line)}</div><table class="svc"><tbody>${items}</tbody></table></div>`;
+  }
+  const stops = D.stops.map(s => e(s.name)).join(' → ');
+  const pages = [`<section class="page">${head('The Seven Services', 'What we offer, in four steps, and what each breakdown shows.')}
+<div class="stats">${stats}</div>
+<p class="lead">${e(D.lead)}</p>
+<div class="sec">1 · The four steps</div>
+<div class="grid">${stepcards}</div>
+<div class="sec">2 · The cycle every service plans for</div>
+<div class="card wide"><div class="ch"><h3>From plan to pay</h3><span class="chip">Every service</span></div>
+<div class="box mono">${stops}</div>
+<p>${e(D.stopsNote)}</p>
+<div class="ex"><b>Start here.</b> ${e(D.startNote)}</div></div>
+${foot(1)}</section>`];
+  for (let n = 1; n <= 4; n++) {
+    const st = steps[n] || { name: '', line: '' }, list = D.services.filter(s => s.step === n);
+    let extra = '';
+    if (n === 4) extra = `<div class="sec">${n + 2} · How to start</div>
+<div class="grid">
+<div class="card"><div class="ch"><h3>Ask for a service</h3><span class="chip">Next move</span></div>
+<ol><li>Open landofgeb.net/request.html and pick the service.</li><li>Tell us about the operation in plain words.</li><li>${e(D.startNote)}</li></ol></div>
+<div class="card"><div class="ch"><h3>Contact</h3><span class="chip">Land of Geb</span></div>
+<p>${e(D.org)}</p><p class="mono">${e(D.contact)}</p><p>Registered in Pennsylvania.</p></div></div>`;
+    pages.push(`<section class="page">${head(`Step ${n} · ${st.name}`, st.line)}
+<div class="sec">${n + 1} · ${list.length > 1 ? 'The services' : 'The service'} in this step</div>
+${list.map(card).join('')}${extra}
+${foot(n + 1)}</section>`);
+  }
+  const idx = D.services.map(s => `<tr><td class="mono">${e(s.no)}</td><td><b>${e(s.name)}</b></td><td>Step ${s.step} · ${e((steps[s.step] || {}).name || '')}</td><td class="mono">breakdown.html#${e(s.id)}</td></tr>`).join('');
+  const scope = String(D.scope), s01 = svc['01'] || D.services[0];
+  pages.push(`<section class="page">${head('At a glance', 'All seven on one page, with where to try each breakdown.')}
+<div class="sec">7 · Index</div>
+<div class="card wide"><table class="idx"><thead><tr><th>No.</th><th>Service</th><th>Step</th><th>Try the breakdown at landofgeb.net/</th></tr></thead><tbody>${idx}</tbody></table></div>
+<div class="sec">8 · Read this before you ask</div>
+<div class="grid">
+<div class="card"><div class="ch"><h3>What we do</h3><span class="chip ok">In scope</span></div><p>${e(scope.split('.')[0])}. The first six services find where an operation overloads and take it out, in order. The seventh teaches your team to run it.</p></div>
+<div class="card"><div class="ch"><h3>What we don't</h3><span class="chip warn">Out of scope</span></div><p>${e(scope.includes('. ') ? scope.slice(scope.indexOf('. ') + 2) : '')} Work that needs a licence goes to someone who holds one. We tell you plainly.</p></div>
+<div class="card"><div class="ch"><h3>Price</h3><span class="chip">Sliding scale</span></div><p>${e(D.priceNote)}</p><p>${e(s01.price)}</p></div>
+<div class="card"><div class="ch"><h3>The breakdowns</h3><span class="chip">Made-up numbers</span></div><p>Each one is an example you can try. It shows what the work produces, never how we produce it.</p></div>
+</div>
+<div class="note"><b>Every example uses made-up numbers.</b> Your breakdown is built from your own operation. ${e(scope)}</div>
+${foot(PAGES)}</section>`);
+  return pages;
+}
+// Puts every rule of a style sheet under one class, so two documents' styles can share one page. @page and @media are dropped.
+function sdScope(css, sc) {
+  let out = '', i = 0;
+  while (i < css.length) {
+    const open = css.indexOf('{', i); if (open < 0) break;
+    const sel = css.slice(i, open).trim();
+    let depth = 1, j = open + 1;
+    while (j < css.length && depth) { if (css[j] === '{') depth++; else if (css[j] === '}') depth--; j++; }
+    if (sel && !sel.startsWith('@')) out += sel.split(',').map(x => { x = x.trim(); return x === '*' ? sc + ' *' : /^(html|body|:root)$/.test(x) ? sc : sc + ' ' + x; }).join(',') + '{' + css.slice(open + 1, j - 1) + '}\n';
+    i = j;
+  }
+  return out;
+}
+// The whole digest as one page: the Sheet, with the blank Discovery form and the blank Proof sheet after service 01.
+// Printing it gives the PDF; saving it gives the HTML.
+function sdDocHtml(D) {
+  const pages = sdSheetPages(D), at = 2;
+  // The forms here are always the blank ones, so their last page is always the same height. The space added at the end
+  // (measured, less 0.2 in to spare) puts the footer band at the foot of that page, as on the forms printed alone.
+  // Measure again if the forms' sections or type change.
+  const fill = (h, inch) => h.replace(/<\/div><\/td><\/tr><\/tbody><\/table><\/div>$/, `<div style="height:${inch}in"></div>$&`);
+  const forms = fill(dsDocHtml(dsBlank(), { blank: true, inline: true }), 4.6) + fill(dsProofHtml(dsBlank(), { blank: true, inline: true }), 3.6);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Land of Geb · The Seven Services</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:Letter;margin:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff}
+${sdScope(SD_SHEET_CSS, '.sds')}
+${sdScope(dsDocCss({ blank: true, cols: 4 }), '.rdf')}
+.rdf{break-before:page;width:8.5in}
+.rdf .hd,.rdf .ft{position:relative}
+.rdf table.pg>thead td,.rdf table.pg>tfoot td{height:auto}
+.rdf table.pg>thead td{padding-bottom:.22in}.rdf table.pg>tfoot td{padding-top:.2in;vertical-align:bottom}
+.rdf+.sds{break-before:page}
+@media screen{body{background:#9AA3A1;padding:.3in 0}.sds{background:none}.sds .page,.rdf{margin:0 auto .3in;box-shadow:0 2px 14px rgba(0,0,0,.25)}.sds .page{background:#FAF8F3}}
+</style></head><body>
+<div class="sds">${pages.slice(0, at).join('\n')}</div>
+${forms}
+<div class="sds">${pages.slice(at).join('\n')}</div>
+</body></html>`;
+}
+
+// ── the Word file (the same pages build-docx.js makes), with the two forms after service 01 as tables to type in ──
+function sdDocx(D, X, img) {
+  img = img || {};
+  const { Document, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle, AlignmentType, VerticalAlign, HeadingLevel, Footer, Header, PageNumber, TabStopType, PageBreak, ImageRun, HeightRule } = X;
+  // ---- from build-docx.js, unchanged ----
+const C = { dark: '0E1A20', yellow: 'E9D44C', mist: 'A8D2CB', teal: '1E6F77', grey: '5A6B72', line: 'C9D3D6', text: '10202A', amber: '8A5A00', pale: 'F3F6F6' };
+const F = { body: 'Arial', num: 'Impact', mono: 'Courier New' };
+const W = 10080;                                   // content width, US Letter with 0.75 in margins
+const none = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+const noBorders = { top: none, bottom: none, left: none, right: none };
+const rule = (color = C.line) => ({ style: BorderStyle.SINGLE, size: 6, color });
+
+const run = (text, o = {}) => new TextRun({ text, font: o.font || F.body, size: o.size || 20, bold: o.bold, italics: o.italics, color: o.color || C.text, characterSpacing: o.spacing });
+const para = (children, o = {}) => new Paragraph({ children: Array.isArray(children) ? children : [children], spacing: { before: o.before ?? 0, after: o.after ?? 80, line: o.line }, alignment: o.align, border: o.border, keepNext: o.keepNext, keepLines: o.keepLines });
+const label = (t, color = C.grey) => para(run(t.toUpperCase(), { font: F.mono, size: 16, color, spacing: 30, bold: true }), { after: 60, keepNext: true });
+const needs = () => run(D.needs, { italics: true, color: C.amber });
+
+function cell(children, { width, fill, vAlign, margins, borders } = {}) {
+  return new TableCell({
+    children, width: { size: width, type: WidthType.DXA }, borders: borders || noBorders,
+    verticalAlign: vAlign || VerticalAlign.TOP,
+    shading: fill ? { type: ShadingType.CLEAR, color: 'auto', fill } : undefined,
+    margins: margins || { top: 100, bottom: 100, left: 160, right: 160 },
+  });
+}
+const table = (rows, widths) => new Table({ width: { size: widths.reduce((a, b) => a + b, 0), type: WidthType.DXA }, columnWidths: widths, rows, borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none } });
+const gap = (after = 160) => para(run(''), { after });
+
+// ---------- overview ----------
+function overview() {
+  const out = [];
+  out.push(table([new TableRow({ cantSplit: true, children: [cell([
+    para(run(`${D.title} · ${D.kicker}`, { font: F.mono, size: 16, color: C.mist, spacing: 30 }), { after: 80 }),
+    new Paragraph({ heading: HeadingLevel.TITLE, children: [run(D.title.toUpperCase(), { font: F.num, size: 88, color: C.yellow })], spacing: { before: 0, after: 100 } }),
+    para(run(D.lead, { size: 21, color: 'FFFFFF' }), { after: 0, line: 300 }),
+  ], { width: W, fill: C.dark, margins: { top: 260, bottom: 260, left: 300, right: 300 } })] })], [W]));
+  out.push(para(run(D.startNote, { bold: true, size: 21 }), { before: 200, after: 160 }));
+
+  // four steps
+  const cw = W / 4;
+  const heads = D.steps.map(s => cell([
+    para(run(`STEP ${s.n}`, { font: F.mono, size: 15, color: C.mist, spacing: 30, bold: true }), { after: 40 }),
+    para(run(s.name, { bold: true, size: 22, color: 'FFFFFF' }), { after: 40 }),
+    para(run(s.line, { size: 16, color: C.mist, italics: true }), { after: 0 }),
+  ], { width: cw, fill: C.dark, margins: { top: 140, bottom: 140, left: 160, right: 140 } }));
+  const bodies = D.steps.map(s => {
+    const kids = [];
+    D.services.filter(v => v.step === s.n).forEach(v => {
+      kids.push(para([run(v.no + '  ', { font: F.num, size: 34, color: C.teal }), run(v.name, { bold: true, size: 19 })], { before: 60, after: 20, keepNext: true }));
+      kids.push(para(run(`“${v.question}”`, { size: 17, italics: true, color: C.grey }), { after: 160 }));
+    });
+    return cell(kids, { width: cw, fill: C.pale, margins: { top: 100, bottom: 60, left: 160, right: 140 } });
+  });
+  out.push(table([new TableRow({ cantSplit: true, children: heads }), new TableRow({ children: bodies })], Array(4).fill(cw)));
+
+  // six stops
+  out.push(para(run('Every move runs the same six stops', { bold: true, size: 22 }), { before: 280, after: 100, keepNext: true }));
+  const sw = W / D.stops.length;
+  out.push(table([new TableRow({ cantSplit: true, children: D.stops.map((s, i) => cell([
+    para(run('0' + (i + 1), { font: F.num, size: 30, color: C.yellow }), { after: 0, align: AlignmentType.CENTER }),
+    para(run(s.name.toUpperCase(), { font: F.mono, size: 16, color: 'FFFFFF', bold: true, spacing: 30 }), { after: 0, align: AlignmentType.CENTER }),
+  ], { width: sw, fill: C.dark, margins: { top: 110, bottom: 110, left: 60, right: 60 }, borders: { top: none, bottom: none, left: { style: BorderStyle.SINGLE, size: 6, color: C.dark }, right: { style: BorderStyle.SINGLE, size: 6, color: 'FFFFFF' } } })) })], Array(D.stops.length).fill(sw)));
+  out.push(para(run(D.stopsNote, { size: 17, color: C.grey }), { before: 100, after: 120 }));
+  out.push(para(run(D.priceNote, { size: 17, color: C.grey }), { after: 0 }));
+  return out;
+}
+
+// ---------- one service ----------
+function servicePage(s, template = false) {
+  const out = [new Paragraph({ children: [new PageBreak()], spacing: { after: 0 } })];
+  const step = D.steps.find(x => x.n === s.step);
+  const ph = (t) => run(t, { italics: true, color: C.grey });
+  const stepLine = template ? '[STEP · SERVICE TAG]' : `STEP ${s.step} · ${step.name.toUpperCase()}${s.tag ? ' · ' + s.tag.toUpperCase() : ''}`;
+  out.push(table([new TableRow({ cantSplit: true, children: [
+    cell([para(run(template ? '00' : s.no, { font: F.num, size: 96, color: C.yellow }), { after: 0, align: AlignmentType.CENTER })], { width: 1900, fill: C.dark, vAlign: VerticalAlign.CENTER, margins: { top: 160, bottom: 160, left: 100, right: 100 } }),
+    cell([
+      para(run(stepLine, { font: F.mono, size: 16, color: C.mist, spacing: 30 }), { after: 60 }),
+      new Paragraph({ heading: HeadingLevel.HEADING_1, children: [run(template ? '[Service name]' : s.name.toUpperCase(), { font: F.num, size: 52, color: 'FFFFFF' })], spacing: { before: 0, after: 60 }, keepNext: true }),
+      para(run(template ? '“[The question the client is asking]”' : `“${s.question}”`, { size: 22, italics: true, color: C.mist }), { after: 0 }),
+    ], { width: W - 1900, fill: C.dark, vAlign: VerticalAlign.CENTER, margins: { top: 160, bottom: 160, left: 240, right: 200 } }),
+  ] })], [1900, W - 1900]));
+
+  out.push(para(template ? ph('[One sentence: what we do, in plain words.]') : run(s.summary, { bold: true, size: 23 }), { before: 220, after: 200, line: 300 }));
+
+  // for / you get
+  const lw = 3300, rw = W - lw;
+  const topB = { top: rule(C.dark), bottom: none, left: none, right: none };
+  out.push(table([new TableRow({ children: [
+    cell([label('For'), para(template ? ph('[Who this is for.]') : run(s.for, { size: 20 }), { after: 0, line: 280 })], { width: lw, borders: topB, margins: { top: 120, bottom: 120, left: 0, right: 200 } }),
+    cell([label('You get'), para(template ? ph('[What the client receives: the deliverable and what is inside it.]') : run(s.get, { size: 20 }), { after: 0, line: 280 })], { width: rw, borders: topB, margins: { top: 120, bottom: 120, left: 200, right: 0 } }),
+  ] })], [lw, rw]));
+
+  // how it works
+  out.push(para(run((template ? 'How it works' : (s.howTitle || 'How it works')).toUpperCase(), { font: F.mono, size: 16, color: C.grey, spacing: 30, bold: true }), { before: 240, after: 80, keepNext: true }));
+  const steps = template ? ['[Step one.]', '[Step two.]', '[Step three.]'] : s.how;
+  const numeric = !(s.howTitle);
+  out.push(table(steps.map((t, i) => new TableRow({ cantSplit: true, children: [
+    cell([para(run(numeric || template ? String(i + 1) : '·', { font: F.num, size: 36, color: C.teal }), { after: 0, align: AlignmentType.CENTER })], { width: 700, fill: C.pale, vAlign: VerticalAlign.CENTER, margins: { top: 80, bottom: 80, left: 60, right: 60 }, borders: { top: none, bottom: { style: BorderStyle.SINGLE, size: 6, color: 'FFFFFF' }, left: none, right: none } }),
+    cell([para(template ? ph(t) : run(t, { size: 20 }), { after: 0, line: 280 })], { width: W - 700, vAlign: VerticalAlign.CENTER, margins: { top: 80, bottom: 80, left: 220, right: 100 }, borders: { top: none, bottom: rule(), left: none, right: none } }),
+  ] })), [700, W - 700]));
+
+  // price and delivery
+  out.push(para(run('PRICE AND DELIVERY', { font: F.mono, size: 16, color: C.grey, spacing: 30, bold: true }), { before: 240, after: 60, keepNext: true }));
+  if (template) {
+    out.push(para(ph('[Price, what is included, how long it takes, and how it is paid.]'), { after: 0, line: 280 }));
+  } else if (s.price) {
+    out.push(para(run(s.price, { size: 20, bold: true }), { after: 40, line: 280 }));
+    out.push(para(run(D.priceNote, { size: 17, color: C.grey }), { after: s.who ? 40 : 0 }));
+    if (s.who) out.push(para(run(s.who, { size: 17, color: C.grey }), { after: 0 }));
+  } else {
+    out.push(para([run('Service price and delivery time: ', { size: 20 }), needs()], { after: 40, line: 280 }));
+    out.push(para(run(D.priceNote, { size: 17, color: C.grey }), { after: 0 }));
+  }
+
+  // limits
+  if (template || s.limits) {
+    out.push(para(run('LIMITS', { font: F.mono, size: 16, color: C.grey, spacing: 30, bold: true }), { before: 240, after: 60, keepNext: true }));
+    out.push(para(template ? ph('[What this service is not, and what we do not do.]') : run(s.limits, { size: 18 }), { after: 0, line: 270 }));
+  }
+
+  // notes + ask
+  out.push(para(run('NOTES', { font: F.mono, size: 16, color: C.grey, spacing: 30, bold: true }), { before: 240, after: 60, keepNext: true }));
+  out.push(table([new TableRow({ children: [cell([para(s.notes ? run(s.notes, { size: 19 }) : run(''), { after: 0 }), para(run(''), { after: 0 }), para(run(''), { after: 0 })], { width: W, borders: { top: rule(), bottom: rule(), left: rule(), right: rule() }, margins: { top: 100, bottom: 100, left: 160, right: 160 } })] })], [W]));
+  out.push(para([run(template ? '[Call to action]' : s.ask, { bold: true, color: C.teal, size: 21 }), run(`   ·   ${D.contact}`, { size: 19, color: C.grey })], { before: 200, after: 0 }));
+  return out;
+}
+
+const footer = new Footer({ children: [
+  new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: W }], border: { top: rule() }, spacing: { before: 0, after: 0 },
+    children: [ run(D.org, { size: 14, color: C.grey }), new TextRun({ text: '\tPage ', font: F.body, size: 14, color: C.grey }), new TextRun({ children: [PageNumber.CURRENT], font: F.body, size: 14, color: C.grey }) ] }),
+  new Paragraph({ spacing: { before: 0, after: 0 }, children: [ run(D.scope, { size: 14, color: C.grey }) ] }),
+] });
+
+  // ---- end of build-docx.js ----
+  // A form page band: the Land of Geb mark, the words, the Bixxville wordmark, on deep green.
+  const G = { green: '013B38', cream: 'F9F2D6', silver: 'E6E7E8', bright: '157954', line: 'CAD2D0', ink: '141416', dim: '5F6A68' };
+  const FW = 10224;                                   // form content width: US Letter with 0.55 in margins
+  const pic = (b, w, h) => b ? new ImageRun({ type: 'png', data: b, transformation: { width: w, height: h }, altText: { title: 'logo', description: 'logo', name: 'logo' } }) : null;
+  const band = (left, mid, right, top) => new Table({ width: { size: FW, type: WidthType.DXA }, columnWidths: [1400, FW - 2800, 1400], borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none },
+    rows: [new TableRow({ cantSplit: true, children: [left, mid, right].map((k, i) => new TableCell({ children: k, width: { size: [1400, FW - 2800, 1400][i], type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER,
+      shading: { type: ShadingType.CLEAR, color: 'auto', fill: G.green }, borders: { top: none, left: none, right: none, bottom: top ? { style: BorderStyle.SINGLE, size: 18, color: G.cream } : none },
+      margins: { top: top ? 140 : 80, bottom: top ? 140 : 80, left: 160, right: 160 } })) })] });
+  const mono = (t, o = {}) => run(t.toUpperCase(), { font: F.mono, size: o.size || 14, color: o.color || G.dim, spacing: 20, bold: o.bold });
+  const formHead = f => new Header({ children: [band(
+    [para(pic(img.mark, 30, 40) || run('LAND OF GEB', { font: F.mono, size: 14, color: G.silver }), { after: 0, align: AlignmentType.CENTER })],
+    [para(mono(f.small, { color: 'C9CFCE', bold: true }), { after: 20 }), para(run(f.head, { font: 'Georgia', size: 30, color: G.cream }), { after: 0 })],
+    [para(pic(img.wordmark, 112, 40) || run('Bixxville', { font: 'Georgia', size: 26, bold: true, color: G.silver }), { after: 0, align: AlignmentType.RIGHT })], true), para(run(''), { after: 0 })] });
+  const formFoot = f => new Footer({ children: [band(
+    [para(pic(img.wordmark, 70, 25) || run('Bixxville', { font: 'Georgia', size: 18, bold: true, color: G.silver }), { after: 0 })],
+    [para(mono(f.foot, { color: G.silver, size: 13 }), { after: 0, align: AlignmentType.CENTER }), para(mono('Land of Geb, LLC · confidential', { color: G.silver, size: 13 }), { after: 0, align: AlignmentType.CENTER })],
+    [para(pic(img.mark, 18, 24) || run(''), { after: 0, align: AlignmentType.RIGHT })], false),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 40, after: 0 }, children: [new TextRun({ children: ['Page ', PageNumber.CURRENT], font: F.mono, size: 13, color: G.dim })] })] });
+  const fl = { style: BorderStyle.SINGLE, size: 4, color: G.line }, fdark = { style: BorderStyle.SINGLE, size: 10, color: G.ink }, fbox = { top: fl, bottom: fl, left: fl, right: fl };
+  const fcell = (kids, w, o = {}) => new TableCell({ children: kids, width: { size: w, type: WidthType.DXA }, borders: o.borders || fbox, shading: o.fill ? { type: ShadingType.CLEAR, color: 'auto', fill: o.fill } : undefined,
+    margins: { top: 60, bottom: 60, left: o.left ?? 110, right: 80 }, verticalAlign: VerticalAlign.TOP });
+  const k = t => para(mono(t, { size: 12 }), { after: 20 });
+  const ftable = (rows, widths) => new Table({ width: { size: widths.reduce((a, b) => a + b, 0), type: WidthType.DXA }, columnWidths: widths, rows });
+  const boxes = (labels, h = 560, fill) => { const w = Math.floor(FW / labels.length); const ws = labels.map((_, i) => i < labels.length - 1 ? w : FW - w * (labels.length - 1));
+    return ftable([new TableRow({ cantSplit: true, height: { value: h, rule: HeightRule.ATLEAST }, children: labels.map((l, i) => fcell(Array.isArray(l) ? [k(l[0]), para(run(l[1], { font: 'Georgia', size: 21 }), { after: 0 })] : [k(l)], ws[i], { fill })) })], ws); };
+  const grid = (cols, rows) => {
+    const ws = cols.map(c => Math.round(FW * c[1] / 100)); ws[ws.length - 1] = FW - ws.slice(0, -1).reduce((a, b) => a + b, 0);
+    const nb = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+    const headRow = new TableRow({ tableHeader: true, cantSplit: true, children: cols.map((c, i) => fcell([para(mono(c[0], { size: 12 }), { after: 0 })], ws[i], { borders: { top: nb, left: nb, right: nb, bottom: fdark }, left: 40 })) });
+    const body = rows.map(r => new TableRow({ cantSplit: true, height: { value: 470, rule: HeightRule.ATLEAST }, children: cols.map((c, i) => fcell([para(i === 0 ? run(String(r), { font: F.mono, size: 16, bold: true, color: G.bright }) : run(''), { after: 0 })], ws[i], { borders: { top: nb, left: nb, right: nb, bottom: fl }, left: 40 })) }));
+    return ftable([headRow, ...body], ws);
+  };
+  const sec = (n, t, sub) => [para([new TextRun({ text: ` ${n} `, font: F.mono, size: 16, bold: true, color: G.cream, shading: { type: ShadingType.CLEAR, color: 'auto', fill: G.green } }), run('  ' + t.toUpperCase(), { font: F.mono, size: 17, bold: true, color: G.green, spacing: 30 })],
+    { before: 260, after: sub ? 40 : 100, keepNext: true, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: G.green, space: 3 } } }), ...(sub ? [para(run(sub, { size: 16, color: G.dim }), { after: 90, keepNext: true })] : [])];
+  const formBody = f => {
+    const out = [para(mono(f.kicker, { color: G.bright, bold: true, size: 14 }), { after: 40 }), para(run(f.title, { font: 'Georgia', size: 44, color: G.green }), { after: 20 }), para(run(f.lede, { font: 'Georgia', size: 21, italics: true, color: '45504F' }), { after: 160 })];
+    const meta = f.meta, w3 = Math.floor(FW / 3), ws = [w3, w3, FW - 2 * w3];
+    out.push(ftable([0, 3].map(o => new TableRow({ cantSplit: true, height: { value: 600, rule: HeightRule.ATLEAST }, children: [0, 1, 2].map(i => fcell([k(meta[o + i])], ws[i])) })), ws));
+    for (const p of f.parts) {
+      if (p.quote) out.push(para(run(''), { after: 80 }), boxes([p.quote], 860, G.cream));
+      if (p.score) out.push(para(run(''), { after: 80 }), boxes(p.score, 760));
+      if (p.n != null) out.push(...sec(p.n, p.t, p.sub));
+      if (p.cols) out.push(grid(p.cols, p.rows));
+      if (p.boxes) out.push(boxes(p.boxes, 1100));
+      if (p.box) out.push(boxes([p.box], 860, 'F2F4F3'));
+      if (p.text) out.push(para(run(p.text, { size: 18 }), { after: 100 }));
+      if (p.line) out.push(para(mono(p.line, { size: 12 }), { after: 0 }), para(run(''), { after: 120, border: { bottom: fl } }));
+      if (p.pay) out.push(boxes(p.pay, 640));
+      if (p.sig) { const w = Math.floor(FW / 3), ws3 = [w, w, FW - 2 * w], nb = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+        out.push(para(run(''), { after: 120 }), ftable([new TableRow({ cantSplit: true, height: { value: 700, rule: HeightRule.ATLEAST }, children: p.sig.map((l, i) => fcell([k(l)], ws3[i], { borders: { top: fdark, left: nb, right: nb, bottom: nb }, left: 0 })) })], ws3)); }
+      if (p.tick) out.push(para(run('☐  ' + p.tick, { size: 17 }), { before: 160, after: 100 }));
+      if (p.fine) out.push(para(run(p.fine, { size: 14, color: G.dim }), { before: 160, after: 0, border: { top: fl } }));
+    }
+    return out;
+  };
+  const formSection = f => ({ properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1700, bottom: 1250, left: 792, right: 792, header: 0, footer: 280 } } },
+    headers: { default: formHead(f) }, footers: { default: formFoot(f) }, children: formBody(f) });
+
+  const pageProps = { page: { size: { width: 12240, height: 15840 }, margin: { top: 900, bottom: 900, left: 1080, right: 1080, footer: 450 } } };
+  const first = [...overview()], rest = [];
+  let after01 = false;
+  D.services.forEach(s => { const pg = servicePage(s); if (after01 && !rest.length) pg.shift(); (after01 ? rest : first).push(...pg); if (s.no === '01') after01 = true; });
+  const tpl = servicePage({ step: 1 }, true); if (!rest.length) tpl.shift(); rest.push(...tpl);
+  return new Document({
+    creator: 'Land of Geb', title: D.title + ' · ' + D.kicker, description: 'Digest of the seven services. Edit the text, then export to PDF.',
+    styles: {
+      default: { document: { run: { font: F.body, size: 20, color: C.text } } },
+      paragraphStyles: [
+        { id: 'Title', name: 'Title', basedOn: 'Normal', next: 'Normal', run: { font: F.num, size: 88, color: C.yellow }, paragraph: { spacing: { before: 0, after: 100 }, keepNext: true } },
+        { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: F.num, size: 52, color: 'FFFFFF' }, paragraph: { spacing: { before: 0, after: 60 }, keepNext: true, outlineLevel: 0 } },
+      ],
+    },
+    sections: [
+      { properties: pageProps, footers: { default: footer }, children: first },
+      formSection(SD_FORMS.discovery), formSection(SD_FORMS.proof),
+      { properties: pageProps, footers: { default: footer }, children: rest },
+    ],
+  });
+}
+// The two blank forms, laid out for Word. The same sections, headings and columns as the printed forms (dsDocHtml, dsProofHtml).
+const SD_FORMS = {
+  discovery: { small: 'Land of Geb · Readiness Decomposition · Short form', head: 'Discovery worksheet', foot: 'LG-RD-____ · LG-RD/1',
+    kicker: 'Service 01 · $100 fixed · fill in with the client', title: 'Readiness Decomposition', lede: 'Where the operation breaks first, why, and the order to fix it in.',
+    meta: ['Prepared for', 'Business', 'Meeting', 'Ref', 'Prepared by', 'Checked by'],
+    parts: [
+      { quote: 'The operation, in the client’s own words' },
+      { n: 1, t: 'What you intend to complete', sub: 'In your own words. When the work is done, the proof is measured against this.', cols: [['#', 5], ['What you intend to complete', 42], ['By when', 15], ['You will know it is complete when', 38]], rows: [1, 2, 3] },
+      { n: 2, t: 'The answer', boxes: ['Where it breaks first', 'What happens when it breaks', 'Hours short at your peak'] },
+      { n: 3, t: 'Your tasks', sub: 'Everything the operation does in a normal week. “Waits on” uses the task letters. A red outline on the map means no backup.', cols: [['ID', 6], ['Task', 45], ['Who does it', 16], ['Waits on', 12], ['Hours / week', 11], ['Backup?', 10]], rows: ['', '', '', '', '', '', '', ''] },
+      { n: 4, t: 'Single points of failure', sub: 'One person, supplier or tool that everything waits on.', cols: [['#', 5], ['Who or what', 20], ['Why there is no backup', 27], ['If it is gone for a day', 26], ['Fix', 22]], rows: ['S1', 'S2', 'S3'] },
+      { n: 5, t: 'Overload points', sub: 'What one step handles now against today’s load. 100% or more is over: exactly full counts as broken.', cols: [['#', 5], ['Step', 20], ['Unit', 9], ['Handles now (a day)', 11], ['Load today (a day)', 11], ['In use', 8], ['Breaks at', 8], ['Handles after fix', 10], ['First sign', 18]], rows: ['O1', 'O2', 'O3'] },
+      { n: 6, t: 'Weak points, ranked', sub: 'Worst first. How bad: High stops the operation, Medium slows it, Low annoys the customer.', cols: [['#', 5], ['Weak point', 35], ['Kind', 14], ['How bad', 10], ['Fix', 26], ['Effort (hours)', 10]], rows: [1, 2, 3] },
+      { n: 7, t: 'The fix order', sub: 'Do them in this order. Each fix is done when its check passes.', cols: [['#', 5], ['Fix', 27], ['Done when', 26], ['Fixes', 8], ['Waits on', 9], ['Hours', 7], ['Owner', 11], ['Week', 7]], rows: [1, 2, 3, 4, 5] },
+      { n: 8, t: 'Limits, payment and sign-off', text: DS_LIMITS, line: 'Referred out (licensed work)', pay: [['Price', '$100 fixed'], '$50 to start, paid', '$50 on delivery, due'], sig: ['Prepared by', 'Checked by', 'Client'],
+        tick: 'No one under 18 is named in this form.', fine: DS_SCOPE + ' Prepared in the Bixxville OS for Land of Geb, LLC. Take a picture of each page and upload it under Decomposition › Discovery.' },
+    ] },
+  proof: { small: 'Land of Geb · Readiness Decomposition · Proof', head: 'Proof sheet', foot: 'LG-RD-____ · LG-RD/1 · Proof',
+    kicker: 'Service 01 · Proof of completion · fill in with the client at the handover', title: 'Proof of completion', lede: 'What you set out to complete, what was done, and what shows it.',
+    meta: ['Prepared for', 'Business', 'Discovery meeting', 'Ref', 'Delivered by', 'Delivered on'],
+    parts: [
+      { score: [['Intentions met', '___ of ___'], ['Checks passed', '___ of ___'], ['Breaks first at', '____× → ____×']] },
+      { n: 1, t: 'What you intended, and what was done', sub: 'Measured against what you said at the discovery meeting.', cols: [['#', 5], ['You intended', 22], ['By when', 10], ['You would know it is complete when', 22], ['Met', 9], ['What shows it', 22], ['Date', 10]], rows: [1, 2, 3] },
+      { n: 2, t: 'Each fix, against its check', sub: 'A fix is done when its check passes.', cols: [['#', 5], ['Fix', 25], ['Done when', 25], ['Result', 10], ['What shows it', 25], ['Date', 10]], rows: [1, 2, 3, 4, 5] },
+      { n: 3, t: 'Before and after', sub: 'The same steps measured again after the fixes. 100% or more in use is over.', cols: [['#', 5], ['Step', 23], ['Handled before (a day)', 13], ['Load then', 10], ['Broke at', 10], ['Handles now (a day)', 13], ['Load now', 10], ['Breaks at now', 16]], rows: ['O1', 'O2', 'O3'] },
+      { n: 4, t: 'What is left', box: 'Anything not finished, and the next move' },
+      { n: 5, t: 'Sign-off', text: 'By signing, the client agrees this is what was completed. ' + DS_LIMITS, pay: [['Price', '$100 fixed'], '$50 to start, paid', '$50 on delivery, due'], sig: ['Delivered by', 'Checked by', 'Client accepts'],
+        tick: 'No one under 18 is named in this sheet.', fine: DS_SCOPE + ' Prepared in the Bixxville OS for Land of Geb, LLC. The Discovery form with the same ref holds what was intended. Take a picture of each page and add it under the form’s Proof in Decomposition › Discovery.' },
+    ] },
+};
+// The logos as pictures for Word (drawn from the same SVGs the printed forms use).
+async function sdPngs() {
+  const draw = (svg, w, h) => new Promise(res => {
+    if (!/xmlns=/.test(svg)) svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    const im = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    im.onload = () => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h); URL.revokeObjectURL(url);
+      cv.toBlob(b => b ? b.arrayBuffer().then(a => res(new Uint8Array(a))) : res(null), 'image/png'); };
+    im.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    im.src = url;
+  });
+  return { mark: await draw(DS_LG_MARK.replace('fill="currentColor"', 'fill="#E6E7E8"'), 240, 320), wordmark: await draw(dsWordmark('#F1F2F2'), 580, 208) };
+}
+
+// ── storage: sealed on this device, and the Executive Operator's copy in the network (migration 0053) ──
+async function sdLoad() {
+  let local = null, net = null;
+  if (VS.key) { try { const v = await blGet('keys', SD_KEY); const t = v?.sealed ? await VT.open(VS.key, v.sealed, SD_KEY) : null; if (t) local = JSON.parse(t); } catch (e) {} }
+  try {
+    const { data, error } = await sb.rpc('os_document_get', { p_key: SD_DOC });
+    if (error) SD.net = dsNoNet(error) ? false : true; else { SD.net = true; net = data; }
+  } catch (e) { SD.net = SD.net ?? null; }
+  const useNet = net?.data && (!local || String(net.updated_at) > String(local.netAt || local.savedAt || ''));
+  SD.data = sdShape(useNet ? net.data : local?.data);
+  SD.savedAt = local?.savedAt || null; SD.netAt = net?.updated_at || null; SD.by = net?.by_name || '';
+  SD.dirty = false;
+}
+async function sdLocalPut() {
+  SD.savedAt = new Date().toISOString();
+  await blPut('keys', SD_KEY, { sealed: await VT.seal(VS.key, JSON.stringify({ data: SD.data, savedAt: SD.savedAt, netAt: SD.netAt }), SD_KEY), savedAt: SD.savedAt });
+}
+function sdSave() {
+  vtRequire(async () => {
+    const lines = [];
+    try { await sdLocalPut(); lines.push('Sealed on this device.'); } catch (e) { return sdSay('bad', 'Could not save on this device', [e.message || String(e)]); }
+    if (!isExec()) lines.push('Only the Executive Operator saves the standard copy to the network. Yours stays on this device.');
+    else if (SD.net === false) lines.push('The network copy starts once migration 0053 is applied.');
+    else {
+      const { data, error } = await sb.rpc('os_document_save', { p_key: SD_DOC, p_data: SD.data });
+      if (error) { if (dsNoNet(error)) { SD.net = false; lines.push('The network copy starts once migration 0053 is applied.'); } else lines.push('Not saved to the network: ' + error.message); }
+      else { SD.net = true; SD.netAt = data?.updated_at || new Date().toISOString(); await sdLocalPut(); lines.push('Saved to the network. Everyone who opens the digest gets this copy.'); }
+    }
+    SD.dirty = false; sdSay('ok', 'Services digest saved', lines);
+  });
+}
+
+// ── the screen ──
+async function renderDigestPanel() {
+  const panel = document.getElementById('term-panel');
+  panel.classList.add('dc-on');
+  if (!dsCan()) { DC.tab = 'overview'; return renderDcOverview(); }
+  if (!panel.querySelector(':scope > .dc-body')) panel.innerHTML = dcHeadHtml('digest') + '<div class="dc dc-body"><div class="dc-loading">Opening the services digest…</div></div>';
+  if (!SD.data) await sdLoad();
+  if (!sdOn()) return;
+  sdDraw();
+}
+function sdSay(kind, head, lines) { SD.msg = { kind, head, lines: lines || [] }; sdDraw(); document.querySelector('#term-panel .ds-msg')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+const sdV = p => p.split('.').reduce((o, k) => o?.[k], SD.data) ?? '';
+function sdF(p, label, o = {}) {
+  const v = sdV(p), val = o.list ? (Array.isArray(v) ? v.join('\n') : '') : String(v);
+  const attrs = `class="bw-in" data-p="${p}"${o.list ? ' data-list="1"' : ''} oninput="sdSet(this)" aria-label="${esc(label)}" placeholder="${esc(o.ph || '')}"`;
+  return `<label class="ds-f${o.wide ? ' wide' : ''}"><span>${esc(label)}</span>${o.area || o.list ? `<textarea ${attrs} rows="${o.rows || (o.list ? 3 : 2)}">${esc(val)}</textarea>` : o.sel
+    ? `<select class="bw-in" data-p="${p}" onchange="sdSet(this)" aria-label="${esc(label)}">${o.sel.map(([a, b]) => `<option value="${a}"${String(v) === String(a) ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select>`
+    : `<input ${attrs}${o.type ? ` type="${o.type}"` : ''} value="${esc(val)}">`}${o.hint ? `<small class="sd-hint">${esc(o.hint)}</small>` : ''}</label>`;
+}
+function sdSet(el) {
+  const p = el.dataset.p.split('.'); let o = SD.data;
+  for (let i = 0; i < p.length - 1; i++) { o = o?.[p[i]]; if (o == null) return; }
+  const last = p[p.length - 1];
+  o[last] = el.dataset.list ? el.value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 12) : typeof o[last] === 'number' ? (Number(el.value) || 0) : el.value;
+  SD.dirty = true; sdPreviewSoon(); sdAutosave();
+  const s = document.getElementById('sd-saved'); if (s) s.textContent = sdSavedText();
+}
+function sdAutosave() {
+  clearTimeout(SD.timer);
+  SD.timer = setTimeout(async () => { if (!VS.key) return; try { await sdLocalPut(); const s = document.getElementById('sd-saved'); if (s) s.textContent = sdSavedText(); } catch (e) {} }, 1500);
+}
+function sdSavedText() {
+  const t = x => x ? new Date(x).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '';
+  return [SD.savedAt ? `Device ${t(SD.savedAt)}` : 'Standard wording', SD.net === false ? 'Network: after 0053' : SD.netAt ? `Network ${t(SD.netAt)}${SD.by ? ' · ' + SD.by : ''}` : 'Network: not yet'].join(' · ') + (SD.dirty ? ' · changes not saved' : '');
+}
+function sdPreviewSoon() { clearTimeout(SD.pvTimer); SD.pvTimer = setTimeout(sdPreview, 450); }
+function sdPreview() { const f = document.getElementById('sd-prev'); if (f) f.srcdoc = sdDocHtml(SD.data); }
+function sdPick(no) { SD.open = no; sdDraw(); }
+function sdDraw() {
+  if (!sdOn()) return;
+  const body = document.querySelector('#term-panel .dc-body'); if (!body) return;
+  const D = SD.data, s = D.services.find(x => x.no === SD.open) || D.services[0], si = D.services.indexOf(s), P = `services.${si}`;
+  const STEP = D.steps.map(x => [x.n, `Step ${x.n} · ${x.name}`]);
+  const msg = SD.msg ? `<div class="bf-note ds-msg ${SD.msg.kind}" role="status"><b>${esc(SD.msg.head)}</b>${SD.msg.lines.map(l => `<p>${esc(l)}</p>`).join('')}<button class="ds-x" onclick="SD.msg=null;sdDraw()" aria-label="Close">×</button></div>` : '';
+  const confirm = SD.confirm ? `<div class="bf-note ds-note bad"><b>Put back the standard wording?</b> Every change made here is replaced by the wording in the digest files. <button class="bf-btn" onclick="sdReset(true)">Yes, put it back</button> <button class="bf-btn" onclick="SD.confirm=false;sdDraw()">Keep my changes</button></div>` : '';
+  body.innerHTML = `<div class="ds sd">${vtPanelHtml()}${msg}
+    <div class="ds-hero"><div><small class="ds-k">The seven services · Services digest</small><h2>Services digest</h2>
+      <p>Fill it in here. PDF and HTML come out as the Seven Services Sheet, and Word comes out as the Services Digest document. The blank Discovery form and Proof sheet follow service 01 in each.</p></div>
+      <div class="ds-acts">
+        <button class="bf-btn solid" onclick="sdSave()">Save</button>
+        <button class="bf-btn" onclick="sdExport('pdf')">PDF</button>
+        <button class="bf-btn" onclick="sdExport('docx')" ${SD.busy ? 'disabled' : ''}>${SD.busy === 'docx' ? 'Making the Word file…' : 'Word (.docx)'}</button>
+        <button class="bf-btn" onclick="sdExport('html')">HTML</button>
+        <button class="bf-btn" onclick="SD.confirm=true;sdDraw()">Standard wording</button>
+        <span class="ds-saved" id="sd-saved">${sdSavedText()}</span>
+      </div></div>${confirm}
+    <div class="sd-grid"><div class="ds-form">
+      ${dsSec('A', 'The cover', 'The first page of the sheet and of the Word file.', `<div class="ds-fs">
+        ${sdF('title', 'Title')}${sdF('kicker', 'Kicker')}${sdF('date', 'Date on the pages', { type: 'date' })}${sdF('contact', 'Contact')}
+        ${sdF('lead', 'Lead', { area: true, wide: true, rows: 3 })}${sdF('startNote', 'Start note', { wide: true })}
+        ${D.stats.map((x, i) => sdF(`stats.${i}.k`, `Figure ${i + 1}: label`) + sdF(`stats.${i}.v`, `Figure ${i + 1}: value`)).join('')}</div>`)}
+      ${dsSec('B', 'The four steps and the cycle', '', `<div class="ds-fs">
+        ${D.steps.map((x, i) => sdF(`steps.${i}.name`, `Step ${x.n}`) + sdF(`steps.${i}.line`, `Step ${x.n}: line`)).join('')}
+        ${sdF('stopsNote', 'The cycle, in words', { area: true, wide: true, rows: 3 })}
+        ${D.stops.map((x, i) => sdF(`stops.${i}.name`, `Stop ${i + 1}`)).join('')}</div>`)}
+      ${dsSec('C', 'The services', 'Pick a service to fill in. Lists take one item per line.', `<div class="sd-pick" role="tablist">${D.services.map(x => `<button role="tab" aria-selected="${x.no === s.no}" class="${x.no === s.no ? 'on' : ''}" onclick="sdPick('${esc(x.no)}')"><b>${esc(x.no)}</b> ${esc(x.name)}</button>`).join('')}</div>
+        <div class="ds-fs">
+        ${sdF(`${P}.name`, 'Name')}${sdF(`${P}.step`, 'Step', { sel: STEP })}${sdF(`${P}.tag`, 'Tag', { ph: 'Start here, or empty' })}${sdF(`${P}.id`, 'Breakdown link (landofgeb.net/breakdown.html#…)')}
+        ${sdF(`${P}.question`, 'The question', { wide: true })}${sdF(`${P}.summary`, 'In one sentence', { area: true, wide: true })}
+        ${sdF(`${P}.for`, 'For', { area: true, wide: true })}${sdF(`${P}.get`, 'You get / you receive', { area: true, wide: true, rows: 3 })}
+        ${sdF(`${P}.howTitle`, 'Steps heading', { ph: 'How it works' })}${sdF(`${P}.how`, 'How it works (one per line)', { list: true, wide: true })}
+        ${sdF(`${P}.look`, 'What we look at (one per line)', { list: true })}${sdF(`${P}.got`, 'What you get, as a list (one per line)', { list: true })}
+        ${sdF(`${P}.price`, 'Price and delivery', { area: true, wide: true, hint: 'Empty prints the sliding-scale note, and “Needs update” in Word.' })}
+        ${sdF(`${P}.who`, 'Who delivers it', { wide: true })}${sdF(`${P}.limits`, 'Limits', { area: true, wide: true })}
+        ${sdF(`${P}.notes`, 'Notes (Word)', { area: true, wide: true, rows: 3 })}${sdF(`${P}.sheetNote`, 'At delivery (Sheet)', { area: true, wide: true })}
+        ${sdF(`${P}.tryit`, 'Try it', { wide: true })}${sdF(`${P}.ask`, 'Call to action (Word)', { wide: true })}</div>`)}
+      ${dsSec('D', 'Price, scope and the small print', '', `<div class="ds-fs">
+        ${sdF('priceNote', 'Price note', { area: true, wide: true })}${sdF('scope', 'Scope', { area: true, wide: true })}
+        ${sdF('org', 'Organisation line', { wide: true })}${sdF('needs', 'Shown when a price is missing (Word)')}</div>`)}
+    </div><aside class="sd-side"><div class="sd-pvh">Preview · the Sheet, as it prints</div><iframe id="sd-prev" title="Services digest preview"></iframe></aside></div></div>`;
+  sdPreview();
+}
+function sdReset(sure) {
+  if (!sure) { SD.confirm = true; return sdDraw(); }
+  SD.data = sdShape(null); SD.confirm = false; SD.dirty = true; SD.msg = null; sdDraw(); sdAutosave();
+}
+function sdDownload(blob, name) {
+  const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+async function sdExport(kind) {
+  const D = SD.data, name = 'Land-of-Geb-Services-Digest-' + (D.date || bzToday());
+  try {
+    if (kind === 'html') return sdDownload(new Blob([sdDocHtml(D)], { type: 'text/html' }), name + '.html');
+    if (kind === 'pdf') return dsPrint(sdDocHtml(D));
+    SD.busy = 'docx'; sdDraw();
+    await ckScript('https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.iife.js', () => window.docx?.Packer);
+    const blob = await window.docx.Packer.toBlob(sdDocx(D, window.docx, await sdPngs()));
+    SD.busy = ''; sdDraw(); sdDownload(blob, name + '.docx');
+  } catch (e) { SD.busy = ''; sdSay('bad', 'The file was not made', [e.message || String(e)]); }
+}
+// </sdigest>
+
+
 // ── DECOMPOSITION — one screen per job: its numbers, its map, its plan and its proof queue ──
 // Overview is drawn here. Steps, Maps and Places are the existing screens, shown under the same
 // header and tabs (see the wrappers below), so everything they do still works from one place.
 var DC = { tab: 'overview', mapId: null, maps: null, filter: 'All' };
-const DC_TABS = [['blitz', 'Blitz'], ['overview', 'Overview'], ['jobs', 'Jobs'], ['steps', 'Steps'], ['proof', 'Proof'], ['map', 'Maps'], ['folders', 'Folders'], ['ranks', 'Leaderboard'], ['places', 'Places'], ['agents', 'Agents']];
+const DC_TABS = [['discovery', 'Discovery'], ['digest', 'Digest'], ['blitz', 'Blitz'], ['overview', 'Overview'], ['jobs', 'Jobs'], ['steps', 'Steps'], ['proof', 'Proof'], ['map', 'Maps'], ['folders', 'Folders'], ['ranks', 'Leaderboard'], ['places', 'Places'], ['agents', 'Agents']];
 const DC_ICO = {
+  digest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M7 8h2M7 11h2M15 8h2M15 11h2"/></svg>',
+  discovery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>',
   agents: NF_ICO.agents,
   folders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
   ranks: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/></svg>',
@@ -17146,7 +18689,7 @@ function dcHeadHtml(tab) {
       </div>
     </div>
     <div class="dc-tabs">
-      <div class="dc-tabset">${DC_TABS.filter(([k]) => k !== 'agents' || isExec()).map(([k, l]) => `<button class="${k === tab ? 'on' : ''}" onclick="dcGo('${k}')">${DC_ICO[k]}${l}</button>`).join('')}</div>
+      <div class="dc-tabset">${DC_TABS.filter(([k]) => (k !== 'agents' || isExec()) && (k !== 'discovery' || dsCan()) && (k !== 'digest' || dsCan())).map(([k, l]) => `<button class="${k === tab ? 'on' : ''}" onclick="dcGo('${k}')">${DC_ICO[k]}${l}</button>`).join('')}</div>
       <span class="dc-range">Cycle ${cycleNumberForDate(new Date())} · ${left} day${left === 1 ? '' : 's'} left</span>
     </div>
   </div>`;
@@ -18174,6 +19717,8 @@ function rkHtml(state) {
 
 function renderDecomposition() {
   if (DC.tab === 'agents' && !isExec()) DC.tab = 'overview';
+  if (DC.tab === 'discovery') return renderDiscoveryPanel();
+  if (DC.tab === 'digest') return renderDigestPanel();
   if (DC.tab === 'agents') return renderAgentsPanel();
   if (DC.tab === 'folders') return renderFoldersPanel();
   if (DC.tab === 'ranks') return renderRanksPanel();
@@ -19074,6 +20619,7 @@ async function bzWizOpen() {
   BZ.cands = c.data || [];
   BZ.w = { step: 1, cycle: num, first, last, from, to: bzAdd(from, 13) < last ? bzAdd(from, 13) : last, size: 'Medium', team: {}, extra: {}, pick: {}, hard: {}, note: '', statement: '',
     st, started: !!cv.data, rosterRows: cv.data?.roster || [] };
+  if (BZ.prefill) { BZ.w.size = BZ.prefill.size; BZ.w.note = BZ.prefill.note; BZ.prefill = null; }
   for (const m of BZ.cands) BZ.w.pick[m.id] = { wallet: m.wallet || '', tax_wallet: m.tax_wallet || '', tax: pctOf(m.tax_bps) };
   bzDraw();
 }
@@ -23393,9 +24939,11 @@ async function uploadOneContract(file) {
     if (name.endsWith('.json') || file.type === 'application/json') {
       mime = 'application/json'; raw = await file.text();
       contract = JSON.parse(raw);
+      if (dsIsForm(contract)) { dsFromUpload(file); return 0; }
     } else if (name.endsWith('.pdf') || file.type === 'application/pdf') {
       mime = 'application/pdf';
       const lines = await pdfLines(file);
+      if (lines.some(l => /LG-RD\/1/.test(l))) { dsFromUpload(file); return 0; }
       if (lines.some(l => /^Who fills it:/i.test(l))) {
         await stageTeamPlan(teamPlanFromLines(lines), file, 'application/pdf', await fileToBase64(file));
         return 0;

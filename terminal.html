@@ -14078,6 +14078,7 @@ const lbN = n => Number(n || 0).toLocaleString('en-US');
 const lbMoney = n => { n = Number(n || 0); return n >= 10000 ? '$' + (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'k' : '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 }); };
 const lbRk = i => `<span class="lb-rk${i < 3 ? ' r' + (i + 1) : ''}">${i + 1}</span>`;
 const lbTile = (n, label) => `<div class="lb-tile"><b>${n}</b><span>${esc(label)}</span></div>`;
+const lbTileG = (n, label) => `<div class="lb-tile g"><b>${n}</b><span>${esc(label)}</span></div>`;
 const lbSt = (n, label) => `<div class="lb-st"><b>${n}</b><small>${esc(label)}</small></div>`;
 const lbFact = (n, label) => `<div class="lb-fact"><b>${n}</b><small>${esc(label)}</small></div>`;
 function lbToggle(btn) {
@@ -14089,11 +14090,7 @@ function lbToggle(btn) {
 // skills are not part of the people list, so they are read once, the first time a card is opened
 async function lbSkills(id) {
   const box = document.querySelector(`.lb-skills[data-id="${CSS.escape(id)}"]`); if (!box) return;
-  if (!LB.ops && !LB.opsBusy) {
-    LB.opsBusy = true;
-    try { const { data } = await sb.rpc('list_operators'); LB.ops = data || []; } catch (e) { LB.ops = []; }
-    LB.opsBusy = false;
-  }
+  await lbOpsLoad();
   if (!LB.ops) return;
   const op = LB.ops.find(o => o.id === id); const sk = Array.isArray(op?.skills) ? op.skills : [];
   box.innerHTML = sk.length ? sk.map(x => `<span class="lb-chip">${esc(typeof x === 'string' ? x : x.name || x.skill || '')}</span>`).join('') : '<span class="pp-muted">No skills listed yet.</span>';
@@ -14102,11 +14099,12 @@ function lbMemberRow(m, i) {
   const t = tier(m.total_logs), tc = m.is_genesis ? 'exec' : TIER_COLOR[t];
   const seen = seenText(m.last_seen_at), live = seen === 'Online now' || m.steps_active > 0;
   const sub = [m.region || m.handle || 'Member', live && m.steps_active ? `${m.steps_active} in progress` : (seen || '')].filter(Boolean).join(' · ');
+  const stand = (m.standing || 'active').toLowerCase(), opRow = (LB.ops || []).find(o => o.id === m.id), rep = opRow ? Number(opRow.reputation_score || 0).toFixed(3) : '—', cyc = lbCyc(m.created_at);
   return `<div class="lb-row" data-kind="member" data-id="${esc(m.id)}" style="--c:var(${LB_COLOR[tc]})">
     <button class="lb-main" type="button" aria-expanded="false" onclick="lbToggle(this)">
       ${lbRk(i)}<span class="lb-av">${m.avatar_url ? `<img src="${esc(m.avatar_url)}" alt="">` : esc(initials(m.peer_name))}</span>
-      <span class="lb-nm"><b>${esc(m.peer_name)}<span class="pp-tier ${tc}">${m.is_genesis ? 'Executive' : t}</span>${live ? '<span class="lb-live"><i></i>LIVE</span>' : ''}</b><small>${esc(sub)}</small></span>
-      <span class="lb-stats">${lbSt(lbN(m.total_logs), 'LOGs')}${lbSt(lbN(m.steps_verified), 'Verified')}${lbSt(lbN(m.steps_active), 'Now')}</span>${LB_CHEV}
+      <span class="lb-nm"><b>${esc(m.peer_name)}<span class="pp-tier ${tc}">${m.is_genesis ? 'Executive' : t}</span><span class="pp-standing ${esc(stand)}">${esc(stand)}</span>${live ? '<span class="lb-live"><i></i>LIVE</span>' : ''}</b><small>${esc(sub)}</small></span>
+      <span class="lb-stats">${lbStG(lbWal(m.wallet_address), 'Wallet')}${lbSt(cyc == null ? '—' : lbN(cyc), 'Cycles')}${lbSt(rep, 'Rep')}${lbSt(lbN(m.total_logs), 'LOGs')}</span>${LB_CHEV}
     </button>
     <div class="lb-more">
       <div class="lb-facts">${lbFact(lbN(m.total_logs), 'LOGs')}${lbFact(lbN(m.steps_granted), 'Steps granted')}${lbFact(lbN(m.steps_active), 'In progress')}${lbFact(lbN(m.steps_verified), 'Verified')}</div>
@@ -14119,12 +14117,12 @@ function lbMemberRow(m, i) {
 function lbClientRow(c, i) {
   const open = Math.max(0, (c.projects || 0) - (c.settled || 0)), live = open > 0;
   const col = c.standing === 'suspended' ? '--st-todo' : c.settled ? '--st-done' : '--t-wra';
-  const sub = c.handle || ('Client since ' + fmtDate(c.created_at));
+  const sub = [c.handle || ('Client since ' + fmtDate(c.created_at)), open ? `${open} open` : 'No open work'].join(' · '), ccyc = lbCyc(c.created_at);
   return `<div class="lb-row" data-kind="client" data-id="${esc(c.id)}" style="--c:var(${col})">
     <button class="lb-main" type="button" aria-expanded="false" onclick="lbToggle(this)">
       ${lbRk(i)}<span class="lb-av">${esc(initials(c.name))}</span>
       <span class="lb-nm"><b>${esc(c.name)}<span class="pp-standing ${esc(c.standing)}">${esc(c.standing)}</span>${live ? '<span class="lb-live"><i></i>LIVE</span>' : ''}</b><small>${esc(sub)}</small></span>
-      <span class="lb-stats">${lbSt(lbN(c.projects), 'Projects')}${lbSt(lbN(c.settled), 'Settled')}${lbSt(lbMoney(c.settled_value), 'Value')}</span>${LB_CHEV}
+      <span class="lb-stats">${lbStG(lbWal(c.wallet_address), 'Wallet')}${lbStG(lbMoney(c.settled_value), 'Settled')}${lbSt(ccyc == null ? '—' : lbN(ccyc), 'Cycles')}${lbSt(lbN(open), 'Open')}</span>${LB_CHEV}
     </button>
     <div class="lb-more">
       <div class="lb-facts">${lbFact(lbN(c.projects), 'Projects')}${lbFact(lbN(open), 'Open now')}${lbFact(lbN(c.settled), 'Settled')}${lbFact('$' + Number(c.settled_value || 0).toLocaleString('en-US', { maximumFractionDigits: 0 }), 'Settled value')}</div>
@@ -14134,6 +14132,59 @@ function lbClientRow(c, i) {
       <div class="lb-acts"><button class="pp-btn" onclick="clClientMenu(this,'${esc(c.id)}')">More</button></div>
     </div></div>`;
 }
+// ── Starting a map: whose work is it? ──
+// Personal = the member's own work. Operators on it are paid, at their own rate, to work with the member and to act as witness and liaison.
+// Network = open to the network, as before. The answer is kept on the map (work_kind) and shown on it.
+function askWorkKind(title) {
+  return new Promise(resolve => {
+    const ov = document.createElement('div'); ov.className = 'wk-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Personal or network work');
+    const done = v => { ov.remove(); document.removeEventListener('keydown', onKey); resolve(v); };
+    const onKey = e => { if (e.key === 'Escape') done(null); };
+    ov.innerHTML = `<div class="wk-card">
+      <small class="wk-k">New map</small>
+      <h3>Is this personal work or network work?</h3>
+      ${title ? `<p class="wk-t">${esc(title)}</p>` : ''}
+      <div class="wk-opts">
+        <button type="button" data-k="network"><b>Network</b><span>Open to the network. Members claim the steps and are paid at their own rate, as today.</span></button>
+        <button type="button" data-k="personal"><b>Personal</b><span>Your own work. Operators are paid to work with you, and act as your witness and liaison. Their rate stands.</span></button>
+      </div>
+      <button type="button" class="wk-x" data-k="">Cancel</button></div>`;
+    ov.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) done(b.dataset.k || null); else if (e.target === ov) done(null); });
+    document.addEventListener('keydown', onKey); document.body.appendChild(ov);
+    ov.querySelector('button[data-k="network"]').focus();
+  });
+}
+async function setMapKind(mapId, kind) {
+  if (!mapId || !kind) return;
+  try { const { error } = await sb.rpc('set_work_map_kind', { p_map: mapId, p_kind: kind }); if (error) console.warn('set_work_map_kind:', error.message); } catch (e) { console.warn('set_work_map_kind failed', e); }
+}
+// ── Money, cycles, rep: the figures on each Members and Clients line ──
+const lbCyc = d => { try { return Math.max(1, cycleNumberForDate(new Date()) - cycleNumberForDate(new Date(d)) + 1); } catch (e) { return null; } };
+const lbUsd = n => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const lbWalText = a => { const f = CL.funds[a]; return f === undefined ? '…' : f === null ? '—' : lbUsd(f); };
+const lbWal = a => a ? `<span class="lb-wal" data-addr="${esc(a)}">${lbWalText(a)}</span>` : '<span class="lb-wal">—</span>';
+const lbStG = (html, label) => `<div class="lb-st g"><b>${html}</b><small>${esc(label)}</small></div>`;
+async function lbOpsLoad() {
+  if (LB.ops || LB.opsBusy) return;
+  LB.opsBusy = true;
+  try { const { data } = await Promise.race([sb.rpc('list_operators'), new Promise(r => setTimeout(() => r({}), 6000))]); LB.ops = data || []; } catch (e) { LB.ops = []; }
+  LB.opsBusy = false;
+}
+function lbKickWallets(rows) {
+  const addrs = [...new Set(rows.map(r => r.wallet_address).filter(Boolean))].filter(a => CL.funds[a] === undefined);
+  let i = 0; const run = async () => { while (i < addrs.length) await clLoadFunds(addrs[i++]); };
+  run(); run(); run();
+}
+async function lbTreasury() {
+  if (CL.treas === undefined) {
+    CL.treas = null;
+    try {
+      const { data } = await sb.rpc('escrow_settings'); const a = data?.treasury_wallet;
+      CL.treas = a ? await fetchUsdcBalance(a) : null;
+    } catch (e) { CL.treas = null; }
+  }
+  const el = document.getElementById('lb-treas'); if (el) el.textContent = CL.treas == null ? '—' : lbUsd(CL.treas);
+}
 const lbSearchBox = (id, ph, val, on) => `<label class="lb-search">${ico(ICON.search)}<input id="${id}" placeholder="${esc(ph)}" value="${esc(val)}" oninput="${on}"></label>`;
 
 async function renderClientsPanel() {
@@ -14142,6 +14193,7 @@ async function renderClientsPanel() {
   if (!panel.querySelector('.cl-wrap')) panel.innerHTML = '<div class="term-panel-empty">Loading…</div>';
   try { await loadPeople(); } catch (e) { panel.innerHTML = `<div class="term-panel-empty">Couldn’t load the network — ${esc(e.message)}</div>`; return; }
   const isM = CL.tab === 'members', kind = isM ? 'members' : 'clients';
+  if (isM) await lbOpsLoad();
   const month = Date.now() - 30 * 864e5;
   const all = isM ? CL.members : CL.clients;
   const filters = isM ? [['all', 'All'], ['working', 'Working now'], ['new', 'New']] : [['all', 'All'], ['projects', 'With projects'], ['settled', 'Settled']];
@@ -14156,8 +14208,8 @@ async function renderClientsPanel() {
   const rows = ranked.filter(r => pass(r) && (!q || [r.peer_name, r.name, r.handle, r.email, r.member_id, r.bix_id, r.code, r.wallet_address].some(v => (v || '').toLowerCase().includes(q))));
   const shown = rows.slice(0, LB.limit[kind]);
   const board = isM
-    ? lbTile(lbN(all.length), 'Members') + lbTile(lbN(all.filter(r => r.steps_active).length), 'Working now') + lbTile(lbN(all.reduce((n, r) => n + (r.steps_verified || 0), 0)), 'Steps verified') + lbTile(lbN(all.reduce((n, r) => n + (r.total_logs || 0), 0)), 'LOGs recorded')
-    : lbTile(lbN(all.length), 'Clients') + lbTile(lbN(all.filter(r => (r.projects || 0) > (r.settled || 0)).length), 'With open work') + lbTile(lbN(all.reduce((n, r) => n + (r.settled || 0), 0)), 'Projects settled') + lbTile(lbMoney(all.reduce((n, r) => n + Number(r.settled_value || 0), 0)), 'Settled value');
+    ? lbTile(lbN(all.length), 'Members') + lbTile(lbN(all.filter(r => r.steps_active).length), 'Working now') + lbTile(lbN(all.reduce((n, r) => n + (r.steps_verified || 0), 0)), 'Steps verified') + lbTile(lbN(all.reduce((n, r) => n + (r.total_logs || 0), 0)), 'LOGs recorded') + lbTileG('<span id="lb-treas">…</span>', 'Treasury')
+    : lbTile(lbN(all.length), 'Clients') + lbTile(lbN(all.filter(r => (r.projects || 0) > (r.settled || 0)).length), 'With open work') + lbTile(lbN(all.reduce((n, r) => n + (r.settled || 0), 0)), 'Projects settled') + lbTile(lbMoney(all.reduce((n, r) => n + Number(r.settled_value || 0), 0)), 'Settled value') + lbTileG('<span id="lb-treas">…</span>', 'Treasury');
   panel.innerHTML = `<div class="cl-wrap lb">
     <div class="pp-head">
       <div><h2>${isM ? 'Members' : 'Clients'}</h2><p>${isM ? 'The people who do the work, ranked by what they have recorded.' : 'The people the work is for, ranked by what has settled.'}</p></div>
@@ -14169,6 +14221,7 @@ async function renderClientsPanel() {
     <div class="lb-list">${shown.map(r => (isM ? lbMemberRow : lbClientRow)(r, rankOf.get(r.id))).join('') || `<div class="lb-empty">${all.length ? 'Nobody matches.' : (isM ? 'No members yet.' : 'No clients yet.') + (isExec() ? ' Add the first with “Add ' + (isM ? 'member' : 'client') + '”.' : '')}</div>`}</div>
     ${rows.length > shown.length ? `<button class="pp-btn lb-more-btn" onclick="LB.limit.${kind}+=40;renderClientsPanel()">Show more (${rows.length - shown.length})</button>` : ''}
   </div>`;
+  lbKickWallets(shown); lbTreasury();
   const qi = document.getElementById('cl-q');
   if (qi && CL._typing) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
   CL._typing = false;
@@ -14185,11 +14238,13 @@ function clFundsHtml(addr, add) {
   return `<div class="pp-wallet" data-addr="${esc(addr)}">${ico(ICON.wallet)}<div><div>${amt}</div><button class="pp-link" onclick="copyText('${esc(addr)}','Wallet address')">${esc(shortAddr(addr))}</button></div></div>`;
 }
 async function clLoadFunds(addr) {
-  if (CL.funds[addr] !== undefined) return;
-  CL.funds[addr] = undefined;
+  CL.fbusy = CL.fbusy || {};
+  if (CL.funds[addr] !== undefined || CL.fbusy[addr]) return;
+  CL.fbusy[addr] = 1;
   let v = null;
   try { v = await fetchUsdcBalance(addr); } catch (e) { v = null; }
   CL.funds[addr] = v ?? null;
+  document.querySelectorAll(`.lb-wal[data-addr="${CSS.escape(addr)}"]`).forEach(el => { el.textContent = lbWalText(addr); });
   document.querySelectorAll(`.pp-wallet[data-addr="${CSS.escape(addr)}"]`).forEach(el => { el.outerHTML = clFundsHtml(addr); });
 }
 
@@ -17731,9 +17786,12 @@ async function bsSend(it) {
   const { data: maps } = await sb.from('work_maps').select('id,goal');
   const dup = (maps || []).find(m => normGoal(m.goal) === normGoal(c.goal));
   if (dup) { await blPut('keys', bsKey(it.id), { mapId: dup.id, head: f.head, at: Date.now(), existing: true }); return { ok: false, there: true, msg: `${f.contract.title}: a contract with that name is already in the database.` }; }
+  const kind = await askWorkKind(c.goal);
+  if (!kind) return { ok: false, msg: `${f.contract.title}: not sent. Say whether it is personal or network work.` };
   const { data: map, error } = await sb.rpc('create_work_map_from_decomposition', { p_goal: c.goal, p_mapped_by: operator.id, p_nodes: c.nodes, p_checkpoints: c.checkpoints, p_source_html: null, p_source_filename: blSlug(c.goal) + '.bixx' });
   if (error) return { ok: false, msg: `${f.contract.title}: ${error.message}` };
   const mapId = map?.map?.id;
+  await setMapKind(mapId, kind);
   if (mapId) await sb.rpc('set_work_map_details', { p_map: mapId, p_prepared_for: c.prepared_for || null, p_contract_date: c.date || null, p_source_mime: 'application/json', p_source_raw: null });
   await blPut('keys', bsKey(it.id), { mapId, head: f.head, at: Date.now() });
   return { ok: true, mapId };
@@ -23354,6 +23412,8 @@ async function uploadOneContract(file) {
       return 0;
     }
 
+    const kind = await askWorkKind(contract.goal);
+    if (!kind) { termPrint(`Skipped ${file.name}: you didn't say whether it is personal or network work.`, 'system'); return 0; }
     const logs = contract.nodes.reduce((s, n) => s + n.logs, 0);
     termPrint(`Read ${contract.nodes.length} executions · ${logs} LOGs · ${contract.checkpoints.length} checkpoints.`, 'system');
     const { data: map, error } = await sb.rpc('create_work_map_from_decomposition', {
@@ -23363,6 +23423,7 @@ async function uploadOneContract(file) {
     });
     if (error) throw new Error(error.message);
     const mapId = map?.map?.id;
+    await setMapKind(mapId, kind);
     if (mapId) {
       const { error: dErr } = await sb.rpc('set_work_map_details', {
         p_map: mapId, p_prepared_for: contract.prepared_for || null, p_contract_date: contract.date || null,
@@ -27296,5 +27357,28 @@ async function deliverLeafUI(leafId) {
 .dash-mcard,.term-card{border-radius:12px !important}
 @media (max-width:767px){ .lb-main{grid-template-columns:20px 26px minmax(0,1fr) 12px} .lb-stats{display:none} .lb-board{grid-template-columns:repeat(2,minmax(0,1fr))} }
 </style>
+<style id="pw-look">
+/* Members and Clients lines: money in green, compact figures, and the personal/network prompt */
+/* money is green: the OS's own done-green (--green here is the mist accent, not a green) */
+.lb-st.g b,.lb-tile.g b{color:#10B981}
+html.theme-light .lb-st.g b,html.theme-light .lb-tile.g b{color:#0A7A55}
+.lb-st.g{min-width:64px}
+.lb-wal{font-variant-numeric:tabular-nums}
+.lb-board{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.lb-nm b .pp-standing{margin-left:6px;font-size:10px;padding:2px 8px}
+@media (max-width:720px){.lb-st.g{min-width:0}}
+.wk-ov{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:rgba(3,10,14,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.wk-card{font-family:var(--sans);width:min(100%,520px);border:1px solid var(--term-line,#1d3a45);border-radius:16px;background:var(--term-panel,#0f2027);color:var(--term-ink,#EEF1EC);padding:22px 22px 16px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.wk-k{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--term-dim,#8fa6ac)}
+.wk-card h3{font-family:var(--lg-display,var(--display));font-weight:400;font-size:26px;line-height:1.05;text-transform:uppercase;margin:8px 0 4px}
+.wk-t{font-size:12px;color:var(--term-dim,#8fa6ac);margin:0 0 14px}
+.wk-opts{display:grid;gap:10px;margin-top:12px}
+.wk-opts button{font-family:var(--sans);text-align:left;cursor:pointer;border:1px solid var(--term-line,#1d3a45);border-radius:12px;background:transparent;color:inherit;padding:14px 16px;transition:border-color .2s,background .2s}
+.wk-opts button:hover,.wk-opts button:focus-visible{border-color:#A8D2CB;background:rgba(168,210,203,.08);outline:0}
+.wk-opts b{display:block;font-size:15px;letter-spacing:.02em;margin-bottom:3px}
+.wk-opts span{display:block;font-size:12.5px;line-height:1.5;color:var(--term-dim,#8fa6ac)}
+.wk-x{display:block;margin:12px auto 0;background:none;border:0;color:var(--term-dim,#8fa6ac);font-family:var(--sans);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+
 </body>
 </html>

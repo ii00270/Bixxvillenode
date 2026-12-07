@@ -5733,7 +5733,12 @@ html.theme-light .bz-leaf.lit b{color:#fff}
       <span class="seg"><span class="live-dot"></span><span id="term-time">—</span></span>
       <span class="seg" id="term-cycle">—</span>
       <span class="seg" id="term-balance">—</span>
+      <span class="ft-br" aria-hidden="true"></span>
       <span class="seg" id="term-id">—</span>
+      <span class="ft-btns" id="ft-btns">
+        <button type="button" id="ft-menu" onclick="toggleTermSidebar()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+        <button type="button" id="ft-chat" onclick="ftOpenChat()" aria-label="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span><em id="ft-chat-n"></em></button>
+      </span>
       <span class="seg" id="term-mkts"></span>
     </div>
   </div>
@@ -14914,6 +14919,8 @@ async function refreshNotifCount() {
     SEC.c = chat;
     const ce = document.getElementById('sb-chat-count');
     if (ce) { ce.textContent = chat || ''; ce.classList.toggle('hot', chat > 0); }
+    const fc = document.getElementById('ft-chat-n');
+    if (fc) { fc.textContent = chat || ''; fc.classList.toggle('hot', chat > 0); }
   } catch (e) { /* signed out or offline — the count just stays */ }
 }
 
@@ -16354,7 +16361,13 @@ function toggleTermSidebar(force) {
   shell.classList.toggle('sidebar-open', open);
   const fab = document.getElementById('term-fab');
   if (fab) { const l = fab.querySelector('.fab-lbl'); if (l) l.textContent = open ? 'Close' : 'Menu'; fab.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); }
+  // The Menu button now lives in the bottom row (phones). The drawer stops above that row so the button stays reachable.
+  const ft = document.getElementById('term-footer');
+  if (ft) shell.style.setProperty('--ftH', ft.offsetHeight + 'px');
+  const fm = document.getElementById('ft-menu');
+  if (fm) { const l = fm.querySelector('span'); if (l) l.textContent = open ? 'Close' : 'Menu'; fm.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); fm.classList.toggle('on', open); }
 }
+function ftOpenChat() { toggleTermSidebar(false); setTermView('chat'); }
 
 // ── Section bar: the Dashboard holds Notifications, Calendar, Chat and Ledger as its own tabs; Decomposition holds Analog as a toggle.
 // The bar sits above the page, outside every panel, so the panels keep drawing themselves exactly as before.
@@ -23884,7 +23897,7 @@ async function termAskAgent(text) {
   try {
     const res = await fetch(`${SB_URL}/functions/v1/bix-ai`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SB_KEY}` },
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SB_KEY}`, 'x-bixx-session': opSessionToken || '' },
       body: JSON.stringify({
         messages: bixAiHistory,
         operator_context: `${operator.peer_name}, tier ${tier(operator.total_logs)}, ${operator.total_logs || 0} total LOGs.`,
@@ -25060,7 +25073,7 @@ async function sendBixAiThreadMessage(text) {
   try {
     const res = await fetch(`${SB_URL}/functions/v1/bix-ai`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SB_KEY}` },
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SB_KEY}`, 'x-bixx-session': opSessionToken || '' },
       body: JSON.stringify({
         messages: bixAiHistory,
         operator_context: `${operator.peer_name}, tier ${tier(operator.total_logs)}, ${operator.total_logs || 0} total LOGs.`,
@@ -27378,6 +27391,39 @@ html.theme-light .lb-st.g b,html.theme-light .lb-tile.g b{color:#0A7A55}
 .wk-opts b{display:block;font-size:15px;letter-spacing:.02em;margin-bottom:3px}
 .wk-opts span{display:block;font-size:12.5px;line-height:1.5;color:var(--term-dim,#8fa6ac)}
 .wk-x{display:block;margin:12px auto 0;background:none;border:0;color:var(--term-dim,#8fa6ac);font-family:var(--sans);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+
+<style id="ft-look">
+/* Phone header and bottom row (7 Dec 2026).
+   1. The empty section bar was showing (its display:flex beat the hidden attribute) and each screen added the old menu-button
+      clearance on top of it, so every screen began about 230 pt down. The bar now hides when empty and the clearance is gone.
+   2. The Menu button moves from the top-left corner into the bottom row, between the member's handle and the Offline copy chip,
+      with Chat beside it. */
+#sec-bar[hidden]{display:none}
+.ft-btns,.ft-br{display:none}
+.ft-btns button{appearance:none;-webkit-appearance:none;margin:0;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  border:1px solid var(--term-line);background:transparent;color:var(--term-fg);font:inherit;font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;line-height:1}
+.ft-btns button svg{width:13px;height:13px;flex:none}
+.ft-btns button:active,.ft-btns button.on{background:var(--term-fg);color:var(--term-bg)}
+.ft-btns em{font-style:normal;min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:#E8B500;color:#0b1a20;font-size:9px;font-weight:700;display:none;align-items:center;justify-content:center;letter-spacing:0}
+.ft-btns em.hot{display:inline-flex}
+@media (max-width:767px){
+  #term-fab{display:none !important}
+  .ft-btns{display:inline-flex;gap:5px;align-items:center}
+  .ft-br{display:block;flex:0 0 100%;height:0;margin-top:-8px}
+  .ft-btns button{padding:5px 8px;gap:5px}
+  .ft-btns button svg{width:12px;height:12px}
+  #term-footer{gap:8px;padding-left:16px;padding-right:16px}
+  #term-footer #term-id::after{content:none}
+  #term-footer #off-chip{padding:3px 8px}
+  #sec-bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  #term-home,#term-scroll,#term-panel{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+  #terminal-shell.has-secbar #term-home,#terminal-shell.has-secbar #term-scroll,#terminal-shell.has-secbar #term-panel{padding-top:14px}
+  #term-sidebar{padding-top:calc(18px + env(safe-area-inset-top,0px));bottom:var(--ftH,0px)}
+  #term-sidebar-backdrop{bottom:var(--ftH,0px)}
+  #terminal-shell.sidebar-open #term-footer{position:relative;z-index:61;background:var(--term-bg)}
+}
+@media (max-width:374px){ .ft-btns button span{display:none} .ft-btns button{padding:6px 9px} }
 </style>
 
 </body>

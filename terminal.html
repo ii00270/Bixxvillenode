@@ -1207,6 +1207,79 @@ html.theme-light .dc{--dc-card:#FFFFFF;--dc-card2:#F6F6F8;--dc-line:#E5E6EA;--dc
 .ds-node{appearance:none;text-align:left;border:1px solid var(--dc-line2);background:var(--dc-card2);color:var(--dc-fg);border-radius:8px;padding:6px 8px;font-size:12px;cursor:pointer}
 .ds-node b{font:600 11px var(--mono);color:#30A46C;margin-right:5px}.ds-node.nb{border-color:color-mix(in srgb,#E5484D 60%,transparent)}
 .ds-node.out{background:var(--dc-fg);color:var(--term-bg)}.ds-node.hit{opacity:.45;text-decoration:line-through}
+/* Bixxville Blitz · the meter room (mr-): Steps 1 to 7. Discovery tokens (--dc-*), the Discovery bars (ds-track) and nodes (ds-node). */
+.mr{display:flex;flex-direction:column;gap:12px}
+.mr-steps{flex:0 0 auto}.mr-steps button b{font:600 11px var(--mono)}.mr-steps button span{color:inherit;opacity:.8;font-size:11.5px}
+.mr-pick,.mr-ctl select.bw-in{font-size:12.5px !important}
+.mr-src{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 11px;border:1px solid var(--dc-line);border-radius:12px;background:var(--dc-card)}
+.mr-lbl{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dc-dim)}
+.mr-pick{width:auto;max-width:min(380px,100%);padding:6px 9px;font-size:12.5px}
+.mr-save{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.mr-can{font-size:12px;color:var(--dc-dim);margin:0}
+.mr-mock{font:600 9.5px var(--mono);letter-spacing:.1em;color:#C6A15B;border:1px solid currentColor;border-radius:4px;padding:1px 5px}
+.mr-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end;padding:2px 2px 0}
+.mr-head small{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dc-dim)}
+.mr-head h2{font:600 20px Inter,system-ui,sans-serif;margin:3px 0 0;letter-spacing:-.01em}
+.mr-head p{margin:0;color:var(--dc-dim);font-size:13px;max-width:52ch}
+.mr-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mr-tiles .ds-tile{min-width:0}.mr-tiles .ds-tile span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mr-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
+.mr-card{border:1px solid var(--dc-line);border-radius:12px;background:var(--dc-card);padding:13px 14px;min-width:0}
+.mr-card h4{margin:0 0 10px;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dc-dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mr-card h4 em{font-style:normal;letter-spacing:0;text-transform:none;color:var(--dc-faint)}
+.mr-ctl{display:grid;grid-template-columns:auto minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:10px}
+.mr-ctl input[type=range]{width:100%;accent-color:var(--dc-fg)}.mr-ctl output{font:600 12px var(--mono);text-align:right}
+.mr-ctl select.bw-in{padding:6px 9px;font-size:12.5px}
+.mr-mode{display:inline-flex;margin-bottom:10px;max-width:100%;overflow-x:auto}
+.mr-bars{display:flex;flex-direction:column;gap:9px}
+.mr-bar span small{display:block;font-size:11px;color:var(--dc-dim);overflow:hidden;text-overflow:ellipsis}
+.mr-key{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--dc-dim);margin-bottom:10px}
+.mr-key i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.mr-key .room{background:#30A46C}.mr-key .near{background:#C6A15B}.mr-key .over{background:#E5484D}.mr-key .slip{background:repeating-linear-gradient(45deg,#C6A15B 0 2px,transparent 2px 4px)}
+.mr-out{margin-top:10px;padding-top:10px;border-top:1px solid var(--dc-line);font-size:12.5px;color:var(--dc-dim);line-height:1.5}.mr-out b{color:var(--dc-fg);font-weight:600}
+.mr-t{width:100%;border-collapse:collapse;font-size:12.5px}
+.mr-t th{font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dc-dim);text-align:left;padding:0 8px 6px 0;vertical-align:bottom}
+.mr-t td{padding:5px 8px 5px 0;border-top:1px solid var(--dc-line);vertical-align:middle}
+.mr-t small{display:block;font-size:11px;margin-top:2px}
+.mr-n{width:84px !important;max-width:96px;min-height:0 !important;height:auto !important;padding:5px 7px !important;font:12px var(--mono) !important;border-radius:7px !important}
+.mr-x{min-width:110px;min-height:0 !important;height:auto !important;padding:5px 7px !important;font-size:12.5px !important;border-radius:7px !important}
+.mr-n:disabled{opacity:.55}
+.mr-dim{color:var(--dc-dim)}
+.mr-list{display:flex;flex-direction:column}
+.mr-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:7px 0;border-top:1px solid var(--dc-line);font-size:12.5px}
+.mr-row:first-child{border-top:0}.mr-row>b{font:600 11px var(--mono);color:var(--dc-dim);padding-top:1px}
+.mr-row small{display:block;color:var(--dc-dim);font-size:11.5px;margin-top:1px}
+.mr-r{text-align:right;font:12px var(--mono);white-space:nowrap}.mr-r small{font-family:inherit}
+.mr-note{font-size:11.5px;color:var(--dc-faint);margin:10px 0 0;line-height:1.5}
+.mr-empty{padding:26px;text-align:center;color:var(--dc-dim);border:1px dashed var(--dc-line2);border-radius:12px;font-size:13px;line-height:1.6}.mr-empty b{color:var(--dc-fg)}
+.mr-svg{width:100%;height:auto;display:block}
+.mr-svg line{stroke:var(--dc-line2)}.mr-svg text{fill:var(--dc-dim);font:10px var(--mono)}
+.mr-svg .stock{fill:none;stroke:var(--dc-fg);stroke-width:2}.mr-svg circle{fill:var(--dc-fg)}
+.mr-svg line.trig{stroke:#E5484D;stroke-dasharray:4 3}.mr-svg text.trig{fill:#E5484D}.mr-svg circle.trig{fill:#E5484D}
+.mr-gantt{display:flex;flex-direction:column;gap:2px}
+.mr-g{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);gap:10px;align-items:center;padding:5px 0;font-size:12px;appearance:none;border:0;background:none;color:inherit;width:100%;text-align:left;cursor:pointer;font-family:inherit}
+.mr-g small{display:block;color:var(--dc-dim);font-size:11px}
+.mr-gt{position:relative;height:14px;border-radius:3px;background:var(--dc-card2)}
+.mr-gt i{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.mr-gb{background:#30A46C}.mr-g.crit .mr-gb{background:#E5484D}
+.mr-gs{background:repeating-linear-gradient(45deg,#C6A15B 0 3px,transparent 3px 6px)}
+.mr-ge{top:-3px !important;bottom:-3px !important;width:2px;border-radius:0 !important;background:var(--dc-fg);opacity:.6}
+.mr-axis{cursor:default}.mr-axis .mr-gt{background:none;height:12px}.mr-axis em{position:absolute;font:10px var(--mono);font-style:normal;color:var(--dc-dim);transform:translateX(-2px)}
+.mr-read{font-size:14px;line-height:1.7;padding:10px 12px;border:1px solid var(--dc-line);border-radius:10px;background:var(--dc-card2)}
+.mr-read .hl{background:color-mix(in srgb,#C6A15B 32%,transparent);border-radius:3px}
+.ds-node small{display:block;color:var(--dc-dim);font-size:10.5px;margin-top:1px}.ds-node.out small{color:inherit;opacity:.7}
+.ds-node.cov{border-color:color-mix(in srgb,#30A46C 70%,transparent);background:color-mix(in srgb,#30A46C 10%,var(--dc-card2))}
+span.ds-node{cursor:default}
+.mr-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.mr-edit td{vertical-align:top}.mr-edit td>.bw-in{margin:0}.mr-edit .ds-x{margin-top:4px}
+.mr-edit textarea.mr-x,.mr-form textarea.mr-x{width:100%;min-width:180px;resize:vertical;line-height:1.45}
+.mr-dt{min-width:132px}
+.mr-form{display:flex;flex-direction:column;gap:9px}.mr-form label{display:flex;flex-direction:column;gap:4px}
+.mr-form span{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dc-dim)}.mr-form .mr-x{width:100%}
+.mr-late{color:#E5484D;font-weight:600}
+.mr-gd{top:-4px !important;bottom:-4px !important;width:0 !important;border-left:2px dashed #C6A15B;border-radius:0 !important}
+.mr-key .due{border-left:2px dashed #C6A15B;width:0 !important;height:10px !important;border-radius:0 !important}
+@media (max-width:820px){.mr-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.mr-grid{grid-template-columns:1fr}.mr-save{margin-left:0}}
 .ds-map-n{margin:8px 0 0;font-size:12.5px;color:var(--dc-dim)}
 .ds-lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
 .ds-lv div{border:1px solid var(--dc-line);border-radius:9px;padding:8px 10px}.ds-lv b{display:block;font:600 15px var(--mono)}.ds-lv span{color:var(--dc-dim);font-size:12px}
@@ -5732,9 +5805,9 @@ html.theme-light .bz-leaf.lit b{color:#fff}
       </button>
     </div>
     <div class="term-sb-group">
-      <button class="term-sb-item" data-view="tracker" onclick="dcGo('overview')">
+      <button class="term-sb-item" data-view="tracker" onclick="dcGo(dcHome())">
         <svg class="term-sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="9.5" y="4" width="5" height="10" rx="1"/><rect x="16" y="4" width="5" height="13" rx="1"/></svg>
-        <span>Decomposition</span>
+        <span>Bixxville Blitz</span>
       </button>
     </div>
     <div class="term-sb-group">
@@ -5860,7 +5933,7 @@ html.theme-light .bz-leaf.lit b{color:#fff}
 
     <nav id="uni-tabs">
       <button class="uni-tab active" id="unav-home" onclick="showUniTab('home')">Home</button>
-      <button class="uni-tab" id="unav-tracker" onclick="showUniTab('tracker')">Decomposition</button>
+      <button class="uni-tab" id="unav-tracker" onclick="showUniTab('tracker')">Bixxville Blitz</button>
       <button class="uni-tab" id="unav-messages" onclick="showUniTab('messages')">Messages</button>
       <button class="uni-tab" id="unav-sidekick" onclick="showUniTab('sidekick')">Profile</button>
       <button class="uni-tab" id="unav-downloads" onclick="showUniTab('downloads')">Downloads</button>
@@ -12825,7 +12898,7 @@ async function dhBalances(force) {
   if (!force && Date.now() - DH.balAt < 45000 && DH.wallets.every(w => DH.bal[w.addr.toLowerCase()] !== undefined)) return;
   const spin = on => document.querySelectorAll('.dh-wc.cur .dh-refresh').forEach(b => b.classList.toggle('spin', on));
   spin(true);
-  const price = await ethUsd().catch(() => null);
+  const price = await coinPrices().catch(() => ({}));
   await Promise.all(DH.wallets.map(async w => {
     const k = w.addr.toLowerCase();
     // the same read as the block under the card: every network, added up
@@ -13770,19 +13843,36 @@ async function scanNetworks(address, force) {
   SCAN_CACHE[address] = { at: Date.now(), rows };
   return rows;
 }
-let ETH_USD = null;
-async function ethUsd() {
-  if (ETH_USD && Date.now() - ETH_USD.at < 300000) return ETH_USD.v;
-  try { const j = await (await fetch('https://api.coinbase.com/v2/prices/ETH-USD/spot')).json(); ETH_USD = { at: Date.now(), v: Number(j.data.amount) }; return ETH_USD.v; }
-  catch (e) { return ETH_USD?.v ?? null; }
+// Coin prices in US dollars (Coinbase spot), kept five minutes: ETH, POL and HBAR, the coins of the networks read.
+const COIN_USD = {};
+async function coinUsd(sym) {
+  const c = COIN_USD[sym];
+  if (c && Date.now() - c.at < 300000) return c.v;
+  try { const j = await (await fetch(`https://api.coinbase.com/v2/prices/${sym}-USD/spot`, { signal: AbortSignal.timeout(6000) })).json(); const v = Number(j.data.amount); if (!(v > 0)) throw 0; COIN_USD[sym] = { at: Date.now(), v }; return v; }
+  catch (e) { return c?.v ?? null; }
 }
-// What a wallet holds across the networks, and the total on real networks (coin on Ethereum-type networks and USDC).
-// One place for the sum, so the wheel and the block under the card can never disagree.
-function netTotals(rows, price) {
+const ethUsd = () => coinUsd('ETH');
+async function coinPrices() {
+  const syms = [...new Set(SCAN_NETWORKS.map(n => n.sym))];
+  const v = await Promise.all(syms.map(coinUsd));
+  return Object.fromEntries(syms.map((k, i) => [k, v[i]]));
+}
+// What a wallet holds across the networks, and the total on real networks: USDC, plus each network's coin (ETH, POL, HBAR)
+// at its price. One place for the sum, so the wheel, the block under the card and the Members lines can never disagree.
+function netTotals(rows, prices) {
+  const px = typeof prices === 'number' ? { ETH: prices } : (prices || {});
   const holds = rows.filter(r => (r.usdc || 0) > 0 || (r.native || 0) > 0);
   const real = holds.filter(r => !r.test);
-  const totalUsd = real.reduce((n, r) => n + (r.usdc || 0) + (r.sym === 'ETH' && price ? (r.native || 0) * price : 0), 0);
-  return { holds, real, totalUsd };
+  const totalUsd = real.reduce((n, r) => n + (r.usdc || 0) + (px[r.sym] ? (r.native || 0) * px[r.sym] : 0), 0);
+  const unpriced = [...new Set(real.filter(r => (r.native || 0) > 0 && !px[r.sym]).map(r => r.sym))];
+  return { holds, real, totalUsd, unpriced };
+}
+// One wallet's total across every network, the same figure the Dashboard shows. Falls back to USDC on the escrow network.
+async function walletTotalUsd(addr) {
+  const a = String(addr || '').toLowerCase(); if (!a) return null;
+  const [rows, prices] = await Promise.all([scanNetworks(a).catch(() => null), coinPrices().catch(() => ({}))]);
+  if (rows && rows.some(r => r.ok)) return netTotals(rows, prices).totalUsd;
+  return await fetchUsdcBalance(a).catch(() => null);
 }
 // The block under the card: every network that holds something, and the total on real networks.
 async function fillAllNetworks(address) {
@@ -13790,11 +13880,10 @@ async function fillAllNetworks(address) {
   const rows = await scanNetworks(address).catch(() => null);
   if (!document.getElementById('dash-nets')) return;
   if (!rows) { box.textContent = 'Couldn’t read the other networks right now.'; return; }
-  const price = await ethUsd();
+  const price = await coinPrices();
   const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const num = n => n.toLocaleString('en-US', { maximumFractionDigits: 4 });
-  const { holds, real, totalUsd } = netTotals(rows, price);
-  const hasOtherCoin = real.some(r => r.sym !== 'ETH' && (r.native || 0) > 0);
+  const { holds, real, totalUsd, unpriced } = netTotals(rows, price);
   const failed = rows.filter(r => !r.ok).map(r => r.name);
   const line = r => `<div class="nt-row ${r.test ? 'test' : ''}"><span>${esc(r.name)}${r.test ? ' · test' : ''}</span><b>${[(r.usdc || 0) > 0 ? money(r.usdc) + ' USDC' : '', (r.native || 0) > 0 ? num(r.native) + ' ' + esc(r.sym) : ''].filter(Boolean).join(' · ')}</b></div>`;
   // The headline becomes the total across networks, the way MetaMask shows it; the connected network moves to the line below.
@@ -13806,7 +13895,7 @@ async function fillAllNetworks(address) {
   box.innerHTML = `
     <div class="nt-head"><span>All networks</span><b>${real.length ? '≈ ' + money(totalUsd) : '$0.00'}</b></div>
     ${holds.length ? holds.map(line).join('') : '<div class="nt-row"><span>Nothing found on the networks checked</span></div>'}
-    <small class="nt-note">Ethereum, Base, Arbitrum, Optimism, Polygon, Robinhood Chain and Hedera · coin and USDC only${hasOtherCoin ? ' · other coins not valued' : ''}${failed.length ? ' · couldn’t read: ' + esc(failed.join(', ')) : ''}.</small>`;
+    <small class="nt-note">Ethereum, Base, Arbitrum, Optimism, Polygon, Robinhood Chain and Hedera · each network's coin at the Coinbase price, and USDC; other tokens not counted${unpriced.length ? ' · no price for ' + esc(unpriced.join(', ')) : ''}${failed.length ? ' · couldn’t read: ' + esc(failed.join(', ')) : ''}.</small>`;
 }
 
 let dashBalBusy = false, dashBalAgain = false;
@@ -13892,9 +13981,9 @@ async function fillDashWallets() {
     + `<div class="dw-net">Escrow network: <b>${esc(ESCROW_NET.name)}</b>${ESCROW_NET.live ? ' · real money' : ' · test money'}</div>`;
   rows.forEach(async ([, a], i) => {
     if (!a) return;
-    const u = await fetchUsdcBalance(a).catch(() => null);
+    const u = await walletTotalUsd(a).catch(() => null);   // the same all-networks total as the wheel and the Members tile
     const el = document.getElementById('dw-v' + i);
-    if (el) el.textContent = u == null ? 'No balance yet' : '$' + u.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USDC';   // null: Hedera has no account for it until it first receives something
+    if (el) el.textContent = u == null ? 'No balance yet' : '≈ $' + u.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' all networks';   // null: nothing could be read yet
   });
 }
 
@@ -14164,7 +14253,30 @@ async function loadPeople(force) {
 }
 
 // ── Leaderboards: Members, Clients and Prospects are three views, each with a scoreboard on top and one card per row ──
-const LB = { f: { members: 'all', clients: 'all' }, q: { members: '', clients: '' }, ops: null, opsBusy: false, limit: { members: 40, clients: 40, prospects: 40 } };
+const LB = { f: { members: 'all', clients: 'all' }, q: { members: '', clients: '' }, ops: null, opsBusy: false, limit: { members: 40, clients: 40, prospects: 40 },
+  view: 'list', sort: { members: 'rank', clients: 'rank' }, dir: { members: 1, clients: 1 } };
+// How to line everyone up. "First name" and "Last name" read the display name: the first word, and the last word (one-word names use that word for both).
+const nmParts = n => String(n || '').trim().split(/\s+/).filter(Boolean);
+const nmFirst = n => (nmParts(n)[0] || '');
+const nmLast = n => { const p = nmParts(n); return p[p.length - 1] || ''; };
+const nmCmp = (a, b, by) => { const c = (x, y) => x.localeCompare(y, undefined, { sensitivity: 'base' });
+  return by === 'last' ? c(nmLast(a), nmLast(b)) || c(nmFirst(a), nmFirst(b)) : by === 'first' ? c(nmFirst(a), nmFirst(b)) || c(nmLast(a), nmLast(b)) : c(String(a || ''), String(b || '')); };
+const LB_SORTS = { members: [['rank', 'Rank'], ['first', 'First name'], ['last', 'Last name'], ['new', 'Newest'], ['seen', 'Last seen']], clients: [['rank', 'Rank'], ['name', 'Name'], ['new', 'Newest']] };
+const LB_DIR = { rank: ['Top first', 'Bottom first'], first: ['A to Z', 'Z to A'], last: ['A to Z', 'Z to A'], name: ['A to Z', 'Z to A'], new: ['Newest first', 'Oldest first'], seen: ['Most recent first', 'Longest ago first'] };
+function lbSorted(kind, ranked) {
+  const by = LB.sort[kind], d = LB.dir[kind], nm = r => r.peer_name || r.name;
+  if (by === 'rank') return d === 1 ? ranked : [...ranked].reverse();
+  if (by === 'first' || by === 'last' || by === 'name') return [...ranked].sort((a, b) => d * nmCmp(nm(a), nm(b), by));
+  const t = r => +new Date((by === 'seen' ? r.last_seen_at : r.created_at) || 0);
+  return [...ranked].sort((a, b) => d * (t(b) - t(a)));
+}
+const lbLetter = (kind, r) => { const by = LB.sort[kind], n = r.peer_name || r.name; const w = by === 'last' ? nmLast(n) : by === 'first' ? nmFirst(n) : by === 'name' ? String(n || '').trim() : null;
+  if (w == null) return null; const c = (w[0] || '#').toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+function lbSortCtl(kind) {
+  const by = LB.sort[kind], dl = LB_DIR[by] || LB_DIR.rank;
+  return `<div class="lb-sortctl"><label class="lb-sel"><span>Sort</span><select aria-label="Sort ${kind} by" onchange="LB.sort.${kind}=this.value;LB.dir.${kind}=1;renderClientsPanel()">${LB_SORTS[kind].map(([k, n]) => `<option value="${k}"${by === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    <button type="button" class="lb-dir" onclick="LB.dir.${kind}*=-1;renderClientsPanel()" aria-label="Order: ${dl[LB.dir[kind] === 1 ? 0 : 1]}. Tap to flip."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v10M2.5 10.5 5 13l2.5-2.5M11 13V3M8.5 5.5 11 3l2.5 2.5"/></svg>${dl[LB.dir[kind] === 1 ? 0 : 1]}</button></div>`;
+}
 const LB_COLOR = { apprentice: '--t-app', wrangler: '--t-wra', architect: '--t-arc', operator: '--t-ope', exec: '--st-ready' };
 const LB_CHEV = '<svg class="lb-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>';
 const lbN = n => Number(n || 0).toLocaleString('en-US');
@@ -14269,12 +14381,12 @@ function lbKickWallets(rows) {
   run(); run(); run();
 }
 async function lbTreasury() {
-  if (CL.treas === undefined) {
-    CL.treas = null;
+  if (CL.treas === undefined || Date.now() - (CL.treasAt || 0) > 60000) {   // read again after a minute, so it never sits on an old figure
+    CL.treasAt = Date.now();
     try {
       const { data } = await sb.rpc('escrow_settings'); const a = data?.treasury_wallet;
-      CL.treas = a ? await fetchUsdcBalance(a) : null;
-    } catch (e) { CL.treas = null; }
+      CL.treas = a ? await walletTotalUsd(a) : null;
+    } catch (e) { if (CL.treas === undefined) CL.treas = null; }
   }
   const el = document.getElementById('lb-treas'); if (el) el.textContent = CL.treas == null ? '—' : lbUsd(CL.treas);
 }
@@ -14298,9 +14410,12 @@ async function renderClientsPanel() {
     ? (a, b) => (b.total_logs || 0) - (a.total_logs || 0) || (b.steps_verified || 0) - (a.steps_verified || 0)
     : (a, b) => (b.settled_value || 0) - (a.settled_value || 0) || (b.projects || 0) - (a.projects || 0));
   const rankOf = new Map(ranked.map((r, i) => [r.id, i]));             // a person keeps their rank while you search or filter
-  const rows = ranked.filter(r => pass(r) && (!q || [r.peer_name, r.name, r.handle, r.email, r.member_id, r.bix_id, r.code, r.wallet_address].some(v => (v || '').toLowerCase().includes(q))));
-  const shown = rows.slice(0, LB.limit[kind]);
-  const board = isM
+  if (!LB_SORTS[kind].some(x => x[0] === LB.sort[kind])) LB.sort[kind] = 'rank';
+  const rows = lbSorted(kind, ranked).filter(r => pass(r) && (!q || [r.peer_name, r.name, r.handle, r.email, r.member_id, r.bix_id, r.code, r.wallet_address].some(v => (v || '').toLowerCase().includes(q))));
+  const shown = rows.slice(0, LB.limit[kind]), board = isM && LB.view === 'board';
+  let prevL = null;
+  const lineHtml = r => { const L = lbLetter(kind, r), head = L && L !== prevL ? `<div class="lb-letter">${L}</div>` : ''; if (L) prevL = L; return head + (isM ? lbMemberRow : lbClientRow)(r, rankOf.get(r.id)); };
+  const tiles = isM
     ? lbTile(lbN(all.length), 'Members') + lbTile(lbN(all.filter(r => r.steps_active).length), 'Working now') + lbTile(lbN(all.reduce((n, r) => n + (r.steps_verified || 0), 0)), 'Steps verified') + lbTile(lbN(all.reduce((n, r) => n + (r.total_logs || 0), 0)), 'LOGs recorded') + lbTileG('<span id="lb-treas">…</span>', 'Treasury')
     : lbTile(lbN(all.length), 'Clients') + lbTile(lbN(all.filter(r => (r.projects || 0) > (r.settled || 0)).length), 'With open work') + lbTile(lbN(all.reduce((n, r) => n + (r.settled || 0), 0)), 'Projects settled') + lbTile(lbMoney(all.reduce((n, r) => n + Number(r.settled_value || 0), 0)), 'Settled value') + lbTileG('<span id="lb-treas">…</span>', 'Treasury');
   panel.innerHTML = `<div class="cl-wrap lb">
@@ -14308,13 +14423,19 @@ async function renderClientsPanel() {
       <div><h2>${isM ? 'Members' : 'Clients'}</h2><p>${isM ? 'The people who do the work, ranked by what they have recorded.' : 'The people the work is for, ranked by what has settled.'}</p></div>
       <div class="pp-head-acts">${isExec() ? `${isM ? `<button class="pp-btn" onclick="openNetworkTools()">${ico(ICON.tools)}Network tools</button>` : ''}<button class="pp-btn solid" onclick="openAddPerson('${isM ? 'member' : 'client'}')">${ico(ICON.plus)}Add ${isM ? 'member' : 'client'}</button>` : ''}</div>
     </div>
-    <div class="lb-board">${board}</div>
+    <div class="lb-board">${tiles}</div>
+    ${isM ? `<div class="lb-viewbar"><div class="lb-segv" role="tablist" aria-label="How to view members">
+      <button role="tab" aria-selected="${!board}" class="${board ? '' : 'on'}" onclick="LB.view='list';renderClientsPanel()">List</button>
+      <button role="tab" aria-selected="${board}" class="${board ? 'on' : ''}" onclick="LB.view='board';renderClientsPanel()">Leaderboard</button></div>
+      ${board ? '' : lbSortCtl(kind)}</div>` : ''}
+    ${board ? '<div class="dc" id="rk-host"></div>' : `
     <div class="lb-tools"><div class="lb-pills">${filters.map(([k, n]) => `<button class="lb-pill ${f === k ? 'on' : ''}" onclick="LB.f.${kind}='${k}';renderClientsPanel()">${n} <em>${cnt(k)}</em></button>`).join('')}</div>
-      ${lbSearchBox('cl-q', 'Search ' + kind, LB.q[kind], `LB.q.${kind}=this.value;clSearchSoon()`)}</div>
-    <div class="lb-list">${shown.map(r => (isM ? lbMemberRow : lbClientRow)(r, rankOf.get(r.id))).join('') || `<div class="lb-empty">${all.length ? 'Nobody matches.' : (isM ? 'No members yet.' : 'No clients yet.') + (isExec() ? ' Add the first with “Add ' + (isM ? 'member' : 'client') + '”.' : '')}</div>`}</div>
-    ${rows.length > shown.length ? `<button class="pp-btn lb-more-btn" onclick="LB.limit.${kind}+=40;renderClientsPanel()">Show more (${rows.length - shown.length})</button>` : ''}
+      ${isM ? '' : lbSortCtl(kind)}${lbSearchBox('cl-q', 'Search ' + kind, LB.q[kind], `LB.q.${kind}=this.value;clSearchSoon()`)}</div>
+    <div class="lb-list">${shown.map(lineHtml).join('') || `<div class="lb-empty">${all.length ? 'Nobody matches.' : (isM ? 'No members yet.' : 'No clients yet.') + (isExec() ? ' Add the first with “Add ' + (isM ? 'member' : 'client') + '”.' : '')}</div>`}</div>
+    ${rows.length > shown.length ? `<button class="pp-btn lb-more-btn" onclick="LB.limit.${kind}+=40;renderClientsPanel()">Show more (${rows.length - shown.length})</button>` : ''}`}
   </div>`;
-  lbKickWallets(shown); lbTreasury();
+  if (board) rkMount(); else lbKickWallets(shown);
+  lbTreasury();
   const qi = document.getElementById('cl-q');
   if (qi && CL._typing) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
   CL._typing = false;
@@ -14327,7 +14448,7 @@ function clFundsHtml(addr, add) {
   const f = CL.funds[addr];
   const amt = f === undefined ? '<span class="pp-muted">checking…</span>'
     : f === null ? '<span class="pp-muted">unavailable</span>'
-    : `<b>$${f.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b> <span class="pp-muted">USDC</span>`;
+    : `<b>$${f.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b> <span class="pp-muted">all networks</span>`;
   return `<div class="pp-wallet" data-addr="${esc(addr)}">${ico(ICON.wallet)}<div><div>${amt}</div><button class="pp-link" onclick="copyText('${esc(addr)}','Wallet address')">${esc(shortAddr(addr))}</button></div></div>`;
 }
 async function clLoadFunds(addr) {
@@ -14335,7 +14456,7 @@ async function clLoadFunds(addr) {
   if (CL.funds[addr] !== undefined || CL.fbusy[addr]) return;
   CL.fbusy[addr] = 1;
   let v = null;
-  try { v = await fetchUsdcBalance(addr); } catch (e) { v = null; }
+  try { v = await walletTotalUsd(addr); } catch (e) { v = null; }
   CL.funds[addr] = v ?? null;
   document.querySelectorAll(`.lb-wal[data-addr="${CSS.escape(addr)}"]`).forEach(el => { el.textContent = lbWalText(addr); });
   document.querySelectorAll(`.pp-wallet[data-addr="${CSS.escape(addr)}"]`).forEach(el => { el.outerHTML = clFundsHtml(addr); });
@@ -16482,7 +16603,7 @@ function secBar(view) {
       k === 'notifications' ? `<em class="term-sb-count ${SEC.n ? 'hot' : ''}" id="sb-notif-count">${SEC.n || ''}</em>` : k === 'chat' ? `<em class="term-sb-count ${SEC.c ? 'hot' : ''}" id="sb-chat-count">${SEC.c || ''}</em>` : ''}</button>`).join('')}</div>`;
   } else if (SEC_DECO.includes(view)) {
     const an = view === 'analog';
-    html = `<div class="sec-tabs sec-toggle" role="group" aria-label="Decomposition or Analog"><button class="${an ? '' : 'on'}" aria-pressed="${!an}" onclick="dcGo(DC.tab && !['analog'].includes(DC.tab) ? DC.tab : 'overview')">${ic('decomp')}<span>Decomposition</span></button>
+    html = `<div class="sec-tabs sec-toggle" role="group" aria-label="Bixxville Blitz or Analog"><button class="${an ? '' : 'on'}" aria-pressed="${!an}" onclick="dcGo(DC.tab && !['analog'].includes(DC.tab) ? DC.tab : dcHome())">${ic('decomp')}<span>Bixxville Blitz</span></button>
       <button class="${an ? 'on' : ''}" aria-pressed="${an}" onclick="setTermView('analog')">${ic('analog')}<span>Analog</span></button></div>`;
   }
   el.innerHTML = html; el.hidden = !html;
@@ -17180,12 +17301,14 @@ function dsBlank() {
     over: [0, 1, 2].map(() => ({ step: '', unit: '', now: '', load: '', after: '', sign: '' })),
     surge: { custom: '', sees: ['', '', '', '', ''], m: 1 },
     weak: [0, 1, 2].map(() => ({ point: '', kind: '', bad: '', fix: '', effort: '' })),
-    fixes: [0, 1, 2].map(() => ({ fix: '', check: '', fixes: '', waits: '', hours: '', owner: '', week: '', done: false, tier: 'apprentice' })),
+    fixes: [0, 1, 2].map(() => ({ fix: '', check: '', fixes: '', waits: '', hours: '', owner: '', week: '', done: false, tier: 'apprentice', days: '', due: '' })),
     keys: [0, 1, 2].map(() => ({ name: '', fix: '', step: '', why: '' })),
     next: { unlocks: '' }, refer: '',
     pay: { start: '', due: '' },
     sign: { prep: { name: '', date: '' }, check: { name: '', date: '' }, client: { name: '', date: '' } },
     consent: { no_minors: false },
+    // The meter room's own numbers (spec §13): stock counted on site, each person's week and hours a day, lesson hours, the Blitz length.
+    meter: { supply: [{ name: '', unit: '', onHand: '', perDay: '', lead: '', from: '' }], people: [{ who: '', week: '', perDay: '' }], lessons: [{ k: '', h: '', t: '', who: '', off: '' }], blitzDays: '', start: '', seeded: '' },
     // Proof: the after-document. Each row lines up with the Discovery row of the same number (intents, fixes, over).
     proof: { by: '', date: '', left: '',
       intents: [0, 1, 2].map(() => ({ met: '', evidence: '', date: '' })),
@@ -17223,6 +17346,7 @@ function dsShape(x) {
   b.fixes.forEach(f => { if (!DS_TIERS.includes(f.tier)) f.tier = 'apprentice'; });
   b.proof.intents.forEach(r => { if (!['yes', 'partly', 'no'].includes(r.met)) r.met = ''; });
   b.proof.fixes.forEach(r => { if (!['yes', 'no'].includes(r.passed)) r.passed = ''; });
+  b.meter.supply = b.meter.supply.filter(r => dsTxt(r.name) || dsTxt(r.from)); b.meter.people = b.meter.people.filter(r => dsTxt(r.who)); b.meter.lessons = b.meter.lessons.filter(r => dsTxt(r.k));
   return dsProofAlign(b);
 }
 const dsIsForm = x => !!x && typeof x === 'object' && Number(x.v) === 1 && x.client && typeof x.client === 'object' && Array.isArray(x.fixes);
@@ -17406,19 +17530,25 @@ function dsNew(mode) {
     DS.cur = dsRec(d); DS.msg = null; DS.out = ''; dsDraw(); window.scrollTo?.(0, 0);
   });
 }
+// One form, from this device (when unlocked) and the network, whichever is newer.
+async function dsFetch(lid, id) {
+  let r = null;
+  if (lid && VS.key) { const v = await blGet('keys', dsLocalKey(lid)); const t = v?.sealed ? await VT.open(VS.key, v.sealed, dsLocalKey(lid)) : null; r = t ? JSON.parse(t) : null; }
+  if (id && DS.net) {
+    const { data, error } = await sb.rpc('discovery_get', { p_id: id });
+    if (!error && data && (!r || String(data.updated_at) > String(r.netAt || ''))) {
+      r = { ...(r || dsRec(null)), id: data.id, status: data.status, map_id: data.map_id, data: dsShape(data.data), photos: Array.isArray(data.photos) ? data.photos : [], sha: data.sha256 || '', netAt: data.updated_at };
+    } else if (error && !r) throw new Error(error.message);
+  }
+  if (!r) throw new Error('It is not on this device, and the network copy could not be read.');
+  r.data = dsShape(r.data);
+  return r;
+}
 async function dsOpen(lid, id) {
   vtRequire(async () => {
     DS.msg = null; DS.out = '';
-    let r = null;
-    if (lid) { const v = await blGet('keys', dsLocalKey(lid)); const t = v?.sealed ? await VT.open(VS.key, v.sealed, dsLocalKey(lid)) : null; r = t ? JSON.parse(t) : null; }
-    if (id && DS.net) {
-      const { data, error } = await sb.rpc('discovery_get', { p_id: id });
-      if (!error && data && (!r || String(data.updated_at) > String(r.netAt || ''))) {
-        r = { ...(r || dsRec(null)), id: data.id, status: data.status, map_id: data.map_id, data: dsShape(data.data), photos: Array.isArray(data.photos) ? data.photos : [], sha: data.sha256 || '', netAt: data.updated_at };
-      } else if (error && !r) return dsSay('bad', 'Could not open the form', [error.message]);
-    }
-    if (!r) return dsSay('bad', 'Could not open the form', ['It is not on this device, and the network copy could not be read.']);
-    r.data = dsShape(r.data); DS.cur = r; dsDraw(); window.scrollTo?.(0, 0);
+    try { DS.cur = await dsFetch(lid, id); } catch (e) { return dsSay('bad', 'Could not open the form', [e.message || String(e)]); }
+    dsDraw(); window.scrollTo?.(0, 0);
   });
 }
 function dsClose() { if (DS.cur?.dirty && VS.key) dsLocalPut(DS.cur).catch(() => {}); DS.cur = null; DS.msg = null; dsLoad().then(dsDraw); }
@@ -18606,11 +18736,554 @@ async function sdExport(kind) {
 // </sdigest>
 
 
+// <meter-room>
+// ── BIXXVILLE BLITZ · the meter room: Step 1 to Step 7, one per service (the order of landingofgeb.net/breakdown.html). Step 1 takes
+// the file (the LG-RD/1 discovery form, a .bixx that carries it, or its PDF) and every step reads its numbers from that file.
+// Numbers are form numbers: they save with the form under the Discovery rules (0052): the person who made it or the Executive
+// Operator, and once the form is a folder, only the Executive Operator. Anyone else can still change them as a what-if, which is
+// never saved. Dials (demand, a slipped step, who is out, reading time, teaching hours) are never saved. The folder is the job:
+// the Executive Operator makes it from the fix order (dsMakeMap), and Step 1 shows its steps against the file's. ──
+const MR_SAMPLE = {"v":1,"mode":"long","example":true,"client":{"name":"Sample Client (MOCK)","business":"Sample Bakery","date":"2026-12-14","ref":"LG-RD-9999","operation":"We bake overnight and deliver to 40 shops by 7 AM with two vans.","prepared":"2026-12-14T10:00-04:00","preparedBy":"Preparer name","checkedBy":"Checker name"},"answer":{"point":"Delivery route 2","what":"the last shops on route 2 get their bread after 7 AM, and the route is already 6 hours short each week","short":"6"},"tasks":[{"id":"A","name":"Take orders by phone and online","who":"Owner","waits":"","hours":"10","backup":"no"},{"id":"B","name":"Order flour and supplies","who":"Owner","waits":"","hours":"3","backup":"no"},{"id":"C","name":"Night bake","who":"Baker 1","waits":"A, B","hours":"40","backup":"no"},{"id":"D","name":"Pack orders","who":"Packer","waits":"C","hours":"12","backup":"yes"},{"id":"E","name":"Load vans","who":"Drivers","waits":"D","hours":"6","backup":"yes"},{"id":"F","name":"Drive route 1","who":"Driver 1","waits":"E","hours":"20","backup":"yes"},{"id":"G","name":"Drive route 2","who":"Driver 2","waits":"E","hours":"20","backup":"no"},{"id":"H","name":"Collect payment and log it","who":"Owner","waits":"F, G","hours":"6","backup":"no"}],"spof":[{"what":"Baker 1","why":"The only person who runs the night bake","gone":"No bread. Every order that day is missed.","fix":"Cross-train a second baker"},{"what":"The owner","why":"Takes every order and every payment","gone":"Orders stop coming in. Payments are not logged.","fix":"Move orders to an online form"},{"what":"Flour supplier","why":"One supplier, one weekly delivery","gone":"Bake stops when stock runs out.","fix":"Approve a second supplier"}],"over":[{"step":"Drive route 2","unit":"stops","now":"30","load":"25","after":"40","sign":"Last shops get bread after 7 AM"},{"step":"Night bake","unit":"trays","now":"120","load":"90","after":"160","sign":"Bake runs past 4 AM"},{"step":"Phone orders","unit":"calls","now":"60","load":"40","after":"","sign":"Missed calls in the morning rush"},{"step":"Pack orders","unit":"boxes","now":"200","load":"110","after":"","sign":"Packing starts before the bake ends"}],"surge":{"custom":"1.75","m":1.25,"sees":["Nothing. Every shop is served by 7 AM.","Late bread on route 2.","Late bread on route 2. The bake runs past 4 AM.","Missed calls, a late bake and late bread on both routes.","Late bread on route 2. The bake runs late. Some calls are missed."]},"weak":[{"point":"Night bake rests on one baker","kind":"No backup","bad":"High","fix":"Cross-train a second baker","effort":"16"},{"point":"Route 2 falls behind at 1.2×","kind":"Can't keep up","bad":"High","fix":"Re-split the two routes","effort":"8"},{"point":"One flour supplier","kind":"No backup","bad":"Medium","fix":"Approve a second supplier","effort":"4"},{"point":"Oven falls behind at 1.33×","kind":"Can't keep up","bad":"Medium","fix":"Start an early batch","effort":"6"}],"fixes":[{"fix":"Cross-train a second baker","check":"The second baker runs a full night bake alone, and every order ships.","fixes":"S1","waits":"nothing","hours":"16","owner":"Owner","week":"1","done":false},{"fix":"Re-split the two delivery routes","check":"On paper, route 2 stays under 30 stops at 1.5× demand.","fixes":"O1","waits":"nothing","hours":"8","owner":"Driver 1","week":"1–2","done":false},{"fix":"Approve a second flour supplier","check":"One order has arrived from the second supplier.","fixes":"S3","waits":"nothing","hours":"4","owner":"Owner","week":"2","done":false},{"fix":"Start an early batch","check":"The bake ends by 3 AM at 1.5× demand.","fixes":"O2","waits":"step 1","hours":"6","owner":"Baker 1","week":"3","done":false}],"keys":[{"name":"The night bake","fix":"Cross-train a second baker","step":"1","why":"Every order waits on one person’s night shift. One sick night stops the whole day."},{"name":"The route split","fix":"Re-split the two delivery routes","step":"2","why":"Route 2 is the first thing to give when demand rises. It costs no money to fix."},{"name":"The second supplier","fix":"Approve a second flour supplier","step":"3","why":"A late truck should slow the bake, not stop it."}],"next":{"unlocks":"step 4 (the early batch)"},"refer":"Oven wiring for a second oven needs a licensed electrician.","pay":{"start":"2026-12-07","due":"2026-12-14"},"sign":{"prep":{"name":"Preparer name","date":"2026-12-14"},"check":{"name":"Checker name","date":"2026-12-14"},"client":{"name":"","date":""}},"meter":{"supply":[{"name":"Flour","unit":"sacks","onHand":"40","perDay":"5","lead":"3","from":"Single point of failure 3: Flour supplier"}],"people":[{"who":"Owner","week":"50","perDay":"3"},{"who":"Baker 1","week":"45","perDay":"3"},{"who":"Driver 1","week":"40","perDay":"4"}],"lessons":[],"blitzDays":"14"},"consent":{"no_minors":true},"intents":[{"what":"Every shop gets its bread by 7 AM, even on the busiest day","by":"End of the Blitz","done":"Two weeks of delivery logs with no shop after 7 AM"}]};
+const MR_STEPS = [
+  { n: 1, s: 'Readiness', g: 'Assess', name: 'Readiness Decomposition', q: 'Where will we break first?' },
+  { n: 2, s: 'Supply', g: 'Assess', name: 'Market and Supply Readiness', q: 'What do we need on hand, and when do we reorder?' },
+  { n: 3, s: 'Mapping', g: 'Plan', name: 'Project Mapping', q: 'What happens in what order, and what can slip?' },
+  { n: 4, s: 'Continuity', g: 'Plan', name: 'Continuity and Communications', q: 'Who do we call, and what stops if they don’t answer?' },
+  { n: 5, s: 'Talent', g: 'Staff and present', name: 'Talent Management', q: 'Who is qualified, available and covered?' },
+  { n: 6, s: 'Voice', g: 'Staff and present', name: 'Brand and Voice', q: 'Can people understand us in one read?' },
+  { n: 7, s: 'Teaching', g: 'Teach', name: 'Teaching and Training', q: 'Can the team read the numbers on its own?' },
+];
+const MR = { rec: null, key: '', orig: '', msg: null, dem: 1, after: false, out: '', ms: 0, slip: {}, read: 0, sec: 6, train: 4, busy: false, mapLoading: false };
+const MR_WPM = 210;                                                    // a quick reading pace, words a minute
+const mrOn = () => document.getElementById('terminal-shell')?.dataset.view === 'tracker' && /^s[1-7]$/.test(DC.tab);
+const mrStep = () => +DC.tab.slice(1);
+const dcHome = () => dsCan() ? 's1' : 'folders';
+const mrD = () => MR.rec?.data;
+const mrV = p => p.split('.').reduce((o, k) => o?.[k], mrD()) ?? '';
+const mrFx = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('en-US');
+const mrNum = (p, o = {}) => `<input class="bw-in mr-n" type="number" inputmode="decimal" min="${o.min ?? 0}" step="${o.step || 'any'}" data-mp="${p}" value="${esc(String(mrV(p)))}" placeholder="${esc(o.ph || '')}" onchange="mrSet(this)" aria-label="${esc(o.l || '')}"${o.off ? ` disabled title="${esc(o.off)}"` : ''}>`;
+const mrTxt = (p, o = {}) => `<input class="bw-in mr-x" data-mp="${p}" value="${esc(String(mrV(p)))}" placeholder="${esc(o.ph || '')}" onchange="mrSet(this)" aria-label="${esc(o.l || '')}">`;
+const mrTile = (label, value, sub, cls = '') => `<div class="ds-tile ${cls}"><small>${label}</small><b>${value}</b><span>${sub || ''}</span></div>`;
+const mrBand = u => u >= 1 ? 'over' : u >= .75 ? 'near' : 'room';
+const mrBar = (name, sub, u, tag = '') => { const MAX = 1.5; return `<div class="ds-bar-row mr-bar"><span title="${esc(name)}">${esc(name)}${tag}<small>${sub}</small></span><div class="ds-track"><i class="${mrBand(u)}" style="width:${Math.min(u, MAX) / MAX * 100}%"></i><em style="left:${100 / MAX}%"></em></div><b>${Math.round(u * 100)}%</b></div>`; };
+const mrKey = (a, b, c, line) => `<div class="mr-key"><span><i class="room"></i>${a}</span><span><i class="near"></i>${b}</span><span><i class="over"></i>${c}</span><span>${line}</span></div>`;
+
+function mrRights() {
+  const r = MR.rec; if (!r) return { save: false, note: '' };
+  if (r.data.example) return { save: true, note: 'Sample: changes save on this device only, never to the network.' };
+  if (isExec()) return { save: true, note: 'Executive Operator: you can change and save every number.' };
+  const who = isView() ? 'Adjusted member' : tier(operator?.total_logs);
+  if (r.status === 'mapped') return { save: false, note: `${who}: this form is a folder now, so only the Executive Operator saves its numbers. You can still change them as a what-if.` };
+  return { save: true, note: `${who}: you can change and save the numbers on forms you made. On anyone else’s, changes are a what-if.` };
+}
+
+// ── the file ──
+const mrPeople = d => [...new Set(d.tasks.map(t => dsTxt(t.who)).filter(Boolean))];
+const mrOwners = d => [...new Set(d.fixes.filter(f => dsTxt(f.fix)).map(f => dsTxt(f.owner)).filter(Boolean))];
+const mrPi = who => mrD().meter.people.findIndex(r => r.who === who);
+const mrWeek = who => dsNum(mrD().meter.people[mrPi(who)]?.week) || 40;
+const mrPerDay = who => dsNum(mrD().meter.people[mrPi(who)]?.perDay) || 4;
+// Lessons: one per fix check, one per single point of failure, one per task with no backup (worked out from the form), plus any added
+// by hand. A worked-out lesson can be dropped (it stays dropped until brought back); an added one is deleted.
+function mrLessons(d, all) {
+  const m = d.meter.lessons, off = k => m.find(r => r.k === k)?.off === '1';
+  const auto = [...d.fixes.map((f, i) => ({ f, i })).filter(x => dsTxt(x.f.fix)).map(({ f, i }) => ({ k: 'f' + (i + 1), t: `Read the check for fix ${i + 1}`, why: dsTxt(f.check), who: dsTxt(f.owner) || 'Owner', h: 1 })),
+    ...d.spof.map((s, i) => ({ s, i })).filter(x => dsTxt(x.s.what)).map(({ s, i }) => ({ k: 's' + (i + 1), t: `Cover for ${dsTxt(s.what)}`, why: dsTxt(s.fix) || dsTxt(s.gone), who: 'Team', h: 4 })),
+    ...d.tasks.filter(t => dsTxt(t.name) && !/^y/i.test(dsTxt(t.backup))).map(t => ({ k: 't' + t.id, t: `A second person on “${dsTxt(t.name)}”`, why: `${dsTxt(t.who) || 'One person'} does it alone today`, who: dsTxt(t.who), h: 2 }))];
+  const own = m.filter(r => /^c/.test(r.k)).map(r => ({ k: r.k, t: dsTxt(r.t), why: 'Added here', who: dsTxt(r.who), h: 1, own: true }));
+  return [...auto, ...own].filter(l => all || !off(l.k));
+}
+// Outside inputs the file names: a single point of failure that is a supplier, a task that orders or receives stock.
+function mrSupplyFound(d) {
+  const out = [], seen = new Set();
+  d.spof.forEach((s, i) => { if (/supplier|supply|vendor|stock|fuel|parts/i.test(dsTxt(s.what))) out.push({ name: dsTxt(s.what).replace(/\s*(supplier|vendor)s?\s*/i, ' ').trim() || dsTxt(s.what), from: `Single point of failure ${i + 1}: ${dsTxt(s.what)}` }); });
+  d.tasks.forEach(t => { const n = dsTxt(t.name); if (/\b(order|reorder|receive|stock)\b/i.test(n) && !/take orders|pack orders/i.test(n)) out.push({ name: n.replace(/^(order|reorder|receive)\s+/i, ''), from: `Task ${t.id}: ${n}` }); });
+  return out.filter(x => { const k = x.name.toLowerCase().split(/[\s,]+/)[0]; if (seen.has(k)) return false; seen.add(k); return true; });
+}
+// Rows the steps need (people, lessons, the inputs found) are added to the form's meter section; they save only with a change.
+function mrEnsure(d) {
+  const m = d.meter;
+  [...mrPeople(d), ...mrOwners(d)].forEach(w => { if (!m.people.some(r => r.who === w)) m.people.push({ who: w, week: '', perDay: '' }); });
+  if (!m.seeded) { m.seeded = '1'; if (!m.supply.some(r => dsTxt(r.name))) m.supply = mrSupplyFound(d).map(x => ({ name: x.name, unit: '', onHand: '', perDay: '', lead: '', from: x.from })); }
+  mrLessons(d, true).forEach(l => { if (!m.lessons.some(r => r.k === l.k)) m.lessons.push({ k: l.k, h: '', t: '', who: '', off: '' }); });
+}
+function mrSplit(steps) {
+  const out = []; let cur = { steps: [], log: 0 };
+  for (const s of steps) { if (cur.log + s.logs > 32 && cur.steps.length) { out.push(cur); cur = { steps: [], log: 0 }; } cur.steps.push(s); cur.log += s.logs; }
+  if (cur.steps.length) out.push(cur);
+  return out.map(b => ({ ...b, size: BZ_SIZES.find(([, n]) => n >= b.log) || BZ_SIZES[BZ_SIZES.length - 1] }));
+}
+function mrLoad(d) {
+  return d.over.map((o, i) => {
+    const cap = MR.after && dsNum(o.after) ? dsNum(o.after) : dsNum(o.now), load = dsNum(o.load);
+    if (!cap || !load) return null;
+    return { i, name: dsTxt(o.step) || 'O' + (i + 1), unit: dsTxt(o.unit), cap, load: load * MR.dem, u: load * MR.dem / cap, sign: dsTxt(o.sign) };
+  }).filter(Boolean);
+}
+function mrBreak(d) {
+  const r = d.over.map((o, i) => { const cap = MR.after && dsNum(o.after) ? dsNum(o.after) : dsNum(o.now), load = dsNum(o.load); return cap && load ? { x: cap / load, name: dsTxt(o.step) || 'O' + (i + 1) } : null; }).filter(Boolean);
+  return r.length ? r.reduce((a, b) => b.x < a.x ? b : a) : null;
+}
+
+// ── opening, uploading, saving ──
+async function mrOpen(key) {
+  MR.msg = null; MR.slip = {}; MR.out = ''; MR.ms = 0; MR.read = 0;
+  if (!key) { MR.rec = null; MR.key = ''; return mrDraw(); }
+  if (key === 'sample') return mrTake(dsRec(dsShape(JSON.parse(JSON.stringify(MR_SAMPLE))), { lid: 'mr-sample' }), 'sample');
+  if (key === 'upload') return;
+  const kind = key[0], id = key.slice(2), row = (DS.list || []).find(r => kind === 'l' ? r.lid === id : r.id === id);
+  if (!row) return;
+  const go = async () => { try { mrTake(await dsFetch(row.lid, row.id), key); } catch (e) { mrSay('bad', 'Could not open the form', [e.message || String(e)]); } };
+  if (row.lid && !row.id && !VS.key) return vtRequire(go);
+  go();
+}
+function mrTake(rec, key) {
+  rec.data = dsShape(rec.data); mrEnsure(rec.data);
+  MR.rec = rec; MR.key = key; MR.orig = JSON.stringify(rec.data);
+  mrDraw();
+}
+async function mrUpload(input) {
+  const f = input.files?.[0]; input.value = '';
+  if (!f) return;
+  if (/^image\//.test(f.type)) return mrSay('bad', 'Pictures go through Discovery', ['A picture of a paper form is typed in, or read by BIX AI, under Discovery first. Then it opens here.']);
+  MR.busy = true; mrDraw();
+  const keep = DS.cur;
+  try {
+    if (!DS.list) await dsLoad().catch(() => {});
+    DS.cur = null; DS.msg = null;
+    await dsUploadOne(f);
+    for (let i = 0; i < 40 && !DS.cur; i++) await new Promise(r => setTimeout(r, 100));
+    if (!DS.cur) throw new Error(DS.msg?.lines?.join(' ') || 'Nothing could be read from it.');
+    const rec = DS.cur, msg = DS.msg;
+    mrTake(rec, rec.id ? 'n:' + rec.id : rec.lid && (DS.list || []).some(r => r.lid === rec.lid) ? 'l:' + rec.lid : 'upload');
+    if (!dsSteps(rec.data).steps.length) MR.msg = { kind: 'bad', head: `${f.name} has no fix order yet`, lines: ['The steps come from the fixes (section 8). Finish the form in Discovery, then it fills every step here.'] };
+    else MR.msg = msg ? { ...msg, lines: [...msg.lines.filter(l => !/^Save it/.test(l)), 'Save it to keep it. The Executive Operator then makes the folder from it.'] } : null;
+  } catch (e) { MR.msg = { kind: 'bad', head: 'That file could not be read', lines: [e.message || String(e)] }; }
+  finally { DS.cur = keep; DS.msg = null; MR.busy = false; mrDraw(); }
+}
+function mrSet(el) {
+  const d = mrD(); if (!d) return;
+  const p = el.dataset.mp.split('.'); let o = d;
+  for (let i = 0; i < p.length - 1; i++) { o = o?.[p[i]]; if (o == null) return; }
+  o[p[p.length - 1]] = el.value;
+  MR.rec.dirty = true; mrPaint(); mrSaveBar();
+  if (el.dataset.re != null) mrRedrawSoon();
+}
+// Names, owners, "waits on" and dates change other lists on the page: redraw after the cursor has moved on, and keep it where it went.
+function mrRedrawSoon() {
+  clearTimeout(MR.rt);
+  MR.rt = setTimeout(() => { const a = document.activeElement?.dataset?.mp, y = window.scrollY; mrDraw(); window.scrollTo(0, y); if (a) document.querySelector(`#term-panel [data-mp="${CSS.escape(a)}"]`)?.focus(); }, 0);
+}
+const mrArr = key => key.split('.').reduce((o, k) => o?.[k], mrD());
+// "Waits on" for fixes names them by number. Removing fix n: later numbers move down one, and n itself is dropped.
+function mrRenumber(waits, gone) {
+  const t = String(waits || ''); if (!/\d/.test(t)) return t;
+  const ns = (t.match(/\d+/g) || []).map(Number).filter(n => n !== gone).map(n => n > gone ? n - 1 : n);
+  return ns.length ? (ns.length === 1 ? 'fix ' : 'fixes ') + ns.join(', ') : 'nothing';
+}
+function mrRow(key, i) {
+  const d = mrD(), a = mrArr(key); if (!a) return;
+  if (i == null) {
+    const t = JSON.parse(JSON.stringify(key.split('.').reduce((o, k) => o[k], dsBlank())[0]));
+    if (key === 'tasks') { const used = new Set(a.map(x => String(x.id).toUpperCase())); let n = 0, id; do { id = n < 26 ? String.fromCharCode(65 + n) : 'T' + (n + 1); n++; } while (used.has(id)); t.id = id; }
+    if (key === 'meter.supply') { t.from = 'Added here'; }
+    if (key === 'meter.lessons') { t.k = 'c' + Date.now().toString(36); t.h = '1'; }
+    if (key === 'fixes') t.waits = 'nothing';
+    a.push(t);
+  } else {
+    const gone = a[i];
+    if (key === 'meter.lessons' && !/^c/.test(gone.k)) gone.off = '1';             // a worked-out lesson is dropped, not deleted
+    else {
+      a.splice(i, 1);
+      if (['intents', 'fixes', 'over'].includes(key)) d.proof[key].splice(i, 1);
+      const shift = (pre, n) => d.meter.lessons.forEach(r => { const m = r.k.match(new RegExp('^' + pre + '(\\d+)$')); if (!m) return; if (+m[1] === n) r.off = 'gone'; else if (+m[1] > n) r.k = pre + (+m[1] - 1); });
+      if (key === 'fixes') { d.fixes.forEach(f => { f.waits = mrRenumber(f.waits, i + 1); }); d.keys.forEach(k => { const n = dsNum(k.step); if (n === i + 1) k.step = ''; else if (n > i + 1) k.step = String(n - 1); }); shift('f', i + 1); MR.slip = {}; }
+      if (key === 'spof') shift('s', i + 1);
+      if (key === 'tasks') { const id = String(gone.id).toUpperCase(); d.tasks.forEach(t => { t.waits = String(t.waits || '').split(/[\s,;/]+/).filter(x => x && x.toUpperCase() !== id).join(', '); }); if (MR.out && !mrPeople(d).includes(MR.out)) MR.out = ''; }
+      d.meter.lessons = d.meter.lessons.filter(r => r.off !== 'gone');
+      if (key === 'meter.supply') MR.ms = 0;
+    }
+  }
+  dsProofAlign(d); MR.rec.dirty = true; MR.clear = ''; mrDraw();
+}
+function mrClear(key) {
+  const d = mrD(), a = mrArr(key); if (!a) return;
+  if (key === 'meter.lessons') { d.meter.lessons = a.filter(r => !/^c/.test(r.k)); d.meter.lessons.forEach(r => { r.off = '1'; }); }
+  else { a.splice(0, a.length); if (key === 'fixes') MR.slip = {}; if (key === 'tasks') MR.out = ''; if (key === 'meter.supply') MR.ms = 0; }
+  dsProofAlign(d); MR.rec.dirty = true; MR.clear = ''; mrDraw();
+}
+function mrRestoreLessons() { mrD().meter.lessons.forEach(r => { if (r.off === '1') r.off = ''; }); MR.rec.dirty = true; mrDraw(); }
+// One editable list. cols: { k, l, t: 'txt' | 'num' | 'sel' | 'date' | 'area', o (choices), ph, w, off (why it is locked) }.
+function mrCell(p, c) {
+  const v = String(mrV(p)), lab = esc(c.l), lock = c.off ? ` disabled title="${esc(c.off)}"` : '';
+  if (c.t === 'num') return mrNum(p, { l: c.l, ph: c.ph, step: c.step, min: c.min, off: c.off });
+  if (c.t === 'sel') return `<select class="bw-in mr-n" data-mp="${p}" data-re onchange="mrSet(this)" aria-label="${lab}"${lock}>${(c.o.some(([x]) => x === v) ? c.o : [[v, v || '—'], ...c.o]).map(([x, l]) => `<option value="${esc(x)}"${x === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  if (c.t === 'date') return `<input class="bw-in mr-x mr-dt" type="date" data-mp="${p}" data-re value="${esc(v)}" onchange="mrSet(this)" aria-label="${lab}"${lock}>`;
+  if (c.t === 'area') return `<textarea class="bw-in mr-x" rows="2" data-mp="${p}" data-re onchange="mrSet(this)" aria-label="${lab}" placeholder="${esc(c.ph || '')}"${lock}>${esc(v)}</textarea>`;
+  return `<input class="bw-in mr-x" data-mp="${p}" data-re value="${esc(v)}" placeholder="${esc(c.ph || '')}" onchange="mrSet(this)" aria-label="${lab}"${lock}${c.w ? ` style="min-width:${c.w}"` : ''}>`;
+}
+function mrTable(key, cols, o = {}) {
+  const rows = mrArr(key) || [], idx = rows.map((r, i) => ({ r, i })).filter(x => !o.keep || o.keep(x.r));
+  const clear = !idx.length ? '' : MR.clear === key
+    ? `<span class="mr-can">Clear all ${idx.length} ${esc(o.what || 'rows')}? This empties the list.</span><button class="bf-btn" onclick="mrClear('${key}')">Yes, clear them</button><button class="bf-btn" onclick="MR.clear='';mrDraw()">Keep them</button>`
+    : `<button class="bf-btn" onclick="MR.clear='${key}';mrDraw()">Clear all</button>`;
+  return `<div class="ds-tw"><table class="mr-t mr-edit"><thead><tr>${o.num ? '<th>#</th>' : ''}${cols.map(c => `<th>${esc(c.l)}</th>`).join('')}<th></th></tr></thead><tbody>
+    ${idx.map(({ r, i }) => `<tr>${o.num ? `<td class="mr-dim mono">${esc(o.num(r, i))}</td>` : ''}${cols.map(c => `<td>${mrCell(`${key}.${i}.${c.k}`, c)}${c.sub ? `<small class="mr-dim">${esc(c.sub(r, i))}</small>` : ''}</td>`).join('')}<td><button class="ds-x" onclick="mrRow('${key}',${i})" aria-label="Delete ${esc(o.one || 'row')} ${i + 1}" title="Delete">×</button></td></tr>`).join('')
+      || `<tr><td colspan="${cols.length + 2}" class="mr-dim">Nothing here yet.</td></tr>`}
+    </tbody></table></div>
+    <div class="mr-acts"><button class="bf-btn" onclick="mrRow('${key}')">+ Add ${esc(o.one || 'a row')}</button>${clear}</div>`;
+}
+function mrRevert() { if (!MR.rec) return; MR.rec.data = dsShape(JSON.parse(MR.orig)); MR.rec.dirty = MR.key === 'upload'; MR.msg = null; mrDraw(); }
+function mrSave() {
+  const r = MR.rec; if (!r || !mrRights().save) return;
+  if (!/^LG-RD-\d{4,6}$/.test(dsTxt(r.data.client.ref).toUpperCase())) return mrSay('bad', 'Check the ref', ['Open it in Discovery and give it a ref like LG-RD-0001.']);
+  if (!r.data.consent.no_minors) return mrSay('bad', 'One box to tick first', ['Open it in Discovery and tick “No one under 18 is named in this form.” Minors are never recorded.']);
+  vtRequire(async () => {
+    const keep = DS.cur; DS.cur = r; DS.msg = null;
+    try { await dsSaveGo(r.status === 'mapped' ? 'ready' : (r.status || 'draft')); }
+    catch (e) { DS.msg = { kind: 'bad', head: 'Not saved', lines: [e.message || String(e)] }; }
+    finally { DS.cur = keep; }
+    MR.msg = DS.msg; DS.msg = null;
+    if (!r.dirty) { MR.orig = JSON.stringify(r.data); if (MR.key === 'upload') MR.key = r.id ? 'n:' + r.id : 'l:' + r.lid; }
+    mrDraw();
+  });
+}
+async function mrMakeFolder() {
+  const r = MR.rec; if (!r || !isExec()) return;
+  const keep = DS.cur; DS.cur = r; DS.msg = null;
+  await dsMakeMap();
+  for (let i = 0; i < 1200 && !DS.msg; i++) await new Promise(res => setTimeout(res, 100));
+  MR.msg = DS.msg; DS.msg = null; DS.cur = keep; DC.maps = null;
+  mrDraw();
+}
+async function mrOpenFolder() {
+  const id = MR.rec?.map_id; if (!id) return;
+  DC.mapId = id; if (trackerState?.mapId !== id) await loadWorkMap(id).catch(() => {});
+  dcGo('folders');
+}
+function mrToDiscovery() { if (!MR.rec) return; DS.cur = MR.rec; DS.msg = null; DC.tab = 'discovery'; setTermView('tracker'); }
+function mrSay(kind, head, lines) { MR.msg = { kind, head, lines: lines || [] }; mrDraw(); }
+
+// ── drawing ──
+async function renderMeterRoom() {
+  const panel = document.getElementById('term-panel'), tab = DC.tab;
+  panel.classList.add('dc-on');
+  panel.innerHTML = dcHeadHtml(tab) + '<div class="dc dc-body"><div class="dc-loading">Opening the meter room…</div></div>';
+  if (dsCan() && !DS.list) await dsLoad().catch(() => {});
+  if (!DC.maps) dcLoadMaps().then(() => { if (mrOn()) { panel.querySelector(':scope > .dc-head')?.remove(); panel.insertAdjacentHTML('afterbegin', dcHeadHtml(DC.tab)); } });
+  if (DC.tab !== tab || !mrOn()) return;
+  mrDraw();
+}
+const mrMsgHtml = () => MR.msg ? `<div class="bf-note ds-msg ${MR.msg.kind}" role="status"><b>${esc(MR.msg.head)}</b>${MR.msg.lines.map(l => `<p>${esc(l)}</p>`).join('')}<button class="ds-x" onclick="MR.msg=null;mrDraw()" aria-label="Close">×</button></div>` : '';
+function mrSaveHtml() {
+  const r = MR.rec; if (!r) return '';
+  const R = mrRights(), mock = r.data.example ? '<span class="mr-mock">MOCK</span>' : '';
+  if (!r.dirty) return `${mock}<span class="mr-can">${esc(R.note)}</span>`;
+  return R.save
+    ? `${mock}<span class="mr-can">${MR.key === 'upload' ? 'Read from the file, not saved yet.' : 'Changed, not saved.'}</span><button class="bf-btn solid" onclick="mrSave()">Save</button>${MR.key === 'upload' ? '' : '<button class="bf-btn" onclick="mrRevert()">Undo</button>'}`
+    : `${mock}<span class="mr-can">What-if: these changes are not saved.</span><button class="bf-btn" onclick="mrRevert()">Back to the saved numbers</button>`;
+}
+function mrSaveBar() { const el = document.getElementById('mr-save'); if (el) el.innerHTML = mrSaveHtml(); }
+function mrSrcHtml() {
+  const rows = DS.list || [];
+  const opts = `<option value="">${rows.length ? 'Choose a form…' : 'No forms yet: upload one, or try the sample'}</option>`
+    + rows.map(r => { const k = r.lid ? 'l:' + r.lid : 'n:' + r.id; return `<option value="${esc(k)}"${k === MR.key ? ' selected' : ''}>${esc(r.ref || 'No ref')} · ${esc(r.business || 'Untitled')} · ${esc(DS_ST[r.status] || r.status)}${r.example ? ' · mock' : ''}</option>`; }).join('')
+    + (MR.key === 'upload' ? `<option value="upload" selected>${esc(MR.rec?.data.client.ref || '')} · ${esc(MR.rec?.data.client.business || 'uploaded')} · not saved yet</option>` : '')
+    + `<option value="sample"${MR.key === 'sample' ? ' selected' : ''}>Sample bakery (MOCK)</option>`;
+  return `<div class="mr-src"><span class="mr-lbl">The file</span><select class="bw-in mr-pick" aria-label="The file this reads" onchange="mrOpen(this.value)">${opts}</select>
+    <label class="bf-btn">${MR.busy ? 'Reading…' : 'Upload the file'}<input type="file" hidden accept=".bixx,.json,application/json,.pdf,application/pdf" onchange="mrUpload(this)"></label>
+    ${MR.rec ? '<button class="bf-btn" onclick="mrToDiscovery()">Open the form</button>' : ''}
+    ${DS.locked ? `<button class="bf-btn" onclick="vtRequire(async()=>{await dsLoad();mrDraw();})">Unlock ${DS.locked} on this device</button>` : ''}
+    <span class="mr-save" id="mr-save">${mrSaveHtml()}</span></div>`;
+}
+function mrDraw() {
+  if (!mrOn()) return;
+  const body = document.querySelector('#term-panel .dc-body'); if (!body) return;
+  const n = mrStep(), st = MR_STEPS[n - 1];
+  if (MR.rec) mrEnsure(MR.rec.data);
+  const head = `<div class="mr-head"><div><small>Step ${n} of 7 · ${esc(st.g)}</small><h2>${esc(st.name)}</h2></div><p>“${esc(st.q)}”</p></div>`;
+  let inner;
+  if (!dsCan()) inner = `<div class="mr-empty">The steps read the discovery form, which Architects, Operators and the Executive Operator open. Your work is in <button class="bf-btn" onclick="dcGo('folders')">Folders</button>.</div>`;
+  else if (!MR.rec) inner = mrSrcHtml() + (n === 1
+    ? `<div class="mr-empty"><b>Upload the file to start.</b><br>The discovery form (LG-RD/1 .json), a .bixx that carries it, or its printed PDF. The OS reads it, fills Steps 1 to 7 from it, and its fix order becomes the folder’s steps.</div>`
+    : `<div class="mr-empty">Choose or upload the file in Step 1, and Step ${n} fills in from it.</div>`);
+  else inner = mrSrcHtml() + [mrS1, mrS2, mrS3, mrS4, mrS5, mrS6, mrS7][n - 1]();
+  body.innerHTML = `<div class="mr">${vtPanelHtml()}${mrMsgHtml()}${head}${inner}</div>`;
+  mrPaint();
+  const id = MR.rec?.map_id;
+  if (id && trackerState?.mapId !== id && !MR.mapLoading) { MR.mapLoading = true; loadWorkMap(id).catch(() => {}).finally(() => { MR.mapLoading = false; if (mrOn()) mrPaint(); }); }
+}
+// Only the numbers and meters redraw while a dial moves or a number changes, so inputs keep their place.
+const MRL = {};
+function mrPaint() { if (!MR.rec) return; document.querySelectorAll('#term-panel [data-mrl]').forEach(el => { el.innerHTML = MRL[el.dataset.mrl](); }); }
+const MR_FMT = { x: v => dsX(v), s: v => v + ' s', h: v => v + ' h' };
+const mrSlider = (id, label, min, max, step, val, fmt, set) => `<div class="mr-ctl"><label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" oninput="${set};this.nextElementSibling.textContent=MR_FMT.${fmt}(+this.value);mrPaint()"><output>${MR_FMT[fmt](val)}</output></div>`;
+
+// Step 1 · Readiness Decomposition
+MRL.s1t = () => {
+  const d = mrD(), C = dsCalc(d), b = mrBreak(d), plan = mrSplit(dsSteps(d).steps), sp = d.spof.filter(r => dsTxt(r.what)).length;
+  return mrTile('Breaks first at', b ? dsX(b.x) : '—', b ? `${esc(b.name)}${MR.after ? ', after the fixes' : ''}` : 'needs the overload lines', b && b.x < 1.25 ? 'warn' : '')
+    + mrTile('Single points of failure', sp, `${C.noBackup.length} of ${C.named.length} tasks have no backup`, sp ? 'warn' : '')
+    + mrTile('Hours short at peak', dsNum(d.answer.short) != null ? mrFx(dsNum(d.answer.short)) + ' h' : '—', esc(dsTxt(d.answer.point)))
+    + mrTile('The work', `${C.logs} LOG`, plan.length ? `${dsSteps(d).steps.length} steps · ${plan.map(p => p.size[0]).join(' + ')}${plan.length > 1 ? ' (over 32)' : ''}` : 'no fix order yet');
+};
+MRL.s1m = () => {
+  const rows = mrLoad(mrD());
+  if (!rows.length) return '<p class="mr-note">Fill in “handles now” and “load today” on the overload lines below and the meter fills in.</p>';
+  const ov = rows.filter(r => r.u >= 1).sort((a, b) => b.u - a.u);
+  return `<div class="mr-bars">${rows.map(r => mrBar(r.name, `${mrFx(r.load)} of ${mrFx(r.cap)} ${esc(r.unit)}`, r.u)).join('')}</div>
+    <div class="mr-out">${ov.length ? `<b>Over capacity at ${dsX(MR.dem)}:</b> ${ov.map((r, i) => `${i + 1}. ${esc(r.name)}`).join(' · ')}${ov[0].sign ? `<br>First sign: ${esc(ov[0].sign)}` : ''}` : `<b>Holding at ${dsX(MR.dem)}.</b> Nothing is over capacity.`}</div>`;
+};
+MRL.s1f = () => {
+  const r = MR.rec, d = r.data, S = dsSteps(d).steps, plan = mrSplit(S), live = r.map_id && trackerState?.mapId === r.map_id ? (trackerState.leaves || []) : null;
+  const inB = code => plan.findIndex(b => b.steps.some(s => s.leaf_code === code)) + 1;
+  const stOf = s => live?.find(l => l.task === s.task)?.status;
+  let top;
+  if (d.example) top = '<p class="mr-can"><span class="mr-mock">MOCK</span> What the folder would hold. The sample never becomes a real folder.</p>';
+  else if (r.map_id) top = (live ? `<p class="mr-can"><b>${live.length} steps in the folder · ${S.length} in the file · ${live.length === S.length ? 'they match' : 'they do not match (the folder was changed after it was made)'}</b> · ${live.filter(l => l.status === 'delivered').length} complete</p>` : '<p class="mr-can">Reading the folder…</p>')
+    + '<button class="bf-btn" onclick="mrOpenFolder()">Open the folder</button>';
+  else if (isExec()) top = `<p class="mr-can">No folder yet. Making it turns the fix order into these steps.${r.id && !r.dirty ? '' : ' Save the form first.'}</p><button class="bf-btn solid" onclick="mrMakeFolder()"${r.id && !r.dirty ? '' : ' disabled'}>Make the folder</button>`;
+  else top = '<p class="mr-can">No folder yet. The Executive Operator makes it from this form.</p>';
+  return top + `<div class="mr-list">${S.map(s => { const st = stOf(s); return `<div class="mr-row"><b>${esc(s.leaf_code)}</b><span>${esc(s.task)}<small>Done when: ${esc(s.done_criterion)}</small></span><span class="mr-r">${s.logs} LOG<small>Blitz ${inB(s.leaf_code)}${st ? ' · ' + esc(st) : ''}</small></span></div>`; }).join('') || '<p class="mr-note">No fix order in this file yet (section 8).</p>'}</div>
+    ${plan.length ? `<p class="mr-note">${plan.map((b, i) => `Blitz ${i + 1}: ${b.size[0]}, ${b.log} of ${b.size[1]} LOG`).join(' · ')}. Hours are LOGs, plus 1 LOG for the review with the client. Only the Executive Operator declares a Blitz.</p>` : ''}`;
+};
+const MR_FIX_COLS = () => [{ k: 'fix', l: 'Fix (the step)', w: '200px' }, { k: 'check', l: 'Done when', w: '200px' }, { k: 'owner', l: 'Owner' },
+  { k: 'hours', l: 'Hours (LOG)', t: 'num', step: .5 }, { k: 'days', l: 'Days to complete', t: 'num', ph: 'worked out', min: .5, step: .5 }, { k: 'due', l: 'Due', t: 'date' },
+  { k: 'waits', l: 'Waits on', ph: 'nothing' }, { k: 'tier', l: 'Level', t: 'sel', o: DS_TIERS.map(t => [t, t[0].toUpperCase() + t.slice(1)]) }];
+function mrS1() {
+  return `<div class="mr-tiles" data-mrl="s1t"></div>
+    <div class="mr-grid">
+      <div class="mr-card"><h4>Load against capacity <em>push demand up and watch where it gives first</em></h4>
+        ${mrSlider('mr-dem', 'Demand', 1, 3, .05, MR.dem, 'x', 'MR.dem=+this.value')}
+        <div class="ds-mode mr-mode" role="group" aria-label="Today or after the fixes"><button class="${MR.after ? '' : 'on'}" onclick="MR.after=false;mrDraw()">Today</button><button class="${MR.after ? 'on' : ''}" onclick="MR.after=true;mrDraw()">After the fixes</button></div>
+        ${mrKey('Has room', 'Near the limit (75%)', 'Over capacity', '| = capacity')}
+        <div data-mrl="s1m"></div></div>
+      <div class="mr-card"><h4>The folder <em>one step per fix, in the fix order</em></h4><div data-mrl="s1f"></div></div>
+    </div>
+    <div class="mr-card"><h4>The fix order: the folder’s steps <em>section 8 · days to complete and due dates plan Step 3</em></h4>
+      ${mrTable('fixes', MR_FIX_COLS(), { num: (r, i) => i + 1, one: 'a fix', what: 'fixes' })}
+      <p class="mr-note">Days to complete: how long the step has. Left blank, it is worked out from the hours and what the owner gives a day (Step 3). “Waits on” names other fixes by number, like “fix 1”.</p></div>
+    <div class="mr-card"><h4>Overload lines <em>section 6 · every meter follows these</em></h4>
+      ${mrTable('over', [{ k: 'step', l: 'Step' }, { k: 'unit', l: 'Unit' }, { k: 'now', l: 'Handles now', t: 'num' }, { k: 'load', l: 'Load today', t: 'num' }, { k: 'after', l: 'After the fix', t: 'num' }, { k: 'sign', l: 'First sign', w: '180px' }], { one: 'a line', what: 'overload lines' })}
+      <p class="mr-note">Breaks first = the lowest “handles now ÷ load today”. Each bar = load today × demand ÷ capacity.</p></div>
+    <div class="mr-grid">
+      <div class="mr-card"><h4>Weak points <em>section 7</em></h4>
+        ${mrTable('weak', [{ k: 'point', l: 'Weak point' }, { k: 'kind', l: 'Kind' }, { k: 'bad', l: 'How bad', t: 'sel', o: [['High', 'High'], ['Medium', 'Medium'], ['Low', 'Low']] }, { k: 'fix', l: 'Fix' }], { one: 'a weak point', what: 'weak points' })}</div>
+      <div class="mr-card"><h4>The answer <em>section 3 · where it breaks first</em></h4>
+        <div class="mr-form"><label><span>Breaks first at</span>${mrCell('answer.point', { l: 'Breaks first at' })}</label>
+          <label><span>What happens</span>${mrCell('answer.what', { l: 'What happens', t: 'area' })}</label>
+          <label><span>Hours short a week at peak</span>${mrNum('answer.short', { l: 'Hours short' })}</label></div></div>
+    </div>`;
+}
+
+// Step 2 · Market and Supply Readiness
+const mrSupply = () => mrD().meter.supply.map((s, i) => ({ s, i })).filter(x => dsTxt(x.s.name));
+function mrSup(s) { const on = dsNum(s.onHand), use = dsNum(s.perDay), lead = dsNum(s.lead) ?? 0; if (on == null || !use) return null; const u = use * MR.dem, trig = u * (lead + 1); return { on, u, lead, trig, out: on / u, act: (on - trig) / u }; }
+MRL.s2t = () => {
+  const L = mrSupply().map(x => ({ ...x, m: mrSup(x.s) })), ok = L.filter(x => x.m), soon = [...ok].sort((a, b) => a.m.act - b.m.act)[0], dry = [...ok].sort((a, b) => a.m.out - b.m.out)[0];
+  const one = L.filter(x => /single point of failure/i.test(x.s.from)).length;
+  return mrTile('Outside inputs', L.length, L.map(x => esc(x.s.name)).join(', ') || 'none named in the file')
+    + mrTile('On one source', one, one ? 'no second supplier yet' : '', one ? 'warn' : '')
+    + mrTile('First reorder', soon ? (soon.m.act <= 0 ? 'Today' : 'Day ' + Math.floor(soon.m.act)) : '—', soon ? esc(soon.s.name) : 'needs stock numbers', soon && soon.m.act <= 3 ? 'warn' : '')
+    + mrTile('First to run out', dry ? 'Day ' + Math.floor(dry.m.out) : '—', dry ? `${esc(dry.s.name)} at ${dsX(MR.dem)} demand` : '');
+};
+MRL.s2c = () => {
+  const x = mrSupply()[MR.ms] || mrSupply()[0]; if (!x) return '';
+  const m = mrSup(x.s), unit = esc(dsTxt(x.s.unit) || 'units');
+  if (!m) return `<p class="mr-note">Fill in what is on hand, what is used a day and how many days a delivery takes for ${esc(x.s.name)}, and the reorder day is worked out here.</p>`;
+  const X = d => 40 + d / 30 * 290, Y = v => 150 - v / Math.max(m.on, 1) * 128, end = Math.min(m.out, 30);
+  return `<svg class="mr-svg" viewBox="0 0 340 172" role="img" aria-label="${esc(x.s.name)} on hand over 30 days">
+    <line x1="40" y1="150" x2="330" y2="150"/><line x1="40" y1="18" x2="40" y2="150"/>
+    ${[0, 10, 20, 30].map(d => `<text x="${X(d)}" y="166" text-anchor="${d === 30 ? 'end' : 'middle'}">Day ${d}</text>`).join('')}
+    <text x="36" y="${Y(m.on) + 4}" text-anchor="end">${mrFx(m.on, 0)}</text><text x="36" y="154" text-anchor="end">0</text>
+    <line class="trig" x1="40" x2="330" y1="${Y(m.trig)}" y2="${Y(m.trig)}"/><text class="trig" x="328" y="${Math.max(12, Y(m.trig) - 6)}" text-anchor="end">Reorder point · ${mrFx(m.trig)} ${unit}</text>
+    <polyline class="stock" points="${X(0)},${Y(m.on)} ${X(end)},${Y(Math.max(0, m.on - m.u * end))}"/>
+    ${m.act >= 0 && m.act <= 30 ? `<circle class="trig" cx="${X(m.act)}" cy="${Y(m.trig)}" r="5"/>` : ''}${m.out <= 30 ? `<circle cx="${X(m.out)}" cy="150" r="4"/>` : ''}</svg>
+    <div class="mr-out"><b>${m.act <= 0 ? 'Order today.' : `Order by day ${Math.floor(m.act)}.`}</b> At ${mrFx(m.u)} ${unit} a day it ${m.out <= 30 ? `runs out on day ${Math.floor(m.out)}` : 'lasts past day 30'}. A delivery takes ${mrFx(m.lead)} day${m.lead === 1 ? '' : 's'}.</div>`;
+};
+function mrS2() {
+  const L = mrSupply();
+  return `<div class="mr-tiles" data-mrl="s2t"></div>
+    <div class="mr-grid">
+      <div class="mr-card"><h4>Stock over the next 30 days <em>pick an input, then raise demand</em></h4>
+        ${L.length ? `<div class="ds-mode mr-mode" role="group" aria-label="Input">${L.map((x, j) => `<button class="${(MR.ms || 0) === j ? 'on' : ''}" onclick="MR.ms=${j};mrDraw()">${esc(x.s.name)}</button>`).join('')}</div>
+        ${mrSlider('mr-dem', 'Demand', 1, 3, .05, MR.dem, 'x', 'MR.dem=+this.value')}<div data-mrl="s2c"></div>` : '<p class="mr-note">The file names no outside inputs (a supplier, stock, fuel, parts). Add one on the right.</p>'}</div>
+      <div class="mr-card"><h4>Inputs <em>found in the file; the stock numbers are counted on site</em></h4>
+        ${mrTable('meter.supply', [{ k: 'name', l: 'Input', sub: r => r.from }, { k: 'unit', l: 'Unit', ph: 'units' }, { k: 'onHand', l: 'On hand', t: 'num' }, { k: 'perDay', l: 'Used a day', t: 'num' }, { k: 'lead', l: 'Delivery days', t: 'num' }], { one: 'an input', what: 'inputs', keep: r => dsTxt(r.name) || r.from === 'Added here' })}
+        <p class="mr-note">Reorder point = used a day × demand × (delivery days + 1 spare day). The discovery form does not ask for stock yet, so these numbers live in the form’s meter section.</p></div>
+    </div>`;
+}
+
+// Step 3 · Project Mapping: the fix order on days, inside the Blitz. A fix takes its "days to complete" when set, otherwise its hours ÷ what
+// its owner gives a day. One owner does one fix at a time. With a start date, days become dates and each due date is checked.
+const MR_ISO = /^\d{4}-\d{2}-\d{2}$/;
+const mrStart = () => { const t = dsTxt(mrD().meter.start); return MR_ISO.test(t) ? new Date(t + 'T12:00:00') : null; };
+const mrOnDay = n => { const s = mrStart(); if (!s) return 'day ' + n; const t = new Date(s); t.setDate(t.getDate() + n); return t.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+function mrPlan() {
+  const d = mrD(), fx = d.fixes.map((f, i) => ({ f, i })).filter(x => dsTxt(x.f.fix)), es = {}, ef = {}, busy = {}, info = {}, start = mrStart();
+  fx.forEach(({ f, i }) => {
+    const o = dsTxt(f.owner) || 'Unassigned', h = dsNum(f.hours) || 1, set = dsNum(f.days), worked = Math.max(1, Math.ceil(h / mrPerDay(o)));
+    const base = set ? Math.max(.5, set) : worked, dur = Math.ceil(base) + (MR.slip[i] || 0);
+    const dep = Math.max(0, ...(String(f.waits || '').match(/\d+/g) || []).map(n => +n - 1).filter(n => n !== i && ef[n] != null).map(n => ef[n]));
+    es[i] = Math.max(dep, busy[o] || 0); ef[i] = es[i] + dur; busy[o] = ef[i];
+    const dueDay = start && MR_ISO.test(dsTxt(f.due)) ? Math.round((new Date(dsTxt(f.due) + 'T12:00:00') - start) / 864e5) : null;
+    info[i] = { o, h, set: !!set, dur, need: h / Math.ceil(base), gives: mrPerDay(o), late: dueDay != null && ef[i] - 1 > dueDay ? ef[i] - 1 - dueDay : 0, dueDay };
+  });
+  const end = Math.max(0, ...Object.values(ef)), crit = new Set();
+  const mark = i => { if (crit.has(i)) return; crit.add(i); const f = d.fixes[i], o = dsTxt(f.owner) || 'Unassigned';
+    (String(f.waits || '').match(/\d+/g) || []).map(n => +n - 1).forEach(n => { if (ef[n] === es[i]) mark(n); });
+    fx.forEach(x => { if (x.i < i && (dsTxt(x.f.owner) || 'Unassigned') === o && ef[x.i] === es[i]) mark(x.i); }); };
+  fx.forEach(({ i }) => { if (ef[i] === end) mark(i); });
+  return { fx, es, ef, end, crit, info, days: dsNum(d.meter.blitzDays) || 14 };
+}
+MRL.s3t = () => { const P = mrPlan(), late = P.fx.filter(x => P.info[x.i].late).length, tight = P.fx.filter(x => P.info[x.i].set && P.info[x.i].need > P.info[x.i].gives).length;
+  return mrTile('Finish', P.end ? mrOnDay(P.end - 1) : '—', `${P.end} day${P.end === 1 ? '' : 's'} · the Blitz runs ${P.days}`, P.end > P.days ? 'warn' : 'ok')
+    + mrTile('Late against due dates', late, mrStart() ? (late ? 'fixes finish after their due date' : 'every due date is met') : 'set a start date to check due dates', late ? 'warn' : '')
+    + mrTile('Too tight', tight, 'days set shorter than the owner’s hours allow', tight ? 'warn' : '')
+    + mrTile('On the critical path', P.crit.size, 'a slip here moves the finish'); };
+MRL.s3g = () => {
+  const P = mrPlan(), W = Math.max(P.days, P.end) + 1, pc = v => v / W * 100;
+  return `<div class="mr-gantt">${P.fx.map(({ f, i }) => { const x = P.info[i];
+    return `<button class="mr-g${P.crit.has(i) ? ' crit' : ''}" onclick="mrSlip(${i})" aria-pressed="${!!MR.slip[i]}"><span>${i + 1}. ${esc(dsTxt(f.fix))}<small>${esc(x.o)} · ${mrFx(x.h)} LOG · ${x.dur} day${x.dur === 1 ? '' : 's'}${x.set ? '' : ' (worked out)'}${x.late ? ` · <b class="mr-late">${x.late} day${x.late === 1 ? '' : 's'} late</b>` : ''}${x.set && x.need > x.gives ? ` · <b class="mr-late">needs ${mrFx(x.need)} h a day</b>` : ''}</small></span>
+      <span class="mr-gt"><i class="mr-gb" style="left:${pc(P.es[i])}%;width:${pc(P.ef[i] - P.es[i] - (MR.slip[i] || 0))}%"></i>${MR.slip[i] ? `<i class="mr-gs" style="left:${pc(P.ef[i] - MR.slip[i])}%;width:${pc(MR.slip[i])}%"></i>` : ''}${x.dueDay != null && x.dueDay >= 0 && x.dueDay < W ? `<i class="mr-gd" style="left:${pc(x.dueDay + 1)}%" title="Due"></i>` : ''}<i class="mr-ge" style="left:${pc(P.days)}%"></i></span></button>`; }).join('')}
+    <div class="mr-g mr-axis"><span></span><span class="mr-gt">${[0, 7, 14, 21, 28].filter(v => v < W).map(v => `<em style="left:${pc(v)}%">${mrStart() ? mrOnDay(v).replace(/^\w+, /, '') : 'Day ' + v}</em>`).join('')}</span></div></div>
+    <div class="mr-out"><b>${!P.fx.length ? 'No fixes to place yet.' : P.end > P.days ? `Finishes ${mrStart() ? 'on ' + mrOnDay(P.end - 1) : 'on day ' + P.end}: ${P.end - P.days} day${P.end - P.days === 1 ? '' : 's'} past the Blitz.` : `Finishes ${mrStart() ? 'on ' + mrOnDay(P.end - 1) : 'on day ' + P.end}, inside the ${P.days}-day Blitz.`}</b> ${esc(MR.out3 || 'Tap a fix to make it slip two days.')}</div>`;
+};
+function mrSlip(i) { const before = mrPlan().end; MR.slip[i] = MR.slip[i] ? 0 : 2; const after = mrPlan().end, f = dsTxt(mrD().fixes[i].fix);
+  MR.out3 = !MR.slip[i] ? '' : after > before ? `“${f}” is on the critical path, so the finish moved ${after - before} days.` : `“${f}” had room, so the finish held.`; mrPaint(); }
+function mrS3() {
+  const d = mrD(), owners = mrOwners(d), ex = isExec() ? '' : 'Only the Executive Operator sets the Blitz';
+  return `<div class="mr-tiles" data-mrl="s3t"></div>
+    <div class="mr-grid">
+      <div class="mr-card"><h4>The fix order on days <em>tap a fix to make it slip two days</em></h4>
+        <div class="mr-key"><span><i class="over"></i>Critical path</span><span><i class="room"></i>Has slack</span><span><i class="slip"></i>Slipped</span><span><i class="due"></i>Due date</span><span>| = end of the Blitz</span></div>
+        <div data-mrl="s3g"></div></div>
+      <div class="mr-card"><h4>The Blitz <em>start, length, and what each owner gives a day</em></h4>
+        <div class="mr-form"><label><span>Starts on</span>${mrCell('meter.start', { l: 'Blitz start', t: 'date', off: ex })}</label>
+          <label><span>Length (days, up to 14)</span>${mrNum('meter.blitzDays', { l: 'Blitz length', ph: '14', min: 1, off: ex })}</label></div>
+        <div class="ds-tw" style="margin-top:10px"><table class="mr-t"><thead><tr><th>Owner</th><th>Hours a day</th><th>Their fixes</th></tr></thead><tbody>
+        ${owners.map(o => `<tr><td>${esc(o)}</td><td>${mrNum(`meter.people.${mrPi(o)}.perDay`, { l: 'Hours a day', ph: '4', min: .5 })}</td><td class="mr-dim">${d.fixes.map((f, i) => dsTxt(f.owner) === o && dsTxt(f.fix) ? i + 1 : null).filter(Boolean).join(', ')}</td></tr>`).join('') || '<tr><td colspan="3" class="mr-dim">Give the fixes owners below.</td></tr>'}
+        </tbody></table></div>
+        <p class="mr-note">Days are calendar days. A fix without its own “days to complete” takes its hours ÷ the owner’s hours a day (4 unless set).</p></div>
+    </div>
+    <div class="mr-card"><h4>Timing of each fix <em>the same fixes as Step 1</em></h4>
+      ${mrTable('fixes', [{ k: 'fix', l: 'Fix', w: '200px' }, { k: 'owner', l: 'Owner' }, { k: 'hours', l: 'Hours (LOG)', t: 'num', step: .5 }, { k: 'days', l: 'Days to complete', t: 'num', ph: 'worked out', min: .5, step: .5 }, { k: 'due', l: 'Due', t: 'date' }, { k: 'waits', l: 'Waits on', ph: 'nothing' }], { num: (r, i) => i + 1, one: 'a fix', what: 'fixes' })}</div>`;
+}
+
+// Step 4 · Continuity and Communications: take one person out
+function mrCut(who) {
+  const d = mrD(), C = dsCalc(d), stop = new Set(), cover = new Set();
+  C.named.forEach(t => { if (who && dsTxt(t.who) === who) (/^y/i.test(dsTxt(t.backup)) ? cover : stop).add(t.id); });
+  const cas = new Set(); stop.forEach(id => C.downstream(id).forEach(x => { if (!stop.has(x)) cas.add(x); }));
+  return { C, stop, cas, cover };
+}
+MRL.s4t = () => {
+  const d = mrD(), P = mrPeople(d), res = P.map(p => { const c = mrCut(p); return [p, c.stop.size + c.cas.size]; }).sort((a, b) => b[1] - a[1]), n = dsCalc(d).named.length;
+  return mrTile('People in the file', P.length) + mrTile('Most one absence stops', res[0] ? `${res[0][1]} of ${n}` : '—', res[0] ? esc(res[0][0]) : '', res[0]?.[1] > n / 2 ? 'warn' : '')
+    + mrTile('Fully covered', res.filter(r => r[1] === 0).length, 'nothing stops without them') + mrTile('Single points of failure', d.spof.filter(r => dsTxt(r.what)).length, 'named in the form');
+};
+MRL.s4m = () => {
+  const { C, stop, cas, cover } = mrCut(MR.out), tiers = [];
+  C.named.forEach(t => { (tiers[C.depth[t.id] || 0] = tiers[C.depth[t.id] || 0] || []).push(t); });
+  const n = stop.size + cas.size;
+  return `<div class="ds-tiers">${tiers.map((ts, i) => `<div class="ds-tier"><small>${i ? 'Then' : 'Start'}</small>${(ts || []).map(t => `<span class="ds-node${stop.has(t.id) ? ' out' : cas.has(t.id) ? ' hit' : cover.has(t.id) ? ' cov' : ''}${/^y/i.test(dsTxt(t.backup)) ? '' : ' nb'}"><b>${esc(t.id)}</b>${esc(t.name)}<small>${esc(t.who)}</small></span>`).join('')}</div>`).join('')}</div>
+    <div class="mr-out">${MR.out ? (n ? `<b>${esc(MR.out)} out: ${n} of ${C.named.length} tasks stop.</b> ${stop.size} directly, ${cas.size} because they wait on one of those.${cover.size ? ` ${cover.size} covered by a backup.` : ''}` : `<b>${esc(MR.out)} out: nothing stops.</b> Every task of theirs has a backup.`) : '<b>Pick someone to take out.</b> Tasks run left to right by what they wait on; a red edge means no backup.'}</div>`;
+};
+function mrS4() {
+  const d = mrD();
+  return `<div class="mr-tiles" data-mrl="s4t"></div>
+    <div class="mr-grid">
+      <div class="mr-card"><h4>Take one person out <em>from “who”, “waits on” and “backup”</em></h4>
+        <div class="mr-ctl"><label for="mr-out">Out today</label><select id="mr-out" class="bw-in" onchange="MR.out=this.value;mrPaint()"><option value="">Nobody</option>${mrPeople(d).map(p => `<option${MR.out === p ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select><span></span></div>
+        <div data-mrl="s4m"></div></div>
+      <div class="mr-card"><h4>Who to call first <em>backups named on the tasks</em></h4>
+        <div class="mr-list">${dsCalc(d).named.filter(t => /^y/i.test(dsTxt(t.backup))).map(t => `<div class="mr-row"><b>${esc(t.id)}</b><span>${esc(t.name)}<small>${esc(t.who)} has a backup</small></span><span></span></div>`).join('') || '<p class="mr-note">No task has a backup named.</p>'}</div></div>
+    </div>
+    <div class="mr-card"><h4>Single points of failure <em>section 5</em></h4>
+      ${mrTable('spof', [{ k: 'what', l: 'Who or what' }, { k: 'why', l: 'Why it is single', w: '180px' }, { k: 'gone', l: 'If it is gone', w: '180px' }, { k: 'fix', l: 'Fix' }], { num: (r, i) => i + 1, one: 'a single point of failure', what: 'single points of failure' })}</div>
+    <div class="mr-card"><h4>Their tasks <em>section 4 · the map above follows “waits on” and “backup”</em></h4>
+      ${mrTable('tasks', [{ k: 'id', l: 'ID', w: '48px' }, { k: 'name', l: 'Task', w: '180px' }, { k: 'who', l: 'Who' }, { k: 'waits', l: 'Waits on (IDs)', ph: 'nothing' }, { k: 'hours', l: 'Hours a week', t: 'num' }, { k: 'backup', l: 'Backup', t: 'sel', o: [['yes', 'yes'], ['no', 'no']] }], { one: 'a task', what: 'tasks' })}</div>`;
+}
+
+// Step 5 · Talent Management
+MRL.s5t = () => { const C = dsCalc(mrD()), n = C.named.length, nb = C.noBackup.length; return mrTile('Tasks with a backup', n ? Math.round((n - nb) / n * 100) + '%' : '—', `${n - nb} of ${n}`, nb ? 'warn' : 'ok') + mrTile('Tasks on one person', nb) + mrTile('Hours of work a week', mrFx(C.hours) + ' h') + mrTile('People', mrPeople(mrD()).length); };
+MRL.s5b = () => { const d = mrD(); return `<div class="mr-bars">${mrPeople(d).map(p => { const ts = d.tasks.filter(t => dsTxt(t.who) === p && dsTxt(t.name)), h = ts.reduce((a, t) => a + (dsNum(t.hours) || 0), 0), alone = ts.filter(t => !/^y/i.test(dsTxt(t.backup))).length;
+  return mrBar(p, `${mrFx(h)} of ${mrWeek(p)} h a week${alone ? ` · ${alone} alone` : ''}`, h / mrWeek(p)); }).join('')}</div>`; };
+function mrS5() {
+  const d = mrD(), P = mrPeople(d);
+  return `<div class="mr-tiles" data-mrl="s5t"></div>
+    <div class="mr-grid">
+      <div class="mr-card"><h4>Hours against each person’s week <em>from “who” and “hours a week”</em></h4>
+        ${mrKey('Has room', 'Near the limit', 'Over their week', '| = their week')}<div data-mrl="s5b"></div></div>
+      <div class="mr-card"><h4>Each person’s week <em>40 hours unless set</em></h4>
+        <div class="ds-tw"><table class="mr-t"><thead><tr><th>Person</th><th>Hours in their week</th><th>Hours a day on fixes</th></tr></thead><tbody>${P.map(p => `<tr><td>${esc(p)}</td><td>${mrNum(`meter.people.${mrPi(p)}.week`, { l: 'Hours in their week', ph: '40', min: 1 })}</td><td>${mrNum(`meter.people.${mrPi(p)}.perDay`, { l: 'Hours a day on fixes', ph: '4', min: .5 })}</td></tr>`).join('') || '<tr><td colspan="3" class="mr-dim">Add tasks with a “who” below.</td></tr>'}</tbody></table></div>
+        <p class="mr-note">People come from the tasks: rename or remove them there.</p></div>
+    </div>
+    <div class="mr-card"><h4>Roster <em>section 4 · change a backup and Step 4 follows</em></h4>
+      ${mrTable('tasks', [{ k: 'id', l: 'ID', w: '48px' }, { k: 'name', l: 'Task', w: '180px' }, { k: 'who', l: 'Who' }, { k: 'waits', l: 'Waits on (IDs)', ph: 'nothing' }, { k: 'hours', l: 'Hours a week', t: 'num' }, { k: 'backup', l: 'Backup', t: 'sel', o: [['yes', 'yes'], ['no', 'no']] }], { one: 'a task', what: 'tasks' })}</div>`;
+}
+
+// Step 6 · Brand and Voice: the client's own words, read in a hurry
+const mrTexts = () => { const d = mrD(); return [['How they describe the operation', 'client.operation'], ['What happens when it breaks', 'answer.what'],
+  ...d.intents.map((r, i) => [`What they intend (${i + 1})`, `intents.${i}.what`]),
+  ...d.spof.map((s, i) => [`If ${dsTxt(s.what) || 'it'} is gone`, `spof.${i}.gone`]),
+  ...d.fixes.map((f, i) => [`Done when (fix ${i + 1})`, `fixes.${i}.check`])].map(([a, p]) => [a, dsTxt(mrV(p)), p]).filter(x => x[1]); };
+const mrWords = t => t.split(/\s+/).filter(Boolean);
+MRL.s6t = () => { const L = mrTexts(), all = L.map(x => x[1]).join(' '), sents = all.split(/[.?!]+\s*/).filter(s => s.trim()), cap = MR.sec * MR_WPM / 60, whole = L.filter(x => mrWords(x[1]).length <= cap).length;
+  return mrTile('Pieces of text', L.length, 'in the form') + mrTile('Words a sentence', sents.length ? mrFx(mrWords(all).length / sents.length) : '—', 'under 15 reads fast', sents.length && mrWords(all).length / sents.length > 15 ? 'warn' : '')
+    + mrTile(`Read whole in ${MR.sec} s`, `${whole} of ${L.length}`, `at ${MR_WPM} words a minute`, whole === L.length ? 'ok' : 'warn') + mrTile('Longest piece', Math.max(0, ...L.map(x => mrWords(x[1]).length)) + ' words'); };
+MRL.s6r = () => { const L = mrTexts(), x = L[Math.min(MR.read, L.length - 1)]; if (!x) return '<p class="mr-note">The form has no text to read yet.</p>';
+  const w = mrWords(x[1]), n = Math.min(w.length, Math.floor(MR.sec * MR_WPM / 60));
+  return `<div class="mr-read">${w.map((t, i) => `<span${i < n ? ' class="hl"' : ''}>${esc(t)}</span>`).join(' ')}</div><div class="mr-out"><b>${n} of ${w.length} words in ${MR.sec} seconds (${Math.round(n / w.length * 100)}%).</b> Highlighted: what a reader in a hurry takes in.</div>`; };
+function mrS6() {
+  const L = mrTexts(), cur = L[Math.min(MR.read, L.length - 1)];
+  return `<div class="mr-tiles" data-mrl="s6t"></div>
+    <div class="mr-grid">
+      <div class="mr-card"><h4>How much a reader in a hurry takes in <em>the client’s own words, from the form</em></h4>
+        <div class="mr-ctl"><label for="mr-txt">Text</label><select id="mr-txt" class="bw-in" onchange="MR.read=+this.value;mrDraw()">${L.map(([l], i) => `<option value="${i}"${MR.read === i ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select><span></span></div>
+        ${mrSlider('mr-sec', 'Seconds', 2, 15, 1, MR.sec, 's', 'MR.sec=+this.value')}
+        <div data-mrl="s6r"></div>
+        ${cur ? `<label class="mr-form" style="margin-top:12px"><span>Rewrite it here (it changes in the form)</span>${mrCell(cur[2], { l: cur[0], t: 'area' })}</label>` : ''}</div>
+      <div class="mr-card"><h4>Every piece <em>words, and whether it reads whole in ${MR.sec} seconds</em></h4>
+        <div class="mr-list">${L.map(([l, t], i) => { const n = mrWords(t).length; return `<div class="mr-row"><b>${i + 1}</b><span>${esc(l)}<small>${esc(t.length > 110 ? t.slice(0, 110) + '…' : t)}</small></span><span class="mr-r">${n} words<small>${n <= MR.sec * MR_WPM / 60 ? 'reads whole' : 'too long'}</small></span></div>`; }).join('')}</div>
+        <p class="mr-note">The step’s work: rewrite each piece so it reads whole in the time a busy person gives it.</p></div>
+    </div>
+    <div class="mr-card"><h4>What they intend to complete <em>section 2 · Proof measures against these</em></h4>
+      ${mrTable('intents', [{ k: 'what', l: 'What', w: '220px' }, { k: 'by', l: 'By when' }, { k: 'done', l: 'How they will know it is complete', w: '220px' }], { num: (r, i) => i + 1, one: 'an intention', what: 'intentions' })}</div>`;
+}
+
+// Step 7 · Teaching and Training
+const mrLh = l => { const r = mrD().meter.lessons.find(x => x.k === l.k); return dsNum(r?.h) ?? l.h; };
+MRL.s7t = () => { const L = mrLessons(mrD()), h = L.reduce((a, l) => a + mrLh(l), 0), wk = Math.ceil(h / Math.max(MR.train, .5));
+  return mrTile('Lessons', L.length, 'from the form, plus any added') + mrTile('Teaching time', mrFx(h) + ' h') + mrTile(`At ${MR.train} h a week`, `${wk} week${wk === 1 ? '' : 's'}`, 'until the team runs it alone', wk > 6 ? 'warn' : 'ok') + mrTile('People to cross-train', dsCalc(mrD()).noBackup.length, 'tasks with no backup'); };
+function mrS7() {
+  const d = mrD(), L = mrLessons(d), idx = k => d.meter.lessons.findIndex(r => r.k === k), dropped = d.meter.lessons.filter(r => r.off === '1').length;
+  const clear = !L.length ? '' : MR.clear === 'meter.lessons'
+    ? `<span class="mr-can">Drop all ${L.length} lessons? Added ones are deleted.</span><button class="bf-btn" onclick="mrClear('meter.lessons')">Yes, clear them</button><button class="bf-btn" onclick="MR.clear='';mrDraw()">Keep them</button>`
+    : `<button class="bf-btn" onclick="MR.clear='meter.lessons';mrDraw()">Clear all</button>`;
+  return `<div class="mr-tiles" data-mrl="s7t"></div>
+    <div class="mr-grid">
+      <div class="mr-card"><h4>Lessons <em>one per check, single point of failure and task with no backup, and your own</em></h4>
+        <div class="ds-tw"><table class="mr-t mr-edit"><thead><tr><th>Lesson</th><th>For</th><th>Hours</th><th></th></tr></thead><tbody>
+        ${L.map(l => { const i = idx(l.k); return `<tr><td>${l.own ? mrCell(`meter.lessons.${i}.t`, { l: 'Lesson', ph: 'What to teach' }) : esc(l.t)}<small class="mr-dim">${esc(l.why)}</small></td><td>${l.own ? mrCell(`meter.lessons.${i}.who`, { l: 'For', ph: 'Who' }) : esc(l.who)}</td><td>${mrNum(`meter.lessons.${i}.h`, { l: 'Hours', ph: String(l.h), step: .5 })}</td><td><button class="ds-x" onclick="mrRow('meter.lessons',${i})" title="${l.own ? 'Delete' : 'Drop'}" aria-label="${l.own ? 'Delete' : 'Drop'} lesson">×</button></td></tr>`; }).join('') || '<tr><td colspan="4" class="mr-dim">No lessons.</td></tr>'}
+        </tbody></table></div>
+        <div class="mr-acts"><button class="bf-btn" onclick="mrRow('meter.lessons')">+ Add a lesson</button>${clear}${dropped ? `<button class="bf-btn" onclick="mrRestoreLessons()">Bring back ${dropped} dropped</button>` : ''}</div></div>
+      <div class="mr-card"><h4>Teaching hours a week <em>how long until the team reads the numbers alone</em></h4>
+        ${mrSlider('mr-tw', 'Hours a week', .5, 12, .5, MR.train, 'h', 'MR.train=+this.value')}
+        <p class="mr-note">Starting hours: 1 to read a check, 2 to sit beside someone, 4 to cover a single point of failure. Change them to fit.</p></div>
+    </div>`;
+}
+{ const _bf = bfRedraw; bfRedraw = function () { if (mrOn()) return mrDraw(); return _bf.apply(this, arguments); }; }
+// </meter-room>
+
+
 // ── DECOMPOSITION — one screen per job: its numbers, its map, its plan and its proof queue ──
 // Overview is drawn here. Steps, Maps and Places are the existing screens, shown under the same
 // header and tabs (see the wrappers below), so everything they do still works from one place.
-var DC = { tab: 'overview', mapId: null, maps: null, filter: 'All' };
-const DC_TABS = [['discovery', 'Discovery'], ['digest', 'Digest'], ['blitz', 'Blitz'], ['overview', 'Overview'], ['jobs', 'Jobs'], ['steps', 'Steps'], ['proof', 'Proof'], ['map', 'Maps'], ['folders', 'Folders'], ['ranks', 'Leaderboard'], ['places', 'Places'], ['agents', 'Agents']];
+var DC = { tab: 's1', mapId: null, maps: null, filter: 'All' };
+// Steps 1 to 7 (the meter room) are drawn before these. Overview and Jobs are no longer tabs: the meter room is the landing, and a
+// job is its folder (Folders). Both screens still open from their links.
+const DC_TABS = [['folders', 'Folders'], ['steps', 'Steps'], ['proof', 'Proof'], ['map', 'Maps'], ['places', 'Places'], ['discovery', 'Discovery'], ['digest', 'Digest'], ['agents', 'Agents']];
 const DC_ICO = {
   digest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M7 8h2M7 11h2M15 8h2M15 11h2"/></svg>',
   discovery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>',
@@ -18678,7 +19351,7 @@ function dcHeadHtml(tab) {
     <div class="dc-bar">
       <div class="dc-crumb">
         <span class="dc-logo">${DC_ICO.logo}</span>
-        <button class="dc-crumb-root" onclick="dcGo('overview')">Decomposition</button>
+        <button class="dc-crumb-root" onclick="dcGo(dcHome())">Bixxville Blitz</button>
         <span class="dc-crumb-sep">›</span>
         <select class="dc-pick" aria-label="Choose a job" onchange="dcPickMap(this.value)" ${maps.length ? '' : 'disabled'}>${opts}</select>
       </div>
@@ -18689,6 +19362,7 @@ function dcHeadHtml(tab) {
       </div>
     </div>
     <div class="dc-tabs">
+      ${dsCan() ? `<div class="dc-tabset mr-steps" role="tablist" aria-label="Blitz steps">${MR_STEPS.map(x => `<button role="tab" aria-selected="${tab === 's' + x.n}" class="${tab === 's' + x.n ? 'on' : ''}" title="${esc(x.name)}" onclick="dcGo('s${x.n}')"><b>Step ${x.n}</b>${tab === 's' + x.n ? `<span>${x.s}</span>` : ''}</button>`).join('')}</div>` : ''}
       <div class="dc-tabset">${DC_TABS.filter(([k]) => (k !== 'agents' || isExec()) && (k !== 'discovery' || dsCan()) && (k !== 'digest' || dsCan())).map(([k, l]) => `<button class="${k === tab ? 'on' : ''}" onclick="dcGo('${k}')">${DC_ICO[k]}${l}</button>`).join('')}</div>
       <span class="dc-range">Cycle ${cycleNumberForDate(new Date())} · ${left} day${left === 1 ? '' : 's'} left</span>
     </div>
@@ -19485,6 +20159,7 @@ function bfHtml() {
   const maps = DC.maps || [], src = bfSource(); BF.src = src;
   const hasServer = maps.length && src.live;
   const tools = `<div class="bf-tools"><button class="bf-btn solid" onclick="bwNew()">+ New contract</button>
+    <button class="bf-btn" onclick="dcGo('jobs')">Open jobs and escrow</button>
     <label class="bf-btn">Open a .bixx file<input type="file" accept=".bixx,application/json" hidden onchange="bfImport(this)"></label>
     ${VS.key ? '<button class="bf-btn" onclick="vtLockNow()">Lock now</button>' : ''}
     ${src.local ? `<button class="bf-btn" onclick="bwEdit()">${src.readOnly ? 'Re-check' : 'Edit'}</button><button class="bf-btn" onclick="bfExport()">Download .bixx</button>${isExec() && bsState(BL.items.find(x => x.id === src.id) || {}) !== 'sent' ? `<button class="bf-btn" onclick="bsHoldToggle('${esc(src.id)}')">${(BL.items.find(x => x.id === src.id) || {}).hold ? 'Allow sending' : 'Hold back from sync'}</button>` : ''}<button class="bf-btn" onclick="bfForget('${esc(src.id)}')">Remove from this device</button>`
@@ -19507,7 +20182,7 @@ function bfHtml() {
     return `<button class="bf-grp ${on ? 'on' : ''}" onclick="bfPickMap('${esc(x.id)}')" ${on ? 'aria-current="true"' : ''}>
       <b>${esc(x.goal || 'Untitled job')}</b><small>${esc(x.prepared_for || '')}</small>${on ? kp : ''}</button>`;
   }).join('');
-  const left = (localList ? `<h4>On this device</h4>${localList}` : '') + (serverList ? `<h4 style="margin-top:14px">Contracts</h4>${serverList}` : '');
+  const left = (localList ? `<h4>On this device</h4>${localList}` : '') + (serverList ? `<h4 style="margin-top:14px">Jobs</h4>${serverList}` : '');
   const rows = m.blocks.map(b => {
     const segs = b.leaves.map(l => `<i class="${l.status === 'delivered' ? 'ok' : l.status === 'in progress' ? 'act' : ''}" style="flex:${Math.max(1, l.logs)}" title="${esc(l.leaf_code)} · ${l.logs} LOG"></i>`).join('');
     return `<button class="bf-row ${b.index === BF.sel ? 'on' : ''}" onclick="bfSel(${b.index})" aria-pressed="${b.index === BF.sel}">
@@ -19599,24 +20274,23 @@ function bfDetail(b, m) {
 // ── Leaderboard — members ranked by Standing (SPEC 4). Shows what every signed-in member can already read in the
 // member list: standing, tier, LOGs, streak. Never Care data. The Executive Operator is not ranked.
 const RK = { sort: 'standing', q: '', flat: false };
-async function renderRanksPanel() {
-  const panel = document.getElementById('term-panel');
-  panel.classList.add('dc-on');
-  const on = () => document.getElementById('terminal-shell')?.dataset.view === 'tracker' && DC.tab === 'ranks';
-  // Never an empty page: show the last board this session at once (marked as updating), or the holding page.
-  panel.innerHTML = dcHeadHtml('ranks') + `<div class="dc dc-body">${RK.loadedAt ? rkHtml('updating') : rkHold()}</div>`;
+async function renderRanksPanel() { LB.view = 'board'; CL.tab = 'members'; setTermView('members'); }
+async function rkMount() {
+  const host = () => document.getElementById('rk-host');
+  if (!host()) return;
+  // Never an empty board: show the last one this session at once (marked as updating), or the holding page.
+  host().innerHTML = RK.loadedAt ? rkHtml('updating') : rkHold();
   const tm = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r({ error: { message: 'timeout' } }), ms))]);
   const [ops, net, lv, mp] = await Promise.all([tm(bfOps(true).then(d => ({ data: d }), e => ({ error: e })), 12000), tm(sb.rpc('network_members').then(r => r, e => ({ error: e })), 12000),
     tm(sb.from('work_leaves').select('map_id,assigned_to,claimed_by,status').neq('status', 'delivered').then(r => r, e => ({ error: e })), 12000),
-    tm(sb.from('work_maps').select('id,goal,prepared_for,mapped_by').then(r => r, e => ({ error: e })), 12000),
-    tm(dcLoadMaps().catch(() => {}), 12000)]);   // the header's job picker
-  if (!on()) return;
+    tm(sb.from('work_maps').select('id,goal,prepared_for,mapped_by').then(r => r, e => ({ error: e })), 12000)]);
+  if (!host()) return;
   const ok = !ops?.error && (ops?.data || []).length && !net?.error;
   if (!ok && RK.ops) BF.ops = RK.ops;   // a failed read must not wipe the last good board
   if (ok) RK.ops = BF.ops;
-  if (!ok && !RK.loadedAt) { panel.innerHTML = dcHeadHtml('ranks') + `<div class="dc dc-body">${rkHold('failed')}</div>`; return; }
+  if (!ok && !RK.loadedAt) { host().innerHTML = rkHold('failed'); return; }
   if (ok) { RK.net = net.data || []; RK.open = lv?.data || RK.open || []; RK.maps = mp?.data || RK.maps || []; RK.loadedAt = new Date(); }
-  panel.innerHTML = dcHeadHtml('ranks') + `<div class="dc dc-body">${rkHtml(ok ? '' : 'stale')}</div>`;
+  host().innerHTML = rkHtml(ok ? '' : 'stale');
 }
 
 // The holding page: everything the OS already knows without the network, laid out where the board will be.
@@ -19629,7 +20303,7 @@ function rkHold(state) {
     <span class="rkx-sts"><i></i><i></i><i></i><i></i></span><span class="rkx-who"><i style="width:24px;height:24px;border-radius:50%"></i><i style="width:90px"></i></span></div>`;
   return `<div class="rkx">
     <div class="rkx-note${state === 'failed' ? ' bad' : ''}">${state === 'failed'
-      ? `<b>Could not reach the network.</b> The board fills in when the connection is back. <button onclick="renderRanksPanel()">Try again</button>`
+      ? `<b>Could not reach the network.</b> The board fills in when the connection is back. <button onclick="rkMount()">Try again</button>`
       : `<span class="rkx-pulse"></span><b>Ranking the network…</b> reading members, jobs and steps.`}</div>
     <div class="rkx-hold">
       <div class="rkx-card"><small>Cycle</small><b>C${cyc.num}</b><span>Day ${cyc.day} of 28 · ${cyc.left + 1} day${cyc.left === 0 ? '' : 's'} left</span><span class="rkx-bar"><i style="width:${Math.round(cyc.day / 28 * 100)}%"></i></span></div>
@@ -19639,7 +20313,7 @@ function rkHold(state) {
     <div class="rkx-cols" aria-hidden="true"><span>#</span><span>Member ID</span><span>Job now</span><span>Cycle</span><span>Progress</span><span>Steps</span><span>Member</span></div>
     <div class="rkx-list" aria-hidden="true">${[0, 1, 2, 3, 4].map(ghost).join('')}</div></div>`;
 }
-function rkRedraw() { if (DC.tab !== 'ranks') return; const b = document.querySelector('#term-panel .dc-body'); if (b) b.innerHTML = rkHtml(); }
+function rkRedraw() { const b = document.getElementById('rk-host'); if (b) b.innerHTML = rkHtml(); }
 function rkSort(k) { RK.sort = k; rkRedraw(); }
 function rkFlat(v) { RK.flat = v; rkRedraw(); }
 function rkFind(v) { RK.q = v; const l = document.getElementById('rkx-lists'); if (l) l.innerHTML = rkLists(); }
@@ -19673,7 +20347,7 @@ function rkRows() {
   });
   return all;
 }
-const rkOrder = (a, b) => RK.sort === 'logs' ? b.logs - a.logs || a.rank - b.rank : RK.sort === 'active' ? b.wip - a.wip || b.done - a.done || a.rank - b.rank : a.rank - b.rank;
+const rkOrder = (a, b) => RK.sort === 'first' || RK.sort === 'last' ? nmCmp(a.peer_name, b.peer_name, RK.sort) || a.rank - b.rank : RK.sort === 'logs' ? b.logs - a.logs || a.rank - b.rank : RK.sort === 'active' ? b.wip - a.wip || b.done - a.done || a.rank - b.rank : a.rank - b.rank;
 function rkLine(o) {
   const me = o.id === operator?.id, cyc = getActiveCycle();
   const L = RK_LEVELS.find(l => l[0] === o.tierName), lo = L[1], hi = L[2];
@@ -19703,11 +20377,11 @@ function rkLists() {
 }
 function rkHtml(state) {
   const note = state === 'updating' ? `<div class="rkx-note"><span class="rkx-pulse"></span>Updating… showing the board from ${RK.loadedAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</div>`
-    : state === 'stale' ? `<div class="rkx-note bad">Could not refresh. This is the board from ${RK.loadedAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. <button onclick="renderRanksPanel()">Try again</button></div>` : '';
+    : state === 'stale' ? `<div class="rkx-note bad">Could not refresh. This is the board from ${RK.loadedAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. <button onclick="rkMount()">Try again</button></div>` : '';
   const seg = (k, t) => `<button class="${RK.sort === k ? 'on' : ''}" onclick="rkSort('${k}')">${t}</button>`;
   return `<div class="rkx">${note}<div class="rkx-bar0">
       <label class="rkx-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Find a member, ID or region" value="${esc(RK.q)}" oninput="rkFind(this.value)" aria-label="Find a member"></label>
-      <span class="rkx-seg" role="group" aria-label="Sort">${seg('standing', 'Standing')}${seg('logs', 'LOGs')}${seg('active', 'Active jobs')}</span>
+      <span class="rkx-seg" role="group" aria-label="Sort">${seg('standing', 'Standing')}${seg('logs', 'LOGs')}${seg('active', 'Active jobs')}${seg('first', 'First name')}${seg('last', 'Last name')}</span>
       <span class="rkx-seg" role="group" aria-label="View"><button class="${RK.flat ? '' : 'on'}" onclick="rkFlat(false)">By level</button><button class="${RK.flat ? 'on' : ''}" onclick="rkFlat(true)">One list</button></span>
     </div>
     <div class="rkx-cols" aria-hidden="true"><span>#</span><span>Member ID</span><span>Job now</span><span>Cycle</span><span>Progress</span><span>Steps</span><span>Member</span></div>
@@ -19717,11 +20391,12 @@ function rkHtml(state) {
 
 function renderDecomposition() {
   if (DC.tab === 'agents' && !isExec()) DC.tab = 'overview';
+  if (/^s[1-7]$/.test(DC.tab)) { if (!dsCan()) { DC.tab = 'folders'; return renderFoldersPanel(); } return renderMeterRoom(); }
   if (DC.tab === 'discovery') return renderDiscoveryPanel();
   if (DC.tab === 'digest') return renderDigestPanel();
   if (DC.tab === 'agents') return renderAgentsPanel();
   if (DC.tab === 'folders') return renderFoldersPanel();
-  if (DC.tab === 'ranks') return renderRanksPanel();
+  if (DC.tab === 'ranks') { DC.tab = 'folders'; LB.view = 'board'; return setTermView('members'); }   // the Leaderboard lives in Members now
   if (DC.tab === 'blitz') return renderBlitzPanel();
   if (DC.tab === 'jobs') return renderJobsPanel();
   if (DC.tab === 'proof') return renderProofPanel();
@@ -28917,7 +29592,63 @@ async function deliverLeafUI(leafId) {
 .dh-wc::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:var(--bz-neon);opacity:.9;pointer-events:none;z-index:2}
 .dash-mcard,.term-card{border-radius:12px !important}
 @media (max-width:767px){ .lb-main{grid-template-columns:20px 26px minmax(0,1fr) 12px} .lb-stats{display:none} .lb-board{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* ── Members: view switch and sort (8 Dec 2026). Quiet, sentence case: a soft track with the choice raised on it. ── */
+.lb-viewbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.lb-segv{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.lb-segv button{appearance:none;margin:0;border:0;border-radius:8px;padding:6px 14px;min-height:0;background:transparent;color:var(--term-dim);font:500 13px Inter,system-ui,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.lb-segv button:hover{color:var(--term-fg)}
+.lb-segv button.on{background:rgba(255,255,255,.1);color:var(--term-fg);box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.lb-sortctl{display:inline-flex;gap:6px;align-items:center}
+.lb-sel{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 4px 0 11px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font:500 12.5px Inter,system-ui,sans-serif;color:var(--term-dim)}
+.lb-sel select{appearance:auto;border:0 !important;background:transparent !important;color:var(--term-fg);font:500 12.5px Inter,system-ui,sans-serif !important;padding:0 4px !important;height:30px;min-height:0 !important;width:auto !important;box-shadow:none !important;cursor:pointer;letter-spacing:0 !important;text-transform:none !important}
+.lb-sel select option{background:#16171B;color:#EDEDEF}
+.lb-dir{appearance:none;margin:0;display:inline-flex;gap:6px;align-items:center;height:32px;min-height:0;padding:0 11px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--term-dim);font:500 12.5px Inter,system-ui,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;cursor:pointer}
+.lb-dir:hover{color:var(--term-fg)}.lb-dir svg{width:14px;height:14px}
+.lb-letter{position:sticky;top:0;z-index:1;margin:10px 0 4px;padding:2px 2px 4px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.04em;color:var(--term-dim);border-bottom:1px solid rgba(255,255,255,.07)}
+.lb-letter:first-child{margin-top:0}
+html.theme-light .lb-segv,html.theme-light .lb-sel,html.theme-light .lb-dir{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.08)}
+html.theme-light .lb-segv button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),inset 0 0 0 1px rgba(0,0,0,.06)}
+html.theme-light .lb-sel select option{background:#fff;color:#111215}
+html.theme-light .lb-letter{border-color:rgba(0,0,0,.08)}
+#rk-host{margin-top:2px}
 </style>
+<style id="plain-look">
+/* ==========================================================================
+   Plain look (8 Dec 2026). The Executive Operator: "everything doesnt have to be in branded colors as far as highlights.
+   some designs need to stay as close to regular as possible. i dont like the dark background on the bubles on certain
+   pages. please make it more uniform."
+   1. One surface for every card, pill and search box: the see-through card Members and Clients already use. The Blitz
+      pages (steps, folders, leaderboard) had solid near-black cards; they now match.
+   2. Selected tabs, pills and segments are lifted in plain grey and white, not filled with the brand gradient.
+   3. The gradient edges on tiles, cards and progress bars are gone. Brand color stays on page titles and the logo.
+   Loaded last; delete this one <style> block to undo it.
+   ========================================================================== */
+.dc{--dc-card:var(--g-row);--dc-card2:var(--g-row2);--dc-line:rgba(255,255,255,.09);--dc-line2:rgba(255,255,255,.16);--dc-solid:#172a31}
+html.theme-light .dc{--dc-card:var(--g-row);--dc-card2:var(--g-row2);--dc-line:rgba(20,18,14,.1);--dc-line2:rgba(20,18,14,.18);--dc-solid:#FFFFFF}
+/* things that float over other things keep a solid fill */
+.dc-results,.sd-side,.dc-stamp,.ap-wp::before,.ap-tl .dot{background:var(--dc-solid) !important}
+.lb-sel select option{background:var(--dc-solid,#172a31)}
+
+/* selected = lifted, plain */
+.lb-pill.on,.lg-f.on,.bf-seg2 button.on,.rkx-seg button.on,.sec-tabs button.on,.dc-tabset button.on,.cy-chip.on,.dash-tabs button.on,.ds-mode button.on{
+  background:var(--g-chip-hi) !important;color:var(--term-fg) !important;border-color:transparent !important;font-weight:600;
+  box-shadow:0 1px 2px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.09) !important}
+.sec-tabs button.on svg{color:currentColor}
+html.theme-light .lb-pill.on,html.theme-light .lg-f.on,html.theme-light .bf-seg2 button.on,html.theme-light .rkx-seg button.on,html.theme-light .sec-tabs button.on,
+html.theme-light .dc-tabset button.on,html.theme-light .cy-chip.on,html.theme-light .dash-tabs button.on,html.theme-light .ds-mode button.on{
+  background:#FFFFFF !important;box-shadow:0 1px 2px rgba(0,0,0,.12),inset 0 0 0 1px rgba(20,18,14,.08) !important}
+.rkx-seg{background:var(--g-row2) !important;border-color:var(--dc-line) !important}
+
+/* no gradient edges */
+.lb-tile::after,.lb-fact::after,.dc-kpi::before,.ap-kpi::before,.bf-tile::before,.tx-card::before,.vz-tile::before,.cy-terms>div::before,.dh-wc::before{display:none !important}
+.lb-row::before{width:3px;background:var(--c)}
+.lb-row.open{border-color:var(--dc-line2,rgba(255,255,255,.16))}
+.bf-row.on{border-color:var(--dc-line2) !important;box-shadow:inset 2px 0 0 var(--term-fg)}
+.lb-rk.r1,.lb-rk.r2,.lb-rk.r3,.rkx-row.top .rkx-rank{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--term-fg);-webkit-text-fill-color:currentColor}
+.bz-bar i,.prog-fill,.progress-fill,.dc-prog i,.hud-bar-fill,.vz-bar i,.gm-bar i,.tk-bar i,.rkx-bar i{background:var(--term-fg) !important;opacity:.72}
+</style>
+
 <style id="pw-look">
 /* Members and Clients lines: money in green, compact figures, and the personal/network prompt */
 /* money is green: the OS's own done-green (--green here is the mist accent, not a green) */

@@ -12719,6 +12719,7 @@ function ensureDashHome() {
       <div class="dh-act">${dhSvg('plus')}<button type="button" onclick="dhPop('add', this)">Add</button></div>
       <div class="dh-act">${dhSvg('share')}<button type="button" onclick="dhPop('share', this)">Share</button></div>
     </div>
+    <div class="dh-brk" id="dh-brk"></div>
     <button type="button" class="dh-link" id="dh-tools-btn" onclick="dhTools()">Wallet tools</button>
     <div class="dash-card dash-bal dh-tools" id="dash-bal" hidden></div>
     <div class="dh-dec" id="dh-dec"></div>
@@ -12870,6 +12871,7 @@ function dhGo(i) {
   if (!n) return;
   DH.idx = Math.max(0, Math.min(n - 1, i));
   dhLayout();
+  dhBreakdown();
   if (dhEl('dash-bal') && !dhEl('dash-bal').hidden) renderDashBalance();
 }
 function dhBindWheel(st) {
@@ -12909,6 +12911,41 @@ async function dhBalances(force) {
   }));
   DH.balAt = Date.now();
   spin(false);
+  dhBreakdown();
+}
+// Where the balance is: every coin and token the wheel's total is made of, with its network, amount, price and value.
+// Uses the same read and the same sum (netTotals) as the wheel, so the total here is always the wheel's figure.
+async function dhBreakdown() {
+  const el = dhEl('dh-brk'), w = DH.wallets[DH.idx];
+  if (!el) return;
+  if (!w) { el.innerHTML = ''; return; }
+  const k = w.addr.toLowerCase(), seq = DH.brkSeq = (DH.brkSeq || 0) + 1;
+  if (el.dataset.addr !== k) el.innerHTML = `<div class="dh-brk-h"><span>Where the balance is</span><span class="no-i18n">${esc(w.label)} ···· ${esc(w.addr.slice(-4))}</span></div><div class="dh-brk-empty">Reading every network…</div>`;
+  el.dataset.addr = k;
+  const [rows, px] = await Promise.all([scanNetworks(k).catch(() => null), coinPrices().catch(() => ({}))]);
+  if (seq !== DH.brkSeq || !dhEl('dh-brk')) return;
+  if (!rows) { el.querySelector('.dh-brk-empty').textContent = 'Couldn’t read the networks right now. Tap refresh on the card to try again.'; return; }
+  const { real, totalUsd, unpriced } = netTotals(rows, px);
+  const usd = n => '$' + dhMoney(n);
+  const price = n => n == null ? 'no price' : '$' + n.toLocaleString('en-US', { minimumFractionDigits: n < 1 ? 4 : 2, maximumFractionDigits: n < 1 ? 4 : 2 });
+  const items = [];
+  real.forEach(r => {
+    if ((r.usdc || 0) > 0) items.push({ a: 'USDC', net: r.name, amt: r.usdc.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), p: 1, v: r.usdc, esc: r.id === ESCROW_NET.chainId });
+    if ((r.native || 0) > 0) { const p = px[r.sym] || null; items.push({ a: r.sym, net: r.name, amt: r.native.toLocaleString('en-US', { maximumFractionDigits: 4 }), p, v: p ? r.native * p : null, fee: true }); }
+  });
+  items.sort((x, y) => (y.v || 0) - (x.v || 0));
+  const forEscrow = real.filter(r => r.id === ESCROW_NET.chainId).reduce((n, r) => n + (r.usdc || 0), 0);
+  const failed = rows.filter(r => !r.ok).map(r => r.name);
+  const at = new Date().toLocaleTimeString(langLocale(), { hour: 'numeric', minute: '2-digit' });
+  el.innerHTML = `<div class="dh-brk-h"><span>Where the balance is</span><span class="no-i18n">${esc(w.label)} ···· ${esc(w.addr.slice(-4))}</span></div>
+    ${items.length ? `<div class="dh-brk-t">
+      <div class="dh-brk-r hd"><span>Holding</span><span>Amount</span><span>Price</span><span>Value</span></div>
+      ${items.map(x => `<div class="dh-brk-r"><span class="a"><b class="no-i18n">${esc(x.a)}</b><small>${esc(x.net)}${x.esc ? ' · escrow' : x.fee ? ' · network fees' : ''}</small></span><span class="no-i18n">${esc(x.amt)}</span><span class="no-i18n">× ${price(x.p)}</span><span class="no-i18n v">${x.v == null ? '—' : usd(x.v)}</span></div>`).join('')}
+      <div class="dh-brk-r tot"><span>Total</span><span></span><span></span><span class="no-i18n v">${usd(totalUsd)}</span></div>
+    </div>
+    <div class="dh-brk-esc"><span>Usable for escrow (USDC on ${esc(ESCROW_NET.name)})</span><b class="no-i18n">${usd(forEscrow)}</b></div>`
+    : '<div class="dh-brk-empty">Nothing found on the networks checked.</div>'}
+    <small class="dh-brk-note">Prices from Coinbase at ${esc(at)}; USDC counted at $1. Checked: Ethereum, Base, Arbitrum, Optimism, Polygon, Robinhood Chain, Hedera. Other tokens are not counted${unpriced.length ? `; no price for ${esc(unpriced.join(', '))}` : ''}${failed.length ? `; couldn’t read ${esc(failed.join(', '))}` : ''}.</small>`;
 }
 function dhTools() {
   const el = dhEl('dash-bal');
@@ -29614,6 +29651,20 @@ html.theme-light .lb-letter{border-color:rgba(0,0,0,.08)}
 #rk-host{margin-top:2px}
 </style>
 <style id="plain-look">
+.dh-brk:empty{display:none}
+.dh-brk{border:1px solid var(--dh-card-line,var(--term-line));background:var(--dh-card,var(--g-row));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:14px 16px 12px;color:var(--term-fg);font:13px/1.4 Inter,system-ui,sans-serif}
+.dh-brk-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+.dh-brk-h span:first-child{font-weight:600;font-size:13.5px}.dh-brk-h span:last-child{color:var(--dh-dim,var(--term-dim));font-size:11.5px;white-space:nowrap}
+.dh-brk-r{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--dh-card-line,var(--term-line));font-variant-numeric:tabular-nums}
+.dh-brk-r>span{text-align:right}.dh-brk-r>span:first-child{text-align:left}
+.dh-brk-r.hd{border-top:0;padding-top:0;font-size:11px;color:var(--dh-dim,var(--term-dim))}
+.dh-brk-r .a{display:flex;flex-direction:column;min-width:0}.dh-brk-r .a small{color:var(--dh-dim,var(--term-dim));font-size:11px}
+.dh-brk-r .v{font-weight:600}
+.dh-brk-r.tot{font-weight:600}
+.dh-brk-esc{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--g-row2,rgba(255,255,255,.04));font-size:12.5px}
+.dh-brk-empty{color:var(--dh-dim,var(--term-dim));font-size:12.5px;padding:4px 0}
+.dh-brk-note{display:block;margin-top:8px;color:var(--dh-dim,var(--term-dim));font-size:10.5px;line-height:1.45}
+@media (max-width:420px){.dh-brk-r{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}.dh-brk-r>span:nth-child(3){display:none}}
 /* ==========================================================================
    Plain look (8 Dec 2026). The Executive Operator: "everything doesnt have to be in branded colors as far as highlights.
    some designs need to stay as close to regular as possible. i dont like the dark background on the bubles on certain

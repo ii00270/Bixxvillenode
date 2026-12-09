@@ -5720,9 +5720,16 @@ html.theme-light .bz-leaf.lit b{color:#fff}
           <button class="sg-btn" id="sg-email" onclick="gateShowEmailLink()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7 8.500 6.500L20.500 7"/></svg>Proton · email</button>
           <button class="sg-btn" id="g-wallet-btn" onclick="doWalletLogin('metamask')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m3 4 7 5-1.300-3zM21 4l-7 5 1.300-3zM6 16l-1 4 4-1.200zM18 16l1 4-4-1.200zM9 13l3 2 3-2-1.500-4h-3z"/></svg>MetaMask</button>
           <button class="sg-btn" id="sg-hashpack" onclick="doWalletLogin('hashpack')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16M17 4v16M7 9h10M7 15h10"/></svg>HashPack</button>
+          <button class="sg-btn" id="sg-wc" style="grid-column:1 / -1" onclick="doWalletLogin('walletconnect')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9.5c3.900-3.800 10.100-3.800 14 0M7.500 12.200c2.500-2.400 6.500-2.400 9 0M10 14.900c1.100-1 2.900-1 4 0"/></svg>WalletConnect · phone and other wallets</button>
         </div>
         <span class="gate-back" style="font-size:9px;display:block;text-align:center;margin:10px 0 14px" onclick="doWalletLogin()">Robinhood Wallet or another wallet</span>
         <div class="gate-err" id="g-wallet-err"></div>
+        <div id="sg-wpin-box" style="display:none;margin-bottom:6px">
+          <label class="gate-label" for="sg-wpin-in">Wallet checked. Now your PIN</label>
+          <input class="gate-input" id="sg-wpin-in" type="password" inputmode="numeric" maxlength="7" placeholder="7-digit PIN" autocomplete="off" onkeydown="if(event.key==='Enter')doWalletPin()"/>
+          <button class="gate-btn" id="sg-wpin-go" onclick="doWalletPin()">Enter</button>
+          <div class="gate-err" id="sg-wpin-err"></div>
+        </div>
         <div id="sg-email-box" style="display:none;margin-bottom:6px">
           <label class="gate-label" for="sg-email-in">Your email: Proton Mail, Gmail, any</label>
           <input class="gate-input" id="sg-email-in" type="email" inputmode="email" autocomplete="email" placeholder="you@proton.me" onkeydown="if(event.key==='Enter')doEmailLink()"/>
@@ -6947,10 +6954,14 @@ function initSB() {
   return sb;
 }
 
+let SESSION_ERR = '';   // the server's reason when a session is refused (e.g. this account needs wallet + PIN)
+const needsWalletPin = () => /wallet and PIN together|locked after too many/i.test(SESSION_ERR);   // refused: say why, don't enter
 async function startOperatorSession(pin) {
+  SESSION_ERR = '';
   try {
     const { data, error } = await sb.rpc('issue_session', { p_pin: pin });
     opSessionToken = (!error && data) ? data : null;
+    if (error) SESSION_ERR = error.message || '';
   } catch (e) { opSessionToken = null; }
   if (opSessionToken) startSessionHeartbeat();
 }
@@ -6958,9 +6969,11 @@ async function startOperatorSession(pin) {
 // Genesis signs in through Supabase Auth (email + password, or a restored
 // session on load), so its token comes from the verified login instead.
 async function startOperatorSessionFromAuth() {
+  SESSION_ERR = '';
   try {
     const { data, error } = await sb.rpc('issue_session_from_auth');
     opSessionToken = (!error && data) ? data : null;
+    if (error) SESSION_ERR = error.message || '';
   } catch (e) { opSessionToken = null; }
   if (opSessionToken) startSessionHeartbeat();
 }
@@ -7075,6 +7088,11 @@ async function doLogin() {
 
     operator = { ...op, email };
     await startOperatorSessionFromAuth();
+    if (needsWalletPin()) {
+      operator = null; await sb.auth.signOut();
+      err.textContent = /locked/i.test(SESSION_ERR) ? SESSION_ERR : 'This account signs in with its wallet and PIN together. Go back and connect your wallet.';
+      err.classList.add('show'); return;
+    }
     OFF.session = { kind: 'genesis' };
     offSaveLogin('genesis', pw, op, email);
     localStorage.setItem('bx_last_email', email);
@@ -7161,6 +7179,11 @@ async function doPinLogin() {
 
     operator = op;
     await startOperatorSession(pin);
+    if (needsWalletPin()) {
+      operator = null;
+      err.textContent = /locked/i.test(SESSION_ERR) ? SESSION_ERR : 'This account signs in with its wallet and PIN together. Connect your wallet above first; the PIN comes after.';
+      err.classList.add('show'); return;
+    }
     OFF.session = { kind: 'pin', secret: pin };
     offSaveLogin('pin', pin, op);
     fireAndForget(sb.rpc('emit_event', {
@@ -7259,12 +7282,15 @@ let walletLogging = false;
 async function doWalletLogin(kindKey) {
   if (walletLogging) return;
   const err = document.getElementById('g-wallet-err');
-  const btn = document.getElementById(kindKey === 'hashpack' ? 'sg-hashpack' : 'g-wallet-btn');
+  const btn = document.getElementById(kindKey === 'hashpack' ? 'sg-hashpack' : kindKey === 'walletconnect' ? 'sg-wc' : 'g-wallet-btn');
   err.classList.remove('show');
   // A named wallet goes straight to it; if it isn't in this browser, or no name was given, the picker explains.
   const kind = WALLET_KINDS.find(k => k.key === kindKey), found = kind && walletFor(kind);
-  const w = found ? await connectKnownWallet(found.provider, kind.name)
-                  : await pickWallet({ title: 'Sign in with a wallet', lead: 'Pick the wallet that is on file as your personal wallet.' });
+  let w;
+  if (kindKey === 'walletconnect') {
+    try { w = await connectWalletConnect(); } catch (e) { err.textContent = e?.message || 'WalletConnect didn’t connect.'; err.classList.add('show'); return; }
+  } else w = found ? await connectKnownWallet(found.provider, kind.name)
+                   : await pickWallet({ title: 'Sign in with a wallet', lead: 'Pick the wallet that is on file as your personal wallet.' });
   if (!w) return;
   walletLogging = true;
   const label = btn.innerHTML;
@@ -7284,6 +7310,14 @@ async function doWalletLogin(kindKey) {
       body: JSON.stringify({ address, nonce, signature }),
     });
     const body = await res.json().catch(() => ({}));
+    if (res.ok && body.need_pin && body.ticket) {             // this account uses wallet + PIN: the wallet is checked, now the PIN
+      WALLET_PIN_TICKET = body.ticket;
+      const box = document.getElementById('sg-wpin-box');
+      box.style.display = ''; document.getElementById('sg-wpin-err').classList.remove('show');
+      box.querySelector('label').textContent = `Wallet checked${body.name ? ' for ' + body.name : ''}. Now your PIN`;
+      document.getElementById('sg-wpin-in').focus();
+      return;
+    }
     if (!res.ok || !body.token || !body.operator) throw new Error(body.error || 'Wallet sign-in failed.');
     operator = body.operator;
     opSessionToken = body.token;
@@ -7303,6 +7337,38 @@ async function doWalletLogin(kindKey) {
     btn.disabled = false;
     btn.innerHTML = label;
   }
+}
+
+// Wallet + PIN, second step: the one-time ticket from the wallet step plus this member's PIN (migration 0054).
+let WALLET_PIN_TICKET = null, walletPinBusy = false;
+async function doWalletPin() {
+  if (walletPinBusy) return;
+  const input = document.getElementById('sg-wpin-in'), err = document.getElementById('sg-wpin-err'), btn = document.getElementById('sg-wpin-go');
+  const pin = (input.value || '').trim();
+  err.classList.remove('show');
+  if (!WALLET_PIN_TICKET) { err.textContent = 'Connect your wallet first.'; err.classList.add('show'); return; }
+  if (!/^\d{7}$/.test(pin)) { err.textContent = 'PIN must be exactly 7 digits.'; err.classList.add('show'); return; }
+  walletPinBusy = true; btn.disabled = true; btn.textContent = 'Verifying…';
+  try {
+    const { data, error } = await sb.rpc('wallet_pin_session', { p_ticket: WALLET_PIN_TICKET, p_pin: pin });
+    if (error || !data?.token) {
+      const m = error?.message || data?.error || 'Sign-in failed.';
+      if (data?.locked || /expired|locked/i.test(m)) { WALLET_PIN_TICKET = null; document.getElementById('sg-wpin-box').style.display = 'none'; const we = document.getElementById('g-wallet-err'); we.textContent = m; we.classList.add('show'); return; }
+      err.textContent = m + (data?.tries_left != null ? ` ${data.tries_left} ${data.tries_left === 1 ? 'try' : 'tries'} left.` : '');
+      err.classList.add('show'); return;
+    }
+    WALLET_PIN_TICKET = null; document.getElementById('sg-wpin-box').style.display = 'none';
+    operator = data.operator;
+    opSessionToken = data.token;
+    startSessionHeartbeat();
+    fireAndForget(sb.rpc('emit_event', {
+      p_type: 'SYSTEM', p_title: `${operator.peer_name || 'Operator'} signed in`,
+      p_payload: 'Operator session started (wallet + PIN).', p_source_entity: 'Auth', p_source_id: operator.id,
+      p_recipients: operator.peer_name ? [operator.peer_name] : null, p_critical: false,
+    }));
+    enterShell();
+  } catch (e) { err.textContent = 'Connection error. Check your internet and try again.'; err.classList.add('show'); }
+  finally { walletPinBusy = false; btn.disabled = false; btn.textContent = 'Enter'; input.value = ''; }
 }
 
 async function submitPinRecovery() {
@@ -13627,10 +13693,34 @@ const WALLET_KINDS = [
   { key: 'metamask', name: 'MetaMask', match: i => i.rdns === 'io.metamask' || /metamask/i.test(i.name), legacy: p => p?.isMetaMask && !p?.isHashPack && !p?.isRobinhood,
     get: 'https://metamask.io/download/', how: 'Install the MetaMask extension (or open this page in the MetaMask app’s browser), then come back.' },
   { key: 'hashpack', name: 'HashPack', match: i => /hashpack/i.test(i.name || '') || /hashpack/i.test(i.rdns || ''), legacy: p => p?.isHashPack,
-    get: 'https://www.hashpack.app/download', how: 'Install the HashPack extension, or open this page in the HashPack app’s browser, and use an EVM (ECDSA) account: those have an 0x address. HashPack from a computer connects through WalletConnect, which this app doesn’t have yet.' },
+    get: 'https://www.hashpack.app/download', how: 'Install the HashPack extension, or open this page in the HashPack app’s browser, and use an EVM (ECDSA) account: those have an 0x address. From a computer, use WalletConnect below and scan the code with the HashPack app.' },
   { key: 'robinhood', name: 'Robinhood Wallet', match: i => /robinhood/i.test(i.name || '') || /robinhood/i.test(i.rdns || ''), legacy: p => p?.isRobinhood,
     get: null, how: 'Robinhood Wallet is a phone app. Open it, go to its browser, and open this page there. Then connect.' },
 ];
+// WalletConnect: phone wallets and any wallet that isn't installed in this browser (Trust, Coinbase, Rainbow, HashPack
+// from a computer, Ledger Live…). It shows a QR code; the wallet scans it and stays linked. Only the public project id is
+// kept here (not a secret). Make one free at dashboard.reown.com, add this app's domain to it, and paste it in.
+const WC_PROJECT_ID = '';
+const WC_CHAINS = [295, 1, 8453, 42161, 10, 137];      // Hedera first; the address is the same on all of them
+let WC_PROVIDER = null;
+async function connectWalletConnect() {
+  if (!WC_PROJECT_ID) throw new Error('WalletConnect isn’t switched on yet. The Executive Operator needs to add the project id.');
+  if (!WC_PROVIDER) {
+    const { EthereumProvider } = await import('https://cdn.jsdelivr.net/npm/@walletconnect/ethereum-provider@2.26.0/+esm');
+    WC_PROVIDER = await EthereumProvider.init({
+      projectId: WC_PROJECT_ID, optionalChains: WC_CHAINS, showQrModal: true,
+      metadata: { name: 'Bixxville OS', description: 'The Bixxville work network', url: location.origin, icons: [location.origin + location.pathname.replace(/[^/]*$/, '') + 'icon-192.png'] },
+    });
+    WC_PROVIDER.on?.('disconnect', () => { if (ACTIVE_WALLET?.provider === WC_PROVIDER) ACTIVE_WALLET = null; });
+  }
+  if (!WC_PROVIDER.session) await WC_PROVIDER.connect();
+  const [a] = await WC_PROVIDER.request({ method: 'eth_requestAccounts' });
+  if (!a) throw new Error('No account was shared.');
+  const chainId = parseInt(await WC_PROVIDER.request({ method: 'eth_chainId' }).catch(() => '0x0'), 16);
+  const name = WC_PROVIDER.session?.peer?.metadata?.name || 'WalletConnect';
+  ACTIVE_WALLET = { provider: WC_PROVIDER, name };
+  return { provider: WC_PROVIDER, address: a.toLowerCase(), name, chainId };
+}
 const CHAIN_NAMES = { 1: 'Ethereum', 10: 'Optimism', 56: 'BNB Chain', 137: 'Polygon', 8453: 'Base', 42161: 'Arbitrum', 43114: 'Avalanche', 295: 'Hedera', 296: 'Hedera Testnet', 4663: 'Robinhood Chain', 46630: 'Robinhood Chain Testnet', 11155111: 'Sepolia' };   // Robinhood ids: docs.robinhood.com/chain/add-network-to-wallet
 const chainName = id => CHAIN_NAMES[id] || (id ? `network ${id}` : '');
 
@@ -13679,12 +13769,17 @@ function pickWallet({ title = 'Connect a wallet', lead = '', choose = false } = 
             ${t.w ? `<button class="pp-btn solid" data-k="${i}">Connect</button>`
                   : `<p class="wl-how">${esc(t.how)}</p>${t.get ? `<a class="pp-btn" href="${t.get}" target="_blank" rel="noopener">Get ${esc(t.name)}</a>` : `<button class="pp-btn" data-copy="1">Copy this page’s link</button>`}`}
           </div>`).join('')}
+          <div class="wl-tile ok"><div class="wl-name"><span class="wl-dot"></span><b>WalletConnect</b><small>${WC_PROJECT_ID ? 'Phone wallets and any other wallet, by QR code' : 'Not switched on yet'}</small></div><button class="pp-btn" data-wc="1" ${WC_PROJECT_ID ? '' : 'disabled'}>Connect</button></div>
           ${others.map((d, i) => `<div class="wl-tile ok"><div class="wl-name">${d.info.icon ? `<img src="${esc(d.info.icon)}" alt="">` : '<span class="wl-dot"></span>'}<b>${esc(d.info.name)}</b><small>Also found in this browser</small></div><button class="pp-btn" data-o="${i}">Connect</button></div>`).join('')}
         </div>
         <p class="wl-foot">Connecting only shares the wallet’s public address. It moves no money, and your keys never leave the wallet. The address works on every EVM network; the OS pays members through the Hedera escrow.</p>
       </div>`;
       body.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { const t = tiles[+b.dataset.k]; connect(t.w.provider, t.name); }; });
       body.querySelectorAll('[data-o]').forEach(b => { b.onclick = () => { const d = others[+b.dataset.o]; connect(d.provider, d.info.name); }; });
+      body.querySelectorAll('[data-wc]').forEach(b => { b.onclick = async () => {
+        try { closeOverlay(); const w = await connectWalletConnect(); resolve(w); }
+        catch (e) { toast(e?.code === 4001 ? 'Cancelled in the wallet.' : (e?.message || 'WalletConnect didn’t connect.')); resolve(null); }
+      }; });
       body.querySelectorAll('[data-copy]').forEach(b => { b.onclick = () => { navigator.clipboard?.writeText(location.origin + location.pathname); toast('Link copied. Open it in Robinhood Wallet’s browser.'); }; });
     }, null, null, true);
   });
@@ -16387,6 +16482,9 @@ async function renderProfilePanel() {
     </div>
 
     <div class="pf-sec" id="pf-signin">
+      <h4>Sign-in method</h4>
+      <div class="si-mode" id="si-mode"><div class="lb-segv"><button data-m="pin" onclick="siSetMode('pin')">PIN alone</button><button data-m="wallet_pin" onclick="siSetMode('wallet_pin')">Wallet + PIN</button></div>
+        <p class="pp-muted" id="si-mode-note">Checking…</p></div>
       <h4>Ways to sign in <span>${isExec() ? 'what is on, and what is not' : 'any of these'}</span></h4>
       <div class="si-list">
         <div class="si-row on"><i></i><div><b>PIN</b><small>7 digits. Always works.</small></div></div>
@@ -16510,12 +16608,51 @@ async function renderProfilePanel() {
     </div>`;
   fillProfileWallets(op);
   pfMapFill();
+  siModeFill();
   pfRestyle(op, k, next, logs, verified.length, active.length);
   loadAuthProviders().then(pr => {
     const g = document.getElementById('si-google'); if (!g) return;
     g.classList.toggle('on', !!pr.google);
     g.querySelector('small').textContent = pr.google ? 'On. Uses the same email as your emailed link.' : (isExec() ? 'Off. Needs the Google keys: see the steps below.' : 'Not available yet.');
   });
+}
+
+// Sign-in method (migration 0054): PIN alone, or wallet + PIN. The server enforces it; this only shows and sets it.
+async function siModeFill() {
+  const box = document.getElementById('si-mode'); if (!box || !operator) return;
+  let mode = operator.signin_mode;
+  if (!mode) { try { const { data } = await sb.rpc('get_operator_by_id', { p_id: operator.id }); const r = Array.isArray(data) ? data[0] : data; mode = r?.signin_mode; if (mode) operator.signin_mode = mode; } catch (e) {} }
+  const note = document.getElementById('si-mode-note');
+  if (!mode) { box.querySelectorAll('button').forEach(b => b.disabled = true); if (note) note.textContent = 'Not available yet.'; return; }
+  box.querySelectorAll('button').forEach(b => { b.disabled = false; b.classList.toggle('on', b.dataset.m === mode); });
+  if (note) note.textContent = mode === 'wallet_pin'
+    ? 'Your wallet signs first, then your PIN. The PIN alone, email and Google won’t open this account. Offline sign-in on this device still uses the PIN.'
+    : 'Your PIN alone signs you in. Wallet and email sign-in also work.';
+}
+async function siSetMode(mode) {
+  if (!operator || operator.signin_mode === mode) return;
+  if (mode === 'wallet_pin') {
+    const have = (operator.wallet_address || '').toLowerCase();
+    if (!have) { toast('Add your personal wallet first (Wallets & tax).'); return; }
+    if (!(await osConfirm('Use wallet + PIN? First sign a free test message with your personal wallet, so you can’t lock yourself out. After this, your PIN alone, email and Google won’t sign you in.'))) return;
+    // Prove the wallet on file can sign here and now: the same check the sign-in uses. It moves no money.
+    try {
+      const w = await pickWallet({ title: 'Check your wallet', lead: 'Pick the wallet that holds your personal wallet ' + have.slice(0, 6) + '…' + have.slice(-4) + '.' });
+      if (!w) return;
+      if (w.address !== have) { toast('That isn’t your personal wallet on file. Switch accounts in the wallet and try again.'); return; }
+      const { data: message, error } = await sb.rpc('wallet_login_challenge', { p_address: have });
+      if (error || !message) throw new Error(error?.message || 'Could not start the check.');
+      const sig = await w.provider.request({ method: 'personal_sign', params: [message, have] });
+      const nonce = (message.match(/Nonce: ([0-9a-f]{32})/) || [])[1];
+      const res = await fetch(`${SB_URL}/functions/v1/wallet-login`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }, body: JSON.stringify({ address: have, nonce, signature: sig }) });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'The wallet check failed.');
+    } catch (e) { toast(e?.code === 4001 ? 'Cancelled in the wallet.' : (e?.message || 'The wallet check failed.')); return; }
+  }
+  const { error } = await sb.rpc('set_signin_mode', { p_mode: mode });
+  if (error) { toast(error.message); return; }
+  operator.signin_mode = mode;
+  toast(mode === 'wallet_pin' ? 'Sign-in is now wallet + PIN.' : 'Sign-in is now PIN alone.');
+  siModeFill();
 }
 
 // Balances on the two wallet cards, and the treasury card's state (Executive Operator only).
@@ -16725,7 +16862,30 @@ async function txRefresh() { try { await txLoad(); TX.err = null; } catch (e) { 
 const AXS = { rows: null, err: null };
 const AXS_NAME = { executive: 'Executive Operator', adjusted: 'Adjusted', member: 'Member' };
 const axsOnPanel = () => document.getElementById('terminal-shell')?.getAttribute('data-view') === 'access';
-async function axsLoad() { const r = await sb.rpc('access_list'); if (r.error) throw r.error; AXS.rows = r.data || []; }
+async function axsLoad() {
+  const [r, si] = await Promise.all([sb.rpc('access_list'), Promise.resolve(sb.rpc('signin_status_list')).catch(() => ({}))]);
+  if (r.error) throw r.error; AXS.rows = r.data || [];
+  AXS.si = Object.fromEntries((si?.data || []).map(x => [x.id, x]));      // empty until migration 0054 is applied
+}
+// Sign-in for one person: the method, and the lock after five wrong PINs, which only the Executive lifts.
+function axsSignin(r) {
+  const x = AXS.si?.[r.id]; if (!x) return '';
+  return `<span class="axs-si">${x.locked ? `<b class="axs-lock">Locked</b><button class="pp-btn solid" onclick="axsUnlock('${esc(r.id)}', '${esc(r.peer_name)}')">Let back in</button>` : ''}
+    <small>${x.signin_mode === 'wallet_pin' ? 'Wallet + PIN' : 'PIN alone'}</small>
+    ${x.signin_mode === 'wallet_pin' && r.id !== operator?.id ? `<button class="pp-btn" onclick="axsPinOnly('${esc(r.id)}', '${esc(r.peer_name)}')">Set to PIN alone</button>` : ''}</span>`;
+}
+async function axsUnlock(id, name) {
+  if (!(await osConfirm(`Let ${name} back in? Their wrong-PIN count goes back to zero and they can sign in again.`))) return;
+  const r = await sb.rpc('signin_unlock', { p_operator: id });
+  toast(r.error ? 'Couldn’t unlock — ' + r.error.message : `${name} can sign in again.`);
+  if (axsOnPanel()) renderAccessPanel();
+}
+async function axsPinOnly(id, name) {
+  if (!(await osConfirm(`Switch ${name} to PIN alone? Use this if they lost their wallet. Their PIN alone will sign them in.`))) return;
+  const r = await sb.rpc('set_signin_mode', { p_mode: 'pin', p_operator: id });
+  toast(r.error ? 'Couldn’t change it — ' + r.error.message : `${name} now signs in with the PIN alone.`);
+  if (axsOnPanel()) renderAccessPanel();
+}
 async function renderAccessPanel() {
   const panel = document.getElementById('term-panel');
   if (!panel.querySelector('.axs-wrap')) panel.innerHTML = '<div class="term-panel-empty">Loading…</div>';
@@ -16745,6 +16905,7 @@ function axsDraw() {
   }
   const row = (r, i) => `<div class="axs-row${i ? '' : ' first'}">
       <div><b>${esc(r.peer_name)}</b><small>${esc(r.member_id || '')}${r.active === false ? ' · not active' : ''}</small></div>
+      ${axsSignin(r)}
       ${r.tier === 'executive'
         ? `<span class="axs-fixed">${AXS_NAME.executive}${r.id === operator?.id ? ' (you)' : ''}</span>`
         : `<select class="axs-sel" aria-label="Access level for ${esc(r.peer_name)}" ${r.active === false ? 'disabled' : ''} onchange="axsSet('${esc(r.member_id)}', this.value, '${esc(r.peer_name)}')">
@@ -29063,9 +29224,11 @@ async function enterFromAuthSession(session) {
     await startOperatorSessionFromAuth();
     if (opSessionToken) { enterShell(); return; }
   }
-  // A confirmed email, but nobody invited it: no session. Say so and sign out of that login.
+  // A confirmed email, but nobody invited it, or the account needs wallet + PIN: no session. Say so and sign out of that login.
+  const walletPin = needsWalletPin();
+  operator = null;
   await sb.auth.signOut();
-  const er = document.getElementById('g-wallet-err'), msg = `${session.user.email} isn’t a member yet. Ask the Executive Operator to invite that email, or sign in another way.`;
+  const er = document.getElementById('g-wallet-err'), msg = walletPin && /locked/i.test(SESSION_ERR) ? SESSION_ERR : walletPin ? 'This account signs in with its wallet and PIN together, not by email. Connect your wallet below.' : `${session.user.email} isn’t a member yet. Ask the Executive Operator to invite that email, or sign in another way.`;
   if (er) { er.textContent = msg; er.classList.add('show'); }
   gateShowForm?.('operator');      // straight to the sign-in methods, with the reason showing
 }
@@ -29754,6 +29917,28 @@ html.theme-light .lb-st.g b,html.theme-light .lb-tile.g b{color:#0A7A55}
   #terminal-shell.sidebar-open #term-footer{position:relative;z-index:61;background:var(--term-bg)}
 }
 @media (max-width:374px){ .ft-btns button span{display:none} .ft-btns button{padding:6px 9px} }
+</style>
+<style id="black-look">
+.axs-si{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.axs-si small{font-size:12px;opacity:.65;margin:0}
+.axs-si .pp-btn{padding:4px 10px;font-size:11.5px;min-height:0}.axs-lock{font-size:12px;font-weight:600;color:#FF5A4F}
+.si-mode{margin:6px 0 14px}.si-mode .lb-segv{margin-bottom:6px}.si-mode .pp-muted{font-size:12px;margin:0}
+/* Dark theme on black instead of blue-green (Executive Operator, 8 Dec 2026). Dark only: the light theme is untouched.
+   Neutral greys, no tint. Loaded last; delete this one <style> block to undo it. */
+html:not(.theme-light){
+  --black:#000000; --surface:#0d0d0d; --surface2:#151515; --line:#262626; --line2:#333333;
+  --soft:#cfcfcf; --grey:#9a9a9a; --on-accent:#000000; --shell:#050505;
+  --chrome:rgba(10,10,10,.92); --chrome-2:rgba(0,0,0,.68); --chrome-3:rgba(0,0,0,.55);
+  --overlay-bg:rgba(0,0,0,.98); --overlay-bg-desktop:rgba(12,12,12,.92); --dialog-bg:rgba(0,0,0,.85);
+  --term-bg:#000000; --term-dim:#9a9a9a; --term-line:#262626;
+  --g-frame:radial-gradient(95% 55% at 50% 0%,#191919 0%,#0a0a0a 55%,#000000 100%);
+  --g-dense-top:#1c1c1c; --g-dense-bottom:#121212; --g-dense-on:linear-gradient(180deg,#2a2a2a,#151515);
+  --dh-glass:rgba(38,38,38,.4); --dh-ink:#000000;
+}
+html:not(.theme-light) .dc{--dc-solid:#141414}
+html:not(.theme-light) .orb{display:none}
+html:not(.theme-light) .np-ask,html:not(.theme-light) .np-chips button,html:not(.theme-light) .gm-where select,html:not(.theme-light) .gm-step select,html:not(.theme-light) .sch-in,html:not(.theme-light) .gm-col.on{background:var(--surface2)}
+html:not(.theme-light) .np-ask,html:not(.theme-light) .gm-where select,html:not(.theme-light) .gm-step select,html:not(.theme-light) .sch-in{border-color:var(--line2)}
+html:not(.theme-light) .sig-row,html:not(.theme-light) .wb-contract-row{border-bottom-color:var(--line)}
 </style>
 
 </body>

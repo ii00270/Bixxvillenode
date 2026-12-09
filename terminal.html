@@ -5716,13 +5716,13 @@ html.theme-light .bz-leaf.lit b{color:#fff}
       <div id="gate-op-pin">
         <div class="sg-label">Sign in with</div>
         <div class="sg-grid">
-          <button class="sg-btn" id="sg-google" style="display:none" onclick="doGoogleLogin()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.400 13.900a6 6 0 0 1 0-3.800V7.500H3.100a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.500l3.300 2.600C7.200 7.700 9.400 5.900 12 5.900z"/></svg>Google</button>
-          <button class="sg-btn" id="sg-email" onclick="gateShowEmailLink()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7 8.500 6.500L20.500 7"/></svg>Proton · email</button>
-          <button class="sg-btn" id="g-wallet-btn" onclick="doWalletLogin('metamask')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m3 4 7 5-1.300-3zM21 4l-7 5 1.300-3zM6 16l-1 4 4-1.200zM18 16l1 4-4-1.200zM9 13l3 2 3-2-1.500-4h-3z"/></svg>MetaMask</button>
-          <button class="sg-btn" id="sg-hashpack" onclick="doWalletLogin('hashpack')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16M17 4v16M7 9h10M7 15h10"/></svg>HashPack</button>
-          <button class="sg-btn" id="sg-wc" style="grid-column:1 / -1" onclick="doWalletLogin('walletconnect')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9.5c3.900-3.800 10.100-3.800 14 0M7.500 12.200c2.500-2.400 6.500-2.400 9 0M10 14.900c1.100-1 2.900-1 4 0"/></svg>WalletConnect · phone and other wallets</button>
+          <button class="sg-btn gate-hide" id="sg-google" style="display:none" onclick="doGoogleLogin()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.400 13.900a6 6 0 0 1 0-3.800V7.500H3.100a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.500l3.300 2.600C7.200 7.700 9.400 5.900 12 5.900z"/></svg>Google</button>
+          <button class="sg-btn gate-hide" id="sg-email" onclick="gateShowEmailLink()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7 8.500 6.500L20.500 7"/></svg>Proton · email</button>
+          <button class="sg-btn gate-hide" id="g-wallet-btn" onclick="doWalletLogin('metamask')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m3 4 7 5-1.300-3zM21 4l-7 5 1.300-3zM6 16l-1 4 4-1.200zM18 16l1 4-4-1.200zM9 13l3 2 3-2-1.500-4h-3z"/></svg>MetaMask</button>
+          <button class="sg-btn gate-hide" id="sg-hashpack" onclick="doWalletLogin('hashpack')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16M17 4v16M7 9h10M7 15h10"/></svg>HashPack</button>
+          <button class="sg-btn" id="sg-wc" style="grid-column:1 / -1" onclick="doWalletLogin('walletconnect')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9.5c3.900-3.800 10.100-3.800 14 0M7.500 12.200c2.500-2.400 6.500-2.400 9 0M10 14.900c1.100-1 2.900-1 4 0"/></svg>WalletConnect</button>
         </div>
-        <span class="gate-back" style="font-size:9px;display:block;text-align:center;margin:10px 0 14px" onclick="doWalletLogin()">Robinhood Wallet or another wallet</span>
+        <span class="gate-back gate-hide" style="font-size:9px;display:block;text-align:center;margin:10px 0 14px" onclick="doWalletLogin()">Robinhood Wallet or another wallet</span>
         <div class="gate-err" id="g-wallet-err"></div>
         <div id="sg-wpin-box" style="display:none;margin-bottom:6px">
           <label class="gate-label" for="sg-wpin-in">Wallet checked. Now your PIN</label>
@@ -5730,7 +5730,7 @@ html.theme-light .bz-leaf.lit b{color:#fff}
           <button class="gate-btn" id="sg-wpin-go" onclick="doWalletPin()">Enter</button>
           <div class="gate-err" id="sg-wpin-err"></div>
         </div>
-        <div id="sg-email-box" style="display:none;margin-bottom:6px">
+        <div id="sg-email-box" class="gate-hide" style="display:none;margin-bottom:6px">
           <label class="gate-label" for="sg-email-in">Your email: Proton Mail, Gmail, any</label>
           <input class="gate-input" id="sg-email-in" type="email" inputmode="email" autocomplete="email" placeholder="you@proton.me" onkeydown="if(event.key==='Enter')doEmailLink()"/>
           <button class="gate-btn" id="sg-email-go" onclick="doEmailLink()">Send me a sign-in link</button>
@@ -5742,14 +5742,14 @@ html.theme-light .bz-leaf.lit b{color:#fff}
             <div class="gate-err" id="sg-code-err"></div>
           </div>
         </div>
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);text-align:center;margin:14px 0 10px">or use your PIN</div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);text-align:center;margin:14px 0 10px">or your PIN</div>
         <label class="gate-label" for="g-pin">PIN</label>
         <input class="gate-input" id="g-pin" type="password" inputmode="numeric" maxlength="7"
           placeholder="7-digit PIN" autocomplete="off"
           onkeydown="if(event.key==='Enter')doPinLogin()"/>
         <button class="gate-btn" id="g-pin-btn" onclick="doPinLogin()">Enter</button>
         <div class="gate-err" id="g-pin-err"></div>
-        <div style="display:flex;justify-content:space-between;margin-top:10px">
+        <div class="gate-hide" style="display:flex;justify-content:space-between;margin-top:10px">
           <span class="gate-back" style="font-size:9px" onclick="gateShowGenesis()">Genesis? Use password</span>
           <span class="gate-back" style="font-size:9px" onclick="gateShowForgotPin()">Forgot PIN?</span>
         </div>
@@ -29919,6 +29919,9 @@ html.theme-light .lb-st.g b,html.theme-light .lb-tile.g b{color:#0A7A55}
 @media (max-width:374px){ .ft-btns button span{display:none} .ft-btns button{padding:6px 9px} }
 </style>
 <style id="black-look">
+/* Sign-in shows only WalletConnect and the PIN (Executive Operator, 8 Dec 2026). The other ways are hidden, not removed. */
+.gate-hide{display:none !important}
+#sg-wc{margin-top:2px}
 .axs-si{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.axs-si small{font-size:12px;opacity:.65;margin:0}
 .axs-si .pp-btn{padding:4px 10px;font-size:11.5px;min-height:0}.axs-lock{font-size:12px;font-weight:600;color:#FF5A4F}
 .si-mode{margin:6px 0 14px}.si-mode .lb-segv{margin-bottom:6px}.si-mode .pp-muted{font-size:12px;margin:0}
